@@ -2364,7 +2364,7 @@
     font-size:12.5px;
     font-weight:700;
     cursor:pointer;
-    max-width:148px;
+    max-width:260px;
   }
   .header-avatar{
     width:26px;
@@ -2380,10 +2380,17 @@
     flex-shrink:0;
   }
   .header-user-name{
+    direction:rtl;
+    unicode-bidi:isolate;
     overflow:hidden;
     text-overflow:ellipsis;
     white-space:nowrap;
   }
+  .header-profile-arrow{flex-shrink:0; opacity:.85; transition:transform .15s ease;}
+  .header-profile-btn[aria-expanded="true"] .header-profile-arrow{transform:rotate(180deg);}
+  .header-greeting{font-weight:500; opacity:.8;}
+  .header-menu-greeting{display:none; margin:0; padding:8px 12px; font-size:12.5px; font-weight:700; color:var(--navy); border-bottom:1px solid #eef0f4; direction:rtl;}
+  @media (max-width: 1180px){ .header-menu-greeting{display:block;} }
   .header-profile-menu{
     display:none;
     position:absolute;
@@ -4001,7 +4008,7 @@
     .header-nav-sep-core{display:none;}
     .header-more{display:block;}
     .header-user-name{display:none;}
-    .header-profile-btn{max-width:none; padding:4px;}
+    .header-profile-btn{max-width:none; padding:4px 4px 4px 8px; gap:5px;}
   }
   @media (max-width: 900px){
     .saved-home{
@@ -4026,7 +4033,7 @@
     .header-nav-sep-core{display:none;}
     .header-more{display:block;}
     .header-user-name{display:none;}
-    .header-profile-btn{max-width:none; padding:4px;}
+    .header-profile-btn{max-width:none; padding:4px 4px 4px 8px; gap:5px;}
     .header-actions-tail{margin-inline-start:0;}
     .header-nav-sep-account{display:none;}
     .advocate-header-btn[data-tooltip]::after{display:none;}
@@ -4254,9 +4261,11 @@
             <button type="button" class="header-auth-btn" id="openAuthBtn">دخول</button>
             <button type="button" class="header-profile-btn" id="headerProfileBtn" hidden aria-expanded="false" aria-controls="headerProfileMenu" aria-haspopup="true">
               <span class="header-avatar" id="headerAvatar">؟</span>
-              <span class="header-user-name" id="headerUserName"></span>
+              <span class="header-user-name"><span class="header-greeting" id="headerGreeting">حياك الله يا</span> <bdi id="headerUserName"></bdi></span>
+              <svg class="header-profile-arrow" viewBox="0 0 16 16" width="12" height="12" aria-hidden="true" focusable="false"><path d="M3.5 6l4.5 4.5L12.5 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </button>
             <div class="header-profile-menu" id="headerProfileMenu" role="menu">
+              <p class="header-menu-greeting" id="headerMenuGreeting" role="presentation"></p>
               <button type="button" role="menuitem" id="openProfileBtn">الملف الشخصي</button>
               <button type="button" role="menuitem" id="openMyPlansFromProfile">خططي</button>
               <button type="button" role="menuitem" id="logoutBtn">تسجيل خروج</button>
@@ -10012,7 +10021,10 @@ function syncHeaderAuth(){
   const myPlansMobile = document.getElementById('openMyPlansBtnMobile');
   if(loginBtn) loginBtn.hidden = !!user;
   if(profileBtn) profileBtn.hidden = !user;
-  if(nameEl) nameEl.textContent = user ? user.name : '';
+  const firstName = user ? String(user.name || '').trim().split(/\s+/)[0] : '';
+  if(nameEl) nameEl.textContent = firstName;
+  document.getElementById('headerGreeting').textContent = firstName ? 'حياك الله يا' : 'حياك الله';
+  document.getElementById('headerMenuGreeting').textContent = firstName ? `حياك الله يا ${firstName}` : 'حياك الله';
   if(avatarEl) avatarEl.textContent = user ? userInitial(user.name) : '؟';
   if(myPlansBtn) myPlansBtn.hidden = !user;
   if(myPlansMobile) myPlansMobile.hidden = !user;
