@@ -532,6 +532,8 @@
     padding:6px 8px;
     font-size:12px;
   }
+  .req-assignee-field{margin-top:8px;}
+  .req-assignee-field select,
   .req-sprint-field select{
     font-family:inherit;
     color:var(--navy);
@@ -1422,6 +1424,13 @@
     white-space:nowrap;
   }
   table.doc-table td.task-text{text-align:left; vertical-align:middle;}
+  table.doc-table th.task-assignee,
+  table.doc-table td.task-assignee{
+    width:22%;
+    text-align:center;
+    vertical-align:middle;
+  }
+  table.doc-table td.task-assignee{font-weight:600;}
   table.doc-table th.task-features,
   table.doc-table td.task-features{
     width:14%;
@@ -2237,23 +2246,6 @@
     text-decoration:underline;
     text-underline-offset:3px;
   }
-  .vision-header-btn{
-    flex-shrink:1;
-    background:#fff;
-    color:var(--navy);
-    border:none;
-    border-radius:999px;
-    padding:8px 14px;
-    font-family:inherit;
-    font-size:12.5px;
-    font-weight:700;
-    cursor:pointer;
-    line-height:1.35;
-    text-align:center;
-    white-space:nowrap;
-    box-shadow:0 0 0 3px rgba(255,255,255,.12);
-  }
-  .vision-header-btn:hover{background:#eef4ff;}
   .advocate-header-btn{
     position:relative;
     flex-shrink:0;
@@ -2274,7 +2266,6 @@
     border-color:rgba(255,255,255,.42);
   }
   .advocate-header-btn:focus-visible,
-  .vision-header-btn:focus-visible,
   .header-more-btn:focus-visible{
     outline:2px solid #fff;
     outline-offset:2px;
@@ -4007,476 +3998,6 @@
     cursor:default;
   }
 
-  @keyframes khuttaReveal{
-    from{opacity:0; transform:translateY(8px);}
-    to{opacity:1; transform:translateY(0);}
-  }
-  .khutta-vision{
-    display:none;
-    position:fixed;
-    inset:0;
-    background:rgba(15,17,71,.52);
-    align-items:center;
-    justify-content:center;
-    z-index:165;
-    padding:16px;
-    direction:rtl;
-  }
-  .khutta-vision.open{display:flex;}
-  .khutta-vision-inner{
-    position:relative;
-    display:flex;
-    flex-direction:column;
-    width:min(620px, 100%);
-    max-height:min(88vh, 760px);
-    overflow:hidden;
-    background:#fff;
-    border:1px solid #e4ebf3;
-    border-radius:22px;
-    box-shadow:0 22px 56px rgba(15,17,71,.26);
-    animation:welcomeIn .32s ease;
-  }
-  .khutta-vision-head{
-    position:relative;
-    flex-shrink:0;
-    padding:18px 22px 0;
-  }
-  .khutta-vision-close{
-    position:absolute;
-    top:16px;
-    left:16px;
-    width:34px;
-    height:34px;
-    border:none;
-    background:#f4f6fa;
-    border-radius:50%;
-    color:var(--navy);
-    font-size:20px;
-    line-height:1;
-    cursor:pointer;
-  }
-  .khutta-vision-close:hover{background:#e8edf5;}
-  .khutta-vision-badge{
-    display:inline-flex;
-    align-items:center;
-    background:var(--orange-light);
-    color:var(--orange-dark);
-    font-size:11px;
-    font-weight:700;
-    padding:4px 10px;
-    border-radius:999px;
-    margin-bottom:8px;
-  }
-  .khutta-vision-inner h2{
-    margin:0;
-    color:var(--navy);
-    font-size:20px;
-    font-weight:700;
-    letter-spacing:-.3px;
-    line-height:1.4;
-    padding-inline-end:36px;
-  }
-  .khutta-vision-scroll{
-    overflow:auto;
-    flex:1;
-    padding:12px 22px 8px;
-    scrollbar-width:thin;
-    scrollbar-color:#d4dbe6 transparent;
-  }
-  .khutta-vision-lead,
-  .khutta-vision-support,
-  .khutta-vision-ask{
-    margin:0;
-    color:#5b6470;
-    font-size:13.5px;
-    line-height:1.75;
-  }
-  .khutta-vision-lead{margin:8px 0 12px;}
-  .khutta-vision-support{margin:10px 0 6px;}
-  .khutta-vision-ask{
-    color:var(--navy);
-    font-weight:700;
-    margin-bottom:4px;
-  }
-  .khutta-journey{
-    display:flex;
-    align-items:stretch;
-    justify-content:center;
-    gap:6px;
-    margin:0;
-    padding:10px;
-    list-style:none;
-    background:linear-gradient(180deg, #f7f9fc 0%, #f1f5fb 100%);
-    border:1px solid #e8eef6;
-    border-radius:16px;
-  }
-  .khutta-journey-step{
-    flex:1;
-    min-width:0;
-    display:flex;
-    flex-direction:column;
-    align-items:center;
-    text-align:center;
-    background:#fff;
-    border:1px solid #e4ebf3;
-    border-radius:14px;
-    padding:10px 8px 9px;
-  }
-  .khutta-journey-step.is-focus{
-    background:var(--navy);
-    border-color:var(--navy);
-    box-shadow:0 8px 18px rgba(15,17,71,.18);
-  }
-  .khutta-journey-num{
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    width:22px;
-    height:22px;
-    margin-bottom:6px;
-    border-radius:50%;
-    background:#eef4ff;
-    color:var(--blue);
-    font-size:11px;
-    font-weight:700;
-  }
-  .khutta-journey-step.is-focus .khutta-journey-num{
-    background:rgba(255,255,255,.16);
-    color:#fff;
-  }
-  .khutta-journey-name{
-    display:inline-flex;
-    align-items:center;
-    justify-content:center;
-    gap:5px;
-    color:var(--navy);
-    font-size:14.5px;
-    font-weight:700;
-    line-height:1.3;
-  }
-  .khutta-journey-name .clickup-logo-mark{
-    width:18px;
-    height:18px;
-    border-radius:5px;
-  }
-  .khutta-journey-name .clickup-logo{
-    width:12px;
-    height:12px;
-  }
-  .khutta-journey-step.is-focus .khutta-journey-name{color:#fff;}
-  .khutta-journey-hint{
-    display:block;
-    margin-top:3px;
-    color:#6b7280;
-    font-size:12px;
-    font-weight:500;
-  }
-  .khutta-journey-step.is-focus .khutta-journey-hint{color:rgba(255,255,255,.78);}
-  .khutta-journey-arrow{
-    align-self:center;
-    color:#9aa6b8;
-    font-size:15px;
-    line-height:1;
-    flex-shrink:0;
-  }
-  .khutta-vision-inner.is-surveying .khutta-vision-lead,
-  .khutta-vision-inner.is-surveying .khutta-vision-support,
-  .khutta-vision-inner.is-surveying .khutta-vision-ask,
-  .khutta-vision-inner.is-done .khutta-vision-lead,
-  .khutta-vision-inner.is-done .khutta-vision-support,
-  .khutta-vision-inner.is-done .khutta-vision-ask{
-    display:none;
-  }
-  .khutta-vision-inner.is-surveying h2,
-  .khutta-vision-inner.is-done h2{
-    font-size:17px;
-  }
-  .khutta-vision-inner.is-surveying .khutta-journey,
-  .khutta-vision-inner.is-done .khutta-journey{
-    padding:8px;
-    gap:4px;
-    margin-bottom:4px;
-  }
-  .khutta-vision-inner.is-surveying .khutta-journey-step,
-  .khutta-vision-inner.is-done .khutta-journey-step{
-    padding:8px 6px;
-    flex-direction:row;
-    gap:6px;
-  }
-  .khutta-vision-inner.is-surveying .khutta-journey-num,
-  .khutta-vision-inner.is-done .khutta-journey-num,
-  .khutta-vision-inner.is-surveying .khutta-journey-hint,
-  .khutta-vision-inner.is-done .khutta-journey-hint{
-    display:none;
-  }
-  .khutta-feedback{
-    margin-top:10px;
-    padding-top:12px;
-    border-top:1px solid #eef2f7;
-  }
-  .khutta-feedback-progress{
-    display:flex;
-    justify-content:center;
-    gap:6px;
-    margin:0 0 12px;
-  }
-  .khutta-feedback-progress span{
-    width:22px;
-    height:4px;
-    border-radius:999px;
-    background:#e4ebf3;
-  }
-  .khutta-feedback-progress span.is-on{background:var(--orange);}
-  .khutta-feedback-q{
-    display:none;
-    margin:0 0 10px;
-    padding:12px;
-    background:#f8fafc;
-    border:1px solid #eef2f7;
-    border-radius:14px;
-  }
-  .khutta-feedback-q.is-open{
-    display:block;
-    animation:khuttaReveal .28s ease;
-  }
-  .khutta-q-head{
-    display:flex;
-    align-items:flex-start;
-    gap:8px;
-    margin-bottom:10px;
-  }
-  .khutta-q-num{
-    flex-shrink:0;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    width:22px;
-    height:22px;
-    margin-top:1px;
-    border-radius:50%;
-    background:var(--orange-soft);
-    color:var(--orange-dark);
-    font-size:11px;
-    font-weight:700;
-  }
-  .khutta-feedback-q h3{
-    margin:0;
-    color:var(--navy);
-    font-size:14.5px;
-    font-weight:700;
-    line-height:1.45;
-  }
-  .khutta-q-hint{
-    display:block;
-    margin-top:2px;
-    color:#8a8d9a;
-    font-size:12px;
-    font-weight:500;
-  }
-  .khutta-optional{
-    color:#8a8d9a;
-    font-size:12px;
-    font-weight:500;
-  }
-  .khutta-mini-flow{
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    gap:6px;
-    margin:0 0 10px;
-    color:#5b6470;
-    font-size:12px;
-    font-weight:700;
-  }
-  .khutta-mini-flow span{
-    background:#fff;
-    border:1px solid #e8eef6;
-    border-radius:8px;
-    padding:3px 8px;
-  }
-  .khutta-chip-row{
-    display:flex;
-    flex-wrap:wrap;
-    gap:8px;
-  }
-  .khutta-chip-grid{
-    display:grid;
-    grid-template-columns:1fr 1fr;
-    gap:8px;
-  }
-  .khutta-chip{
-    border:1px solid #dce3ee;
-    background:#fff;
-    color:var(--navy);
-    border-radius:12px;
-    padding:9px 12px;
-    font-family:inherit;
-    font-size:13px;
-    font-weight:700;
-    cursor:pointer;
-    line-height:1.4;
-    text-align:center;
-    transition:background .15s ease, border-color .15s ease, color .15s ease, box-shadow .15s ease;
-  }
-  .khutta-chip:hover{border-color:#b7c4d6; background:#fff; box-shadow:0 1px 0 rgba(15,17,71,.04);}
-  .khutta-chip:focus-visible{
-    outline:2px solid var(--orange);
-    outline-offset:2px;
-  }
-  .khutta-chip.is-selected{
-    background:var(--orange-soft);
-    color:var(--orange-dark);
-    border-color:#e2c7a8;
-    box-shadow:none;
-  }
-  .khutta-feedback-field{
-    display:none;
-    margin-top:10px;
-  }
-  .khutta-feedback-field.is-open{display:block; animation:khuttaReveal .22s ease;}
-  .khutta-feedback-field label,
-  .khutta-feedback-comment label{
-    display:block;
-    margin:0 0 6px;
-    color:var(--navy);
-    font-size:13px;
-    font-weight:700;
-  }
-  .khutta-feedback-field input,
-  .khutta-feedback-comment textarea{
-    width:100%;
-    border:1px solid #dce3ee;
-    border-radius:11px;
-    padding:10px 12px;
-    font-family:inherit;
-    font-size:13.5px;
-    color:var(--text);
-    background:#fff;
-  }
-  .khutta-feedback-field input:focus,
-  .khutta-feedback-comment textarea:focus{
-    outline:none;
-    border-color:#93c5fd;
-    box-shadow:0 0 0 3px rgba(31,111,209,.12);
-  }
-  .khutta-feedback-comment{
-    display:none;
-    margin:0 0 10px;
-    padding:12px;
-    background:#f8fafc;
-    border:1px solid #eef2f7;
-    border-radius:14px;
-  }
-  .khutta-feedback-comment.is-open{display:block; animation:khuttaReveal .28s ease;}
-  .khutta-feedback-comment textarea{
-    min-height:58px;
-    resize:vertical;
-  }
-  .khutta-feedback-actions{
-    display:none;
-    position:sticky;
-    bottom:0;
-    margin:0 -22px -8px;
-    padding:12px 22px 16px;
-    background:linear-gradient(180deg, rgba(255,255,255,0) 0%, #fff 28%);
-  }
-  .khutta-feedback-actions.is-open{display:flex; flex-direction:column; gap:8px;}
-  .khutta-feedback-submit{
-    width:100%;
-    background:var(--orange);
-    color:#fff;
-    border:none;
-    border-radius:12px;
-    padding:12px 16px;
-    font-family:inherit;
-    font-size:14.5px;
-    font-weight:700;
-    cursor:pointer;
-    box-shadow:0 6px 14px rgba(196,138,82,.16);
-  }
-  .khutta-feedback-submit:hover:not(:disabled){filter:brightness(1.06);}
-  .khutta-feedback-submit:disabled{
-    opacity:.42;
-    cursor:not-allowed;
-    box-shadow:none;
-  }
-  .khutta-feedback-status{
-    margin:0;
-    color:#6b7280;
-    font-size:12.5px;
-    text-align:center;
-  }
-  .khutta-feedback-status.is-error{color:#c0392b;}
-  .khutta-feedback-done{
-    text-align:center;
-    padding:18px 8px 12px;
-    animation:khuttaReveal .28s ease;
-  }
-  .khutta-feedback-check{
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    width:46px;
-    height:46px;
-    margin:0 auto 12px;
-    border-radius:50%;
-    background:var(--orange-light);
-    color:var(--orange-dark);
-    font-size:20px;
-    font-weight:700;
-  }
-  .khutta-feedback-done h3{
-    margin:0 0 8px;
-    color:var(--navy);
-    font-size:20px;
-  }
-  .khutta-feedback-done p{
-    margin:0 0 4px;
-    color:#5b6470;
-    font-size:13.5px;
-    line-height:1.7;
-  }
-  .khutta-feedback-done .khutta-feedback-thanks{
-    color:#8a8d9a;
-    font-size:12.5px;
-    margin-bottom:14px;
-  }
-  .khutta-feedback-edit{
-    background:#fff;
-    border:1px solid #dce3ee;
-    color:var(--navy);
-    font-family:inherit;
-    font-size:13px;
-    font-weight:700;
-    cursor:pointer;
-    padding:8px 14px;
-    border-radius:999px;
-  }
-  .khutta-feedback-edit:hover{background:#f8fafc;}
-  .khutta-feedback-metrics{
-    display:none;
-    flex-wrap:wrap;
-    gap:8px;
-    margin:10px 0 0;
-  }
-  .khutta-feedback-metrics.is-ready{display:flex;}
-  .khutta-metric{
-    background:#f5f8fc;
-    border:1px solid #e4ebf3;
-    border-radius:9px;
-    padding:6px 10px;
-    color:var(--navy);
-    font-size:12.5px;
-    font-weight:700;
-  }
-  @media (prefers-reduced-motion: reduce){
-    .khutta-feedback-q,
-    .khutta-feedback-comment,
-    .khutta-feedback-actions,
-    .khutta-feedback-field,
-    .khutta-feedback-done{animation:none;}
-  }
-
   @media print{
     body *{visibility:hidden;}
     #docPreview, #docPreview *{visibility:visible;}
@@ -4501,14 +4022,6 @@
     .plans-library .saved-grid{
       grid-template-columns:1fr;
     }
-    .khutta-vision-head{padding:16px 16px 0;}
-    .khutta-vision-scroll{padding:10px 16px 8px;}
-    .khutta-vision-close{top:12px; left:12px;}
-    .khutta-vision-inner h2{font-size:18px;}
-    .khutta-feedback-actions{margin:0 -16px -8px; padding:12px 16px 14px;}
-    .khutta-chip-grid{grid-template-columns:1fr 1fr;}
-    .khutta-journey{padding:10px 8px;}
-    .khutta-journey-step{padding:10px 6px 9px;}
     .clickup-announce-inner{
       padding:8px 14px;
       gap:6px 10px;
@@ -4517,7 +4030,6 @@
     .clickup-announce-copy{width:100%; max-width:none;}
     .clickup-announce-main{font-size:12.5px;}
     .clickup-announce-note{font-size:11.5px;}
-    .vision-header-btn{display:none;}
     .header-secondary-btn,
     .guide-header-link{display:none;}
     .header-nav-secondary,
@@ -4619,25 +4131,6 @@
     table.doc-table th, table.doc-table td{padding:7px 8px;}
     table.doc-table td.task-date,
     table.doc-table td.task-days{white-space:normal; width:auto;}
-  }
-  @media (max-width: 520px){
-    .khutta-chip-grid{grid-template-columns:1fr;}
-    .khutta-journey{
-      flex-direction:column;
-      align-items:stretch;
-    }
-    .khutta-journey-arrow{
-      transform:rotate(-90deg);
-      align-self:center;
-    }
-    .khutta-vision-inner.is-surveying .khutta-journey,
-    .khutta-vision-inner.is-done .khutta-journey{
-      flex-direction:row;
-    }
-    .khutta-vision-inner.is-surveying .khutta-journey-arrow,
-    .khutta-vision-inner.is-done .khutta-journey-arrow{
-      transform:none;
-    }
   }
   .agent-card-wrap{padding:18px 24px 0;}
   .agent-card{
@@ -4743,7 +4236,6 @@
   <div class="app-toolbar">
     <div class="app-toolbar-inner">
       <div class="header-actions">
-        <button type="button" class="vision-header-btn" id="openVisionBtn">عندنا سالفة</button>
         <div class="header-nav-cluster header-nav-secondary" aria-label="روابط إضافية">
           <button type="button" class="advocate-header-btn header-secondary-btn" id="openAdvocateBtn" data-tooltip="خُطّة تبي مصلحتك" aria-label="عزّز لنا، خُطّة تبي مصلحتك">عزّز لنا</button>
         </div>
@@ -4755,7 +4247,6 @@
           <button type="button" class="header-more-btn" id="headerMoreBtn" aria-expanded="false" aria-controls="headerMoreMenu" aria-haspopup="true" aria-label="المزيد">⋯</button>
           <div class="header-more-menu" id="headerMoreMenu" role="menu">
             <button type="button" role="menuitem" id="openAdvocateBtnMobile">عزّز لنا</button>
-            <button type="button" role="menuitem" id="openVisionBtnMobile">عندنا سالفة</button>
             <button type="button" role="menuitem" id="openMyPlansBtnMobile">خططي</button>
             <button type="button" role="menuitem" id="startGuideFromMenu">علّمني خُطّة</button>
           </div>
@@ -4798,47 +4289,6 @@
     <div class="announce-dismiss-actions">
       <button type="button" class="announce-dismiss-keep" id="announceHideBtn">أفهم، يلا نخطط</button>
       <button type="button" class="announce-dismiss-hide" id="announceKeepBtn">لا خلاص، ورّني الإعلان</button>
-    </div>
-  </div>
-</div>
-
-<div id="khuttaVision" class="khutta-vision" role="dialog" aria-modal="true" aria-labelledby="khuttaVisionTitle">
-  <div class="khutta-vision-inner">
-    <div class="khutta-vision-head">
-      <button type="button" class="khutta-vision-close" id="khuttaVisionClose" aria-label="إغلاق">×</button>
-      <span class="khutta-vision-badge">وش الجاي؟ 👀</span>
-      <h2 id="khuttaVisionTitle">عجبتكم خُطّة؟ الجاية أريح</h2>
-    </div>
-    <div class="khutta-vision-scroll">
-      <p class="khutta-vision-lead">فكرتنا إن شغلك يجيك من Jira، تختار التذكرة وتقول «سوِّ لها خُطّة»، وخُطّة ترتب لك خطة التنفيذ… وبعدها نرسلها لـ ClickUp وتكمل متابعة الشغل هناك.</p>
-      <ol class="khutta-journey" aria-label="من Jira إلى خُطّة ثم ClickUp">
-        <li class="khutta-journey-step">
-          <span class="khutta-journey-num">1</span>
-          <span class="khutta-journey-name">Jira</span>
-          <span class="khutta-journey-hint">جيب التذكرة</span>
-        </li>
-        <li class="khutta-journey-arrow" aria-hidden="true">←</li>
-        <li class="khutta-journey-step is-focus">
-          <span class="khutta-journey-num">2</span>
-          <span class="khutta-journey-name">خُطّة</span>
-          <span class="khutta-journey-hint">خطط ورتّب</span>
-        </li>
-        <li class="khutta-journey-arrow" aria-hidden="true">←</li>
-        <li class="khutta-journey-step">
-          <span class="khutta-journey-num">3</span>
-          <span class="khutta-journey-name">
-            <span class="clickup-logo-mark" aria-hidden="true">
-              <svg class="clickup-logo" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path fill="#fff" d="M2 18.439l3.69-2.828c1.917 1.637 4.378 2.632 7.054 2.632 2.68 0 5.145-.998 7.062-2.632L24 18.439C21.237 21.294 17.761 23 13.745 23c-4.02 0-7.495-1.706-10.258-4.561h.513zm9.728-5.41c-2.68 0-5.145-.998-7.062-2.632L0 12.828C2.763 15.683 6.239 17.389 10.258 17.389c4.02 0 7.492-1.706 10.258-4.561l-3.69-2.828c-1.917 1.634-4.38 2.629-7.06 2.629h-.038zM13.717 0L6.975 10.163l3.805 2.912c1.882-1.403 2.713-1.87 4.351-1.87 1.115 0 1.908.247 3.06 1.042l3.852-2.943L13.717 0z"/></svg>
-            </span>
-            ClickUp
-          </span>
-          <span class="khutta-journey-hint">نفّذ وتابع</span>
-        </li>
-      </ol>
-      <p class="khutta-vision-support">بدل ما تنقل الشغل يدويًا بين الأدوات… نخلي الرحلة كلها أبسط.</p>
-      <p class="khutta-vision-ask">بس قبل ما نبني كل هذا، نبي نعرف: خُطّة فعلًا تستاهل نكمّل عليها؟</p>
-      <div id="khuttaFeedbackMetrics" class="khutta-feedback-metrics" hidden></div>
-      <div id="khuttaFeedbackRoot"></div>
     </div>
   </div>
 </div>
@@ -5427,7 +4877,8 @@
 <script>
 const ELM_LOGO_FIXED = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAQ4AAACUCAMAAABV5TcGAAABPlBMVEX///8FHUl2PLwAoeD/oWjMi9sAcc7/XTYFHkkAAA8AADsAADnw8fMACkBkZHcAFUUAAEDc3OEAGUcAADOrrre/wcj3+fzl5ukAEUMnMFRtc4gAADYAAC94fY8AACNRUGeXnauKjp0VJ1Dz8PlFUW3/8u/n3vKUbMoAVcdwLrmsddAAZcu7zer/ppT/gWe/q92UXceoiNP/Th1/TcCfn6f/m1z/5dgAABc7R2X/s4iOY8cAAAAAl93/p3P/2cX/wJ5qIbfGe9fSm99vvemb0O8fIEr/Z0CuktXRwue2ntkyM05dALJVV2Daz+zMq+JGitbmye0ASMSau+Zimdubd8x/pN3d6vdkZskAf9RoVMNlfNG+3/RKsOWPfdTzrKBsj7b/RwDUeHNTm8uqjKDpaFSPi6u7eoLial7/hlb/zLBEkulcAAAJ4klEQVR4nO2c+0ObSB7AJYlKCSQBCXm/jEmXtXdqNTHaGOOjatuLervW2jX32Nvbu/r//wMHyUAGGGBIINC9+fw4/YJ8P5kZ5kVXVggEAoFAIBAIBAKBQCAQCAQCgUAgEKJEsxn2E0SJ0fVO2I8QHdo7+0OiA9DcOR7KMaJjys2eLMdiRMeE9t6+KiNsHblQ/7pG8wOQEa6OXKoR4l/XudmP6YSoo/6xHAEd7d1hLAI6sj0mnQxdh7T3SY6Fr4PfquYpOnQdO0O4aoSlI9dgkhQdvo52zEwYOqRKVaAUwtexHw0dSYro0CE6DBAdBogOA4oOmujQ+b+sHZIF/V9cdCAuCYYl6eArheph1cSrv2jzVwcdrJgqQVceVoJ4PB2zjiCWfyS+V03mKTM0l2K1CLu+I9colRkBuigTbGsy6pDl4xvf/wTbOMzQFhkKBh3I2pHtlQXKcO0ydci7H/xfR2eLZRppg3KtHSLFmK9Zno7h/nXb/z+g/fBz1I4szVmuWZYOOfbgfztRONgULDnh6cj1LHVjWTpk+fVNIPtNfA/8wjQlaGDqqJR1CfqlArMMHcP9nYA23xpafWfKGQ6QxtLBlqfeaKHKcDpL0CEPr9sBDW/4FDPtRjNFXiNX53B0iKByCEyWhwh2qV3R8ek4KBlKb1iYVgWuxs8KxQyOji1uKrKcDerhELRjnwLpQQF1kHmmAhnH06GNvphlbr20MQahC9SdgxLIybMOSetI/dIhjfZuXTpIaXSN0YXeNecWEh0d7b3h/tnqvUO6Uvt6eIyh469rPz3O+RBR0dHeiQ3l3dXVs/ORXcLq6QX5NYaOH9a2797MJyQaOpo3x+ruiaJDEXKLfHFMTy9g6lhb2/75zTwtJgo6pJuHydGEqY7Vs9Vb61wEhGDrWNte+/zs/VEioGOkHU0AOhTOTV3IaC82DcHXoQi5++y5xYSuAzqaMNOhCpk9T/taD/GiQ+HuJ48tJmwdO/D6BaRDEQJajLSzG9OFedSxvXb3xtPjhKujvW/YjDfoUISoqY924RCPOlR+9tJicHU0AtAhvTYeTTDrWD27bz4MDSFz6Fjb/ozfYnB11DeADn1leHEdD6ajCRYdq6u7ppB5dKz9gN9gZjqgQquOlSxIPl3QShbXsSe76vhR9kHHto2OnBXQCCimyM8KtQl+PqUXZtNgwpbRyvgNoCPDm28KiLiObIHJmNEXO/OowvSsTF9cZsqgRCsQNpHQvWjrYIsZwQKl41KoF2mLiLOgNJJMxHWIhTR6/yAQ6Hy0deRSiHVvTwna7MbYEHEdYtp2AwFLhpAsZygPQqKtQ99AmBOGqfDFsod7RFqHVLfda8NBKPey0oqU3awymB3QHH2HHDtblo7su3evFqAsgvvwKRrzRu8y3nTI8kOzee6i40v/gnW562O8/4Q3DIsYsA45djxSy+7PHXR8vYvH+/1LpynI40U/HjcJ+e50yPLuB5Bk89ZOx9df4hP642c7IexlvD8Nenr6fnXIhqMJ7VuEDvnrl/44DuhfIIVIz+N+XI95+k51yLG9kfEf7m9NOuTYl7u4gUvLKob0fGEM0YX4poMN9ODbRIfSg1qPJjTvz89mOqwy1BZjEvJ4Ee9bgp581SEeuHXjC6HqGO6ijyY071fPgA756y+WRFXGUJ/6eDlGxfQnQvzRka28TwWsQ5Y/2J1nktq3Z6oOOYaWoXIBtg6ky7FdSP/OHx1so5dMBqzj02unowlS+/zsR/mLrYyJEPV6pZ040H/yQYdYy+fh1bAguB65dE3S6G9PTpmqXDrLUHlaVAefyqvHTAPWgcHf/4Ghw7H+qCELvhDEEjeZ/Yav40///PVfTplOGsuzbc+hhyyECKZ7EdDx9u36b7ZCxtq71r4rHc+xUWtGZKKjY3397b9/RwoZX87ibN4tcMj8REuHIuTX3xGZGhuBtUftm0PmJWo61t+u/8fUp15YtxrNg/QLrHaS47MGeKtChA7TRdMrZ7KQhT4AdKgtBu5CMKZw6BAz2UaxVoDppSqiOQOrDrayWbBQq9Snpy/5BqLQF3QdCv/9TWsEz3bKH8EE32ENAIavfEwyXB7aDclzTJJOicYwhI5iybKRkueSXK3OrrD1WnJ2S47J9Bq+Ha2EdaxfqV1IHzGZnSGpoxAlBKuKijUmb1kMp2mB2TSenEbpQCy10pTAUcV6Ks0ZbkdxwpZfFcSgQxWidBrOv7v0OL7Am4iLBbuF8LRhxxpXh5q8kBasGxYCU/DJh0nH+ts/t1yvwXydZG1tqAnA9QNfhx2Zgj/tZR4dePA1xmFLIM1B/cfiOqjSli9vmOB01LUDCEIeRvtYg0nNfk8nHenZpbPkofuBlkMf+nJwPzAdvPaBQXqzBvMR+BCg6uGgQyjoV/a01Kk0dD9qej86s+XHUwemIwtSTBfEHAuRrQEfpYZeve110ExD0q7kG9oRjzJ0R+0TCKrqR2sJSod2uItKmz/7BV+00MzsixYHHaU6dGkPVLgq3DCKjI+fuQSlIweeUnhvGnKtsLVpJ5Df1J8fV0cDHCzbgAu1j6CSfnxuHZiOVMZFB8XMraNkeEuXfew8QtSxMa8OOlmECjUd3PepQ9J0lJaso3vkmtogcRWsDkqZZDSMFIQwdLSOOonOqWtIwijEfx15xoQ2elimjtZLR0210xnYh5yqEQrfAtVhy/J0tAYnINVE56hrE5LQQk4S367+wDpa3SMt00kFOUUIMYQoQq6uAtNBo6GSy9HRPe3AqSpCEi9dc0jCGKIEXQWkg0uaOw9AdRk6Wi+WTNUWM4Cy7L6cWEMS0xbjuw6h1qjY4HmQ7llHa3CEylRpMUcDPQQpAwgJYNwhsTboy0hB6RgcIaoGEHIy7UIcQpSgb+uBD8MQeB2k4+noHtnmOUER0j21rRqggvikgwUfs82vg0bpoD3UjoHD7z6tIF2MkIUs6EgHYIKfx5hoBtRYWuZ3iiHTzssKNPayCfFraXC2/PP+wDU2uK4U3ZOqqR6BkK5tc+mc+iZDXTnWXi2lahnJ4dwTfA8v2sEJMlW4EbygbfjVTgAHbmvhLhN8ZN/hsXaonFqFnLy4h9hPbuaDT7l8fbGsQbp5zHli7RFMbxjlLexjOwE4bTth6Fj4zTIDGlxo4w1LyCksw992oj1oIWNjYqm1YwUanc5Go3YhncSp3+1EI7u1Yd2yXlyHl65Uo6VOTIxzFUvIwDVkQfh6oczkbb6Jw1krpXB0TIW7LQ4qM1u3TJVexr+RBgqJF4s9ZgMJ9KJ9pf33rbqOVBUEwYvmjcNpYTUFFYqvQGFhxZmWe6YYIYvC5ngb9G0z1vo/xOWsRTaFiIsJBAKBQCAQCAQCgUAgEAgEAoFAIBDc+B8GTOCbLjuFNwAAAABJRU5ErkJggg==";
 let logoDataUrl = null; // product logo (optional, per-project)
-let reqItems = [{text:'', features:'', startDate:'', endDate:'', sprintId:''}];
+let reqItems = [{text:'', features:'', startDate:'', endDate:'', sprintId:'', assignee:''}];
+let reqAssigneesReady = false;
 let expandedReqIndex = 0;
 let reqSearchQuery = '';
 let rangePickerState = {
@@ -5500,8 +4951,46 @@ function blankReqItem(overrides){
     startDate: '',
     endDate: '',
     sprintId: '',
+    assignee: '',
     ...(overrides || {})
   };
+}
+
+function fillReqAssigneeOptions(select, value){
+  const current = String(value || '');
+  const team = reqAssigneesReady ? selectedAssignees.slice() : [];
+  const others = reqAssigneesReady
+    ? EMPLOYEE_LIST.map(p => p.ar).filter(name => !team.includes(name))
+    : [];
+  if(current && !team.includes(current) && !others.includes(current)) others.unshift(current);
+  select.replaceChildren(new Option('— اختر المسؤول —', ''));
+  const addGroup = (label, names) => {
+    if(!names.length) return;
+    const group = document.createElement('optgroup');
+    group.label = label;
+    names.forEach(name => group.appendChild(new Option(name, name)));
+    select.appendChild(group);
+  };
+  addGroup('فريق المشروع', team);
+  addGroup(team.length ? 'باقي الموظفين' : 'الموظفون', others);
+  select.value = current;
+}
+
+function syncReqAssigneeOptions(){
+  document.querySelectorAll('#reqList .req-assignee-field select').forEach(select => {
+    fillReqAssigneeOptions(select, select.value);
+  });
+}
+
+function ensureProjectAssignee(name){
+  if(!name || selectedAssignees.includes(name)) return;
+  selectedAssignees.push(name);
+  if(!(name in assigneeGrades)) assigneeGrades[name] = '';
+  syncAssignedHidden();
+  renderAssignedTags();
+  updateTriggerText();
+  renderMultiselectList();
+  renderCostTable();
 }
 
 function getAssignableSprints(){
@@ -5531,13 +5020,13 @@ function syncReqSprintAssignHint(){
   const assignable = getAssignableSprints();
   if(!enabled){
     hint.hidden = false;
-    hint.textContent = 'عشان تربطين البنود بالسبرنتات: فعّلي «إضافة حقل لكل سبرنت» فوق، ثم اختاري السبرنت داخل كل بند.';
+    hint.textContent = 'عشان تربط البنود بالسبرنتات: فعّلي «إضافة حقل لكل سبرنت» فوق، ثم اختاري السبرنت داخل كل بند.';
     return;
   }
   hint.hidden = false;
   hint.textContent = assignable.length
     ? 'اختاري السبرنت لكل بند من القائمة داخل البند — تظهر مجمّعة في خطة العمل.'
-    : 'أضيفي سبرنت واحد على الأقل عشان تربطين البنود.';
+    : 'أضيفي سبرنت واحد على الأقل عشان تربط البنود.';
 }
 
 function renderReqList(opts){
@@ -5598,6 +5087,11 @@ function renderReqList(opts){
     const dateChip = document.createElement('span');
     dateChip.className = 'req-chip';
     syncReqDateChip(dateChip, item);
+    const assigneeChip = document.createElement('span');
+    assigneeChip.className = 'req-chip';
+    assigneeChip.hidden = !item.assignee;
+    assigneeChip.textContent = item.assignee || '';
+    chips.appendChild(assigneeChip);
     chips.appendChild(featChip);
     chips.appendChild(sprintChip);
     chips.appendChild(dateChip);
@@ -5798,6 +5292,27 @@ function renderReqList(opts){
     meta.appendChild(main);
     meta.appendChild(datesCol);
     body.appendChild(textWrap);
+
+    const assigneeWrap = document.createElement('div');
+    assigneeWrap.className = 'req-meta-field req-assignee-field';
+    const assigneeLabel = document.createElement('label');
+    assigneeLabel.textContent = 'المسؤول عن البند';
+    const assigneeSelect = document.createElement('select');
+    assigneeSelect.id = `reqAssignee_${i}`;
+    assigneeLabel.htmlFor = assigneeSelect.id;
+    fillReqAssigneeOptions(assigneeSelect, item.assignee);
+    assigneeSelect.addEventListener('change', () => {
+      const name = assigneeSelect.value || '';
+      reqItems[i].assignee = name;
+      assigneeChip.hidden = !name;
+      assigneeChip.textContent = name;
+      ensureProjectAssignee(name);
+      if(typeof scheduleRegen === 'function') scheduleRegen(200);
+    });
+    assigneeWrap.appendChild(assigneeLabel);
+    assigneeWrap.appendChild(assigneeSelect);
+    body.appendChild(assigneeWrap);
+
     if(isFeaturesEnabled() || isTaskDatesEnabled() || showSprintAssign){
       body.appendChild(meta);
     }
@@ -6091,8 +5606,12 @@ function renderAssignedTags(){
   });
 }
 
+reqAssigneesReady = true;
+syncReqAssigneeOptions();
+
 function syncAssignedHidden(){
   document.getElementById('assigned').value = selectedAssignees.join('، ');
+  syncReqAssigneeOptions();
 }
 
 function updateTriggerText(){
@@ -7139,7 +6658,8 @@ function buildLocalPlan(scopeItems, depsNotes, lang, includeFeatures){
         ? (Number.isFinite(featNum) && featNum > 0 ? featNum : 1)
         : 0,
       sprintId,
-      sprintLabel: (sprintId && sprintLookup[sprintId]) || item.sprintLabel || ''
+      sprintLabel: (sprintId && sprintLookup[sprintId]) || item.sprintLabel || '',
+      assignee: item.assignee || ''
     };
   });
   const totalFeatures = showFeatures ? sumScopeFeatures(scopeItems) : 0;
@@ -7273,7 +6793,8 @@ function renderDoc({ticketId, projectName, teamTag, sprintNum, tasks, featureCou
     holidays: holidayList
   });
 
-  const taskColCount = 2 + (showTaskDates ? 2 : 0) + (includeFeatures ? 1 : 0);
+  const showTaskAssignee = (tasks || []).some(task => task && typeof task === 'object' && task.assignee);
+  const taskColCount = 2 + (showTaskAssignee ? 1 : 0) + (showTaskDates ? 2 : 0) + (includeFeatures ? 1 : 0);
 
   function renderTaskRow(t, num){
     const text = typeof t === 'string' ? t : (t.text || '');
@@ -7290,6 +6811,7 @@ function renderDoc({ticketId, projectName, teamTag, sprintNum, tasks, featureCou
     return `<tr>
       <td class="task-num">${num}</td>
       <td class="task-text">${escapeHtml(text)}</td>
+      ${showTaskAssignee ? `<td class="task-assignee">${escapeHtml((t && t.assignee) || '—')}</td>` : ''}
       ${dateCells}
       ${featCell}
     </tr>`;
@@ -7478,6 +7000,7 @@ function renderDoc({ticketId, projectName, teamTag, sprintNum, tasks, featureCou
         <tr>
           <th class="task-num">#</th>
           <th>${L.task}</th>
+          ${showTaskAssignee ? `<th class="task-assignee">${L.assigned}</th>` : ''}
           ${showTaskDates ? `<th>${L.date}</th><th class="task-days">${L.days}</th>` : ''}
           ${includeFeatures ? `<th class="task-features" style="width:14%">${L.features}</th>` : ''}
         </tr>
@@ -8146,7 +7669,8 @@ function getPlanComparePayload(source){
     features: Number(item.features) || 0,
     startDate: item.startDate || '',
     endDate: item.endDate || '',
-    sprintId: item.sprintId || ''
+    sprintId: item.sprintId || '',
+    assignee: item.assignee || ''
   }));
   const team = source.team || {};
   const assignees = [...(team.assignees || form.selectedAssignees || [])].map(String).sort();
@@ -8690,6 +8214,7 @@ function collectClickUpPlanPayload(){
           ? (task.endDate || (form.tbdEnd ? '' : (form.endDate || '')))
           : ''),
       features: task.features || 0,
+      assignee: task.assignee || '',
       kind: task.fixedPhase ? 'phase' : 'scope'
     }))
   };
@@ -8803,7 +8328,8 @@ function applyFormSnapshot(form){
           features: item.features == null ? '' : item.features,
           startDate: item.startDate || '',
           endDate: item.endDate || '',
-          sprintId: item.sprintId || ''
+          sprintId: item.sprintId || '',
+          assignee: item.assignee || ''
         }))
       : [blankReqItem()];
     expandedReqIndex = defaultExpandedReqIndex();
@@ -9700,7 +9226,7 @@ function isTourOpen(){
 }
 function isOtherModalOpen(){
   return [
-    'welcomeOverlay', 'tipsOverlay', 'announceDismissOverlay', 'khuttaVision',
+    'welcomeOverlay', 'tipsOverlay', 'announceDismissOverlay',
     'advocateOverlay', 'milestoneOverlay', 'deletePlanOverlay',
     'planVersionsOverlay', 'plansLibraryOverlay', 'authOverlay', 'planShareOverlay'
   ].some(id => document.getElementById(id)?.classList.contains('open'));
@@ -9735,7 +9261,6 @@ function closeOverlaysForTour(){
   closeHeaderMore();
   hideGuideAsk();
   document.getElementById('tipsOverlay').classList.remove('open');
-  document.getElementById('khuttaVision').classList.remove('open');
   document.getElementById('advocateOverlay').classList.remove('open');
   document.getElementById('announceDismissOverlay').classList.remove('open');
   document.getElementById('welcomeOverlay').classList.remove('open');
@@ -9857,14 +9382,6 @@ function tourPrev(){
   if(tourIndex <= 0) return;
   tourIndex -= 1;
   renderTourStep();
-}
-function showKhuttaVision(){
-  document.getElementById('khuttaVision').classList.add('open');
-  const closeBtn = document.getElementById('khuttaVisionClose');
-  if(closeBtn) closeBtn.focus();
-}
-function hideKhuttaVision(){
-  document.getElementById('khuttaVision').classList.remove('open');
 }
 const ADVOCATE_SUBJECT = 'خُطّة تستاهل نكمّل عليها';
 const ADVOCATE_BODY = 'السلام عليكم،\n\nجربت خُطّة وشفت إنها جدًا مفيدة في ترتيب وتوحيد خطط المشاريع وتسهّل علينا التخطيط بشكل واضح.\n\nأشوف إنها تستاهل تكون أداة داخلية في علم، ونكمّل تطويرها وربطها مع Jira وClickUp عشان تصير الرحلة من استلام الطلب إلى التخطيط والتنفيذ أسهل.\n\nباختصار: خُطّة أرهب Tool فيك يا علم 😂';
@@ -10609,15 +10126,6 @@ document.getElementById('announceDismissOverlay').addEventListener('click', (e) 
 });
 syncAnnouncementVisibility();
 
-document.getElementById('openVisionBtn').addEventListener('click', showKhuttaVision);
-document.getElementById('openVisionBtnMobile').addEventListener('click', () => {
-  closeHeaderMore();
-  showKhuttaVision();
-});
-document.getElementById('khuttaVisionClose').addEventListener('click', hideKhuttaVision);
-document.getElementById('khuttaVision').addEventListener('click', (e) => {
-  if(e.target.id === 'khuttaVision') hideKhuttaVision();
-});
 document.getElementById('openTipsBtn').addEventListener('click', showKhuttaTips);
 document.getElementById('tipsClose').addEventListener('click', hideKhuttaTips);
 document.getElementById('tipsStartBtn').addEventListener('click', () => {
@@ -10665,10 +10173,6 @@ document.addEventListener('keydown', (e) => {
   }
   if(document.getElementById('advocateOverlay').classList.contains('open')){
     hideAdvocateModal();
-    return;
-  }
-  if(document.getElementById('khuttaVision').classList.contains('open')){
-    hideKhuttaVision();
     return;
   }
   if(document.getElementById('announceDismissOverlay').classList.contains('open')){
@@ -11458,320 +10962,6 @@ if(!hasWelcomeSeen() && !isSharedPlanView){
   showKhuttaWelcome();
 }
 
-
-const FEEDBACK_ENDPOINT = '';
-const FEEDBACK_METRICS_ENDPOINT = '';
-const FEEDBACK_SUBMITTED_KEY = 'khuttaFeedbackSubmitted';
-const FEEDBACK_LAST_KEY = 'khuttaFeedbackLast';
-const KHUTTA_FEEDBACK_VERSION = '1.0';
-
-const FEEDBACK_EXPERIENCE = [
-  { value: 'great', label: '🔥 رهيبة، وفرت علي' },
-  { value: 'good', label: '👍 حلوة ومفيدة' },
-  { value: 'needs-improvement', label: '🤔 تحتاج شوية تحسين' },
-  { value: 'not-for-me', label: '😅 ما ناسبتني' }
-];
-const FEEDBACK_FUTURE = [
-  { value: 'definitely', label: '🔥 أكيد، هذا اللي نحتاجه' },
-  { value: 'likely', label: '👍 غالبًا' },
-  { value: 'maybe', label: '🤔 ممكن' },
-  { value: 'current-is-enough', label: 'لا، خُطّة الحالية تكفيني' }
-];
-const FEEDBACK_FEATURES = [
-  { value: 'jira-import', label: 'جيب تذاكري من Jira' },
-  { value: 'make-plan', label: 'سوِّ لها خُطّة' },
-  { value: 'clickup-export', label: 'إرسال الخطة لـ ClickUp' },
-  { value: 'full-journey', label: 'كل الرحلة 🔥' },
-  { value: 'other', label: 'شيء ثاني' }
-];
-
-function emptyFeedbackState(){
-  return {
-    experience: '',
-    futureWorkflowInterest: '',
-    interestedFeatures: [],
-    otherNote: '',
-    comment: ''
-  };
-}
-
-function hasFeedbackSubmitted(){
-  return localStorage.getItem(FEEDBACK_SUBMITTED_KEY) === 'true';
-}
-
-function readLastFeedback(){
-  try{
-    const raw = localStorage.getItem(FEEDBACK_LAST_KEY);
-    if(!raw) return null;
-    const data = JSON.parse(raw);
-    if(!data || typeof data !== 'object') return null;
-    return data;
-  }catch(_err){
-    return null;
-  }
-}
-
-function hydrateFeedbackState(saved){
-  const state = emptyFeedbackState();
-  if(!saved) return state;
-  state.experience = FEEDBACK_EXPERIENCE.some(item => item.value === saved.experience) ? saved.experience : '';
-  state.futureWorkflowInterest = FEEDBACK_FUTURE.some(item => item.value === saved.futureWorkflowInterest) ? saved.futureWorkflowInterest : '';
-  state.interestedFeatures = Array.isArray(saved.interestedFeatures)
-    ? saved.interestedFeatures.filter(value => FEEDBACK_FEATURES.some(item => item.value === value))
-    : [];
-  state.comment = typeof saved.comment === 'string' ? saved.comment : '';
-  state.otherNote = typeof saved.otherNote === 'string' ? saved.otherNote : '';
-  return state;
-}
-
-function renderFeedbackChips(items, selected, multi){
-  return items.map(item => {
-    const isOn = multi ? selected.includes(item.value) : selected === item.value;
-    return `<button type="button" class="khutta-chip${isOn ? ' is-selected' : ''}" data-feedback-value="${item.value}" aria-pressed="${isOn}">${item.label}</button>`;
-  }).join('');
-}
-
-function renderFeedbackSuccess(mode){
-  if(mode === 'returning'){
-    return `<div class="khutta-feedback-done">
-      <span class="khutta-feedback-check" aria-hidden="true">✓</span>
-      <h3>رأيك وصلنا ✓</h3>
-      <p>الجاي؟ يمكن Jira → خُطّة → ClickUp 👀</p>
-      <p class="khutta-feedback-thanks">تقدر تعدّل رأيك في أي وقت.</p>
-      <button type="button" class="khutta-feedback-edit" id="khuttaFeedbackEdit">تعديل رأيي</button>
-    </div>`;
-  }
-  return `<div class="khutta-feedback-done">
-    <span class="khutta-feedback-check" aria-hidden="true">✓</span>
-    <h3>وصلنا رأيك ✓</h3>
-    <p>إذا شفت Jira وClickUp داخل خُطّة قريب… اعرف إنكم السبب 😂</p>
-    <p class="khutta-feedback-thanks">شكرًا لأنكم تساعدونا نخلي التخطيط أسهل 🤝</p>
-    <button type="button" class="khutta-feedback-edit" id="khuttaFeedbackEdit">تعديل رأيي</button>
-  </div>`;
-}
-
-function renderFeedbackForm(state, statusText, isError, submitting){
-  const showQ2 = !!state.experience;
-  const showQ3 = showQ2 && !!state.futureWorkflowInterest;
-  const showOther = state.interestedFeatures.includes('other');
-  const canSubmit = showQ3 && state.interestedFeatures.length > 0 && !submitting;
-  const helper = statusText
-    ? `<p class="khutta-feedback-status${isError ? ' is-error' : ''}">${escapeHtml(statusText)}</p>`
-    : (showQ3 && !canSubmit && !submitting ? '<p class="khutta-feedback-status">اختَر شيء واحد على الأقل عشان نرسل رأيك</p>' : '');
-  return `<div class="khutta-feedback">
-    <div class="khutta-feedback-progress" aria-hidden="true">
-      <span class="is-on"></span>
-      <span${showQ2 ? ' class="is-on"' : ''}></span>
-      <span${showQ3 ? ' class="is-on"' : ''}></span>
-    </div>
-    <div class="khutta-feedback-q is-open" data-feedback-step="experience">
-      <div class="khutta-q-head">
-        <span class="khutta-q-num">1</span>
-        <h3>كيف كانت تجربتك مع خُطّة؟</h3>
-      </div>
-      <div class="khutta-chip-row khutta-chip-grid">${renderFeedbackChips(FEEDBACK_EXPERIENCE, state.experience, false)}</div>
-    </div>
-    <div class="khutta-feedback-q${showQ2 ? ' is-open' : ''}" data-feedback-step="future">
-      <div class="khutta-q-head">
-        <span class="khutta-q-num">2</span>
-        <div>
-          <h3>لو صارت الرحلة كذا، بتستخدمها؟</h3>
-        </div>
-      </div>
-      <p class="khutta-mini-flow" dir="ltr"><span>Jira</span> → <span>خُطّة</span> → <span>ClickUp</span></p>
-      <div class="khutta-chip-row khutta-chip-grid">${renderFeedbackChips(FEEDBACK_FUTURE, state.futureWorkflowInterest, false)}</div>
-    </div>
-    <div class="khutta-feedback-q${showQ3 ? ' is-open' : ''}" data-feedback-step="features">
-      <div class="khutta-q-head">
-        <span class="khutta-q-num">3</span>
-        <div>
-          <h3>وش أكثر شيء متحمس له؟</h3>
-          <span class="khutta-q-hint">تقدر تختار أكثر من شيء</span>
-        </div>
-      </div>
-      <div class="khutta-chip-row">${renderFeedbackChips(FEEDBACK_FEATURES, state.interestedFeatures, true)}</div>
-      <div class="khutta-feedback-field${showOther ? ' is-open' : ''}">
-        <label for="khuttaFeedbackOther">شيء ثاني</label>
-        <input id="khuttaFeedbackOther" type="text" maxlength="180" placeholder="وش في بالك؟ 👀" value="${escapeHtml(state.otherNote)}">
-      </div>
-    </div>
-    <div class="khutta-feedback-comment${showQ3 ? ' is-open' : ''}">
-      <label for="khuttaFeedbackComment">عندك ملاحظة تساعدنا نطور خُطّة؟ <span class="khutta-optional">اختياري</span></label>
-      <textarea id="khuttaFeedbackComment" maxlength="500" placeholder="قول اللي بخاطرك… ما نزعل 😂">${escapeHtml(state.comment)}</textarea>
-    </div>
-    <div class="khutta-feedback-actions${showQ3 ? ' is-open' : ''}">
-      <button type="button" class="khutta-feedback-submit" id="khuttaFeedbackSubmit" ${canSubmit ? '' : 'disabled'}>${submitting ? 'قاعدين نرسله...' : 'أرسل رأيي ←'}</button>
-      ${helper}
-    </div>
-  </div>`;
-}
-
-function buildKhuttaFeedbackPayload(state){
-  const commentParts = [];
-  if(state.comment.trim()) commentParts.push(state.comment.trim());
-  if(state.interestedFeatures.includes('other') && state.otherNote.trim()){
-    commentParts.push(state.otherNote.trim());
-  }
-  return {
-    experience: state.experience,
-    futureWorkflowInterest: state.futureWorkflowInterest,
-    interestedFeatures: state.interestedFeatures.slice(),
-    comment: commentParts.join(' — '),
-    submittedAt: new Date().toISOString(),
-    version: KHUTTA_FEEDBACK_VERSION
-  };
-}
-
-async function submitKhuttaFeedback(feedback){
-  if(!feedback || !feedback.experience || !feedback.futureWorkflowInterest || !Array.isArray(feedback.interestedFeatures)){
-    throw new Error('incomplete');
-  }
-  if(FEEDBACK_ENDPOINT){
-    const res = await fetch(FEEDBACK_ENDPOINT, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(feedback)
-    });
-    if(!res.ok) throw new Error('endpoint');
-  }
-  localStorage.setItem(FEEDBACK_SUBMITTED_KEY, 'true');
-  localStorage.setItem(FEEDBACK_LAST_KEY, JSON.stringify(feedback));
-}
-
-function renderKhuttaFeedbackMetrics(metrics){
-  const box = document.getElementById('khuttaFeedbackMetrics');
-  if(!box) return;
-  if(!metrics || typeof metrics !== 'object'){
-    box.hidden = true;
-    box.classList.remove('is-ready');
-    box.innerHTML = '';
-    return;
-  }
-  const chips = [];
-  if(Number.isFinite(metrics.triedCount)) chips.push(`${metrics.triedCount} شخص جرّبوا خُطّة`);
-  if(Number.isFinite(metrics.futureWorkflowCount)) chips.push(`${metrics.futureWorkflowCount} يبون Jira → خُطّة → ClickUp 🔥`);
-  if(Number.isFinite(metrics.jiraInterestPercent)) chips.push(`${metrics.jiraInterestPercent}% يبون ربط Jira`);
-  if(!chips.length){
-    box.hidden = true;
-    box.classList.remove('is-ready');
-    box.innerHTML = '';
-    return;
-  }
-  box.hidden = false;
-  box.classList.add('is-ready');
-  box.innerHTML = chips.map(text => `<span class="khutta-metric">${escapeHtml(text)}</span>`).join('');
-}
-
-async function loadKhuttaFeedbackMetrics(){
-  if(!FEEDBACK_METRICS_ENDPOINT){
-    renderKhuttaFeedbackMetrics(null);
-    return;
-  }
-  try{
-    const res = await fetch(FEEDBACK_METRICS_ENDPOINT);
-    if(!res.ok){
-      renderKhuttaFeedbackMetrics(null);
-      return;
-    }
-    renderKhuttaFeedbackMetrics(await res.json());
-  }catch(_err){
-    renderKhuttaFeedbackMetrics(null);
-  }
-}
-
-function initKhuttaFeedback(){
-  const root = document.getElementById('khuttaFeedbackRoot');
-  if(!root) return;
-  let state = hydrateFeedbackState(readLastFeedback());
-  let editing = !hasFeedbackSubmitted();
-  let submitting = false;
-  let revealedStep = 0;
-
-  function syncVisionMode(done){
-    const inner = document.querySelector('#khuttaVision .khutta-vision-inner');
-    if(!inner) return;
-    inner.classList.toggle('is-surveying', !done && !!state.experience);
-    inner.classList.toggle('is-done', done);
-  }
-
-  function feedbackStep(current){
-    if(current.futureWorkflowInterest) return 3;
-    if(current.experience) return 2;
-    return 1;
-  }
-
-  function paint(statusText, isError){
-    if(!editing && hasFeedbackSubmitted()){
-      syncVisionMode(true);
-      root.innerHTML = renderFeedbackSuccess(statusText === 'just-submitted' ? 'fresh' : 'returning');
-      return;
-    }
-    syncVisionMode(false);
-    root.innerHTML = renderFeedbackForm(state, statusText, isError, submitting);
-    const stepNow = feedbackStep(state);
-    if(stepNow > revealedStep){
-      revealedStep = stepNow;
-      const openQs = root.querySelectorAll('.khutta-feedback-q.is-open');
-      const newest = openQs[openQs.length - 1];
-      if(newest && revealedStep > 1){
-        requestAnimationFrame(() => newest.scrollIntoView({ block: 'nearest', behavior: 'smooth' }));
-      }
-    }
-  }
-
-  root.addEventListener('click', async (e) => {
-    if(e.target.id === 'khuttaFeedbackEdit'){
-      editing = true;
-      revealedStep = 0;
-      state = hydrateFeedbackState(readLastFeedback());
-      paint();
-      return;
-    }
-    const chip = e.target.closest('.khutta-chip');
-    if(chip){
-      const step = chip.closest('[data-feedback-step]');
-      const value = chip.dataset.feedbackValue;
-      if(!step || !value) return;
-      if(step.dataset.feedbackStep === 'experience'){
-        state.experience = value;
-      }else if(step.dataset.feedbackStep === 'future'){
-        state.futureWorkflowInterest = value;
-      }else if(step.dataset.feedbackStep === 'features'){
-        if(state.interestedFeatures.includes(value)){
-          state.interestedFeatures = state.interestedFeatures.filter(item => item !== value);
-        }else{
-          state.interestedFeatures = state.interestedFeatures.concat(value);
-        }
-      }
-      paint();
-      return;
-    }
-    if(e.target.id === 'khuttaFeedbackSubmit'){
-      if(submitting) return;
-      submitting = true;
-      paint();
-      try{
-        await submitKhuttaFeedback(buildKhuttaFeedbackPayload(state));
-        editing = false;
-        submitting = false;
-        paint('just-submitted');
-      }catch(_err){
-        submitting = false;
-        paint('ما قدرنا نرسل رأيك الحين، جرّب مرة ثانية.', true);
-      }
-    }
-  });
-
-  root.addEventListener('input', (e) => {
-    if(e.target.id === 'khuttaFeedbackOther') state.otherNote = e.target.value;
-    if(e.target.id === 'khuttaFeedbackComment') state.comment = e.target.value;
-  });
-
-  paint();
-  loadKhuttaFeedbackMetrics();
-}
-
-initKhuttaFeedback();
 
 function sanitizeDownloadPart(value){
   return String(value || '')

@@ -28,6 +28,7 @@
    * @property {string} [startDate]
    * @property {string} [dueDate]
    * @property {number} [features]
+   * @property {string} [assignee]
    * @property {string} [kind]
    */
 

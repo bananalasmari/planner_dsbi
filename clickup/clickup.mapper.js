@@ -81,7 +81,8 @@
       .map(task => {
         const dates = [task.startDate, task.dueDate].filter(isIsoDate).join(' → ');
         const feats = source.includeFeatures && task.features ? ` · ${task.features} features` : '';
-        return `${task.name}${dates ? ` (${dates})` : ''}${feats}`;
+        const owner = task.assignee ? ` · ${task.assignee}` : '';
+        return `${task.name}${dates ? ` (${dates})` : ''}${feats}${owner}`;
       });
 
     const phaseLines = [
@@ -111,6 +112,7 @@
     const startDate = pickDate(task && task.startDate, plan.startDate);
     const dueDate = pickDate(task && task.dueDate, plan.dueDate);
     const bits = [];
+    if (task && task.assignee) bits.push(`Assigned: ${task.assignee}`);
     if (plan.includeFeatures && task && task.features) bits.push(`Features: ${task.features}`);
     if (startDate || dueDate) bits.push(`Dates: ${startDate || 'TBD'} → ${dueDate || 'TBD'}`);
     const featureCount = task && Number(task.features) > 0
