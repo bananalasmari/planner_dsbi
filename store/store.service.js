@@ -7,6 +7,8 @@ const cryptoUtil = require('./store.crypto');
 const DATA_DIR = path.join(__dirname, '..', 'data');
 const USERS_FILE = path.join(DATA_DIR, 'users.json');
 const PLANS_DIR = path.join(DATA_DIR, 'plans');
+const DELETED_PLANS_DIR = path.join(DATA_DIR, 'deleted-plans');
+const DELETED_PLANS_STORE = 'khutta-deleted-plans';
 
 function ensureLocalDirs() {
   if (!fs.existsSync(DATA_DIR)) fs.mkdirSync(DATA_DIR, { recursive: true });
@@ -110,17 +112,83 @@ function plansFileFor(userId) {
   return path.join(PLANS_DIR, `${userId}.json`);
 }
 
-async function getPlans(userId) {
+function cleanPlanIds(ids) {
+  if (!Array.isArray(ids)) return [];
+  const clean = ids
+    .filter(value => typeof value === 'string' || typeof value === 'number')
+    .map(value => String(value).trim())
+    .filter(value => value && value.length <= 120);
+  return [...new Set(clean)];
+}
+
+function deletedPlansFileFor(userId) {
+  return path.join(DELETED_PLANS_DIR, `${userId}.json`);
+}
+
+// One blob per deleted plan, so a stale read can never drop an earlier deletion.
+function deletedPlanPrefix(userId) {
+  return `${encodeURIComponent(userId)}/`;
+}
+
+async function getDeletedPlanIds(userId) {
   const id = String(userId || '').trim();
   if (!id) return [];
   if (useNetlifyBlobs()) {
+    const store = await getBlobStore(DELETED_PLANS_STORE);
+    const prefix = deletedPlanPrefix(id);
+    const listed = await store.list({ prefix });
+    return cleanPlanIds((listed.blobs || []).map(blob => {
+      try {
+        return decodeURIComponent(blob.key.slice(prefix.length));
+      } catch (_err) {
+        return '';
+      }
+    }));
+  }
+  return cleanPlanIds(readJsonFile(deletedPlansFileFor(id), []));
+}
+
+async function addDeletedPlanIds(userId, ids) {
+  const existing = await getDeletedPlanIds(userId);
+  const known = new Set(existing);
+  const added = cleanPlanIds(ids).filter(planId => !known.has(planId));
+  if (!added.length) return existing;
+  const all = existing.concat(added);
+  if (useNetlifyBlobs()) {
+    const store = await getBlobStore(DELETED_PLANS_STORE);
+    const prefix = deletedPlanPrefix(userId);
+    const deletedAt = new Date().toISOString();
+    await Promise.all(added.map(planId => store.setJSON(prefix + encodeURIComponent(planId), { deletedAt })));
+    return all;
+  }
+  fs.mkdirSync(DELETED_PLANS_DIR, { recursive: true });
+  fs.writeFileSync(deletedPlansFileFor(userId), JSON.stringify(all, null, 2), 'utf8');
+  return all;
+}
+
+function withoutDeletedPlans(plans, deletedIds) {
+  const list = Array.isArray(plans) ? plans : [];
+  if (!deletedIds.length) return list;
+  const deleted = new Set(deletedIds);
+  return list.filter(plan => !(plan && deleted.has(String(plan.id))));
+}
+
+async function readStoredPlans(userId) {
+  if (useNetlifyBlobs()) {
     const store = await getBlobStore('khutta-plans');
-    const plans = await store.get(id, { type: 'json' });
+    const plans = await store.get(userId, { type: 'json' });
     return Array.isArray(plans) ? plans : [];
   }
   ensureLocalDirs();
-  const plans = readJsonFile(plansFileFor(id), []);
+  const plans = readJsonFile(plansFileFor(userId), []);
   return Array.isArray(plans) ? plans : [];
+}
+
+async function getPlans(userId) {
+  const id = String(userId || '').trim();
+  if (!id) return [];
+  const [plans, deletedIds] = await Promise.all([readStoredPlans(id), getDeletedPlanIds(id)]);
+  return withoutDeletedPlans(plans, deletedIds);
 }
 
 async function savePlans(userId, plans) {
@@ -223,14 +291,15 @@ async function requireUser(token) {
 
 async function listPlansForToken(token) {
   const user = await requireUser(token);
-  const plans = await getPlans(user.id);
-  return { user, plans };
+  const [stored, deletedPlanIds] = await Promise.all([readStoredPlans(user.id), getDeletedPlanIds(user.id)]);
+  return { user, plans: withoutDeletedPlans(stored, deletedPlanIds), deletedPlanIds };
 }
 
-async function putPlansForToken(token, plans) {
+async function putPlansForToken(token, plans, deletedIds) {
   const user = await requireUser(token);
-  const saved = await savePlans(user.id, plans);
-  return { user, plans: saved };
+  const deletedPlanIds = await addDeletedPlanIds(user.id, deletedIds);
+  const saved = await savePlans(user.id, withoutDeletedPlans(plans, deletedPlanIds));
+  return { user, plans: saved, deletedPlanIds };
 }
 
 module.exports = {

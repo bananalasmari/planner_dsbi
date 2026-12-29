@@ -35,8 +35,6 @@
     const submit = $('clickupSubmitBtn');
     const select = $('clickupParentSelect');
     const closeBtn = $('clickupClose');
-    const toolbarSend = $('clickupSendBtn');
-    const ready = !!(bridge && bridge.isReady && bridge.isReady());
     if (overlay) overlay.classList.toggle('is-busy', !!isBusy);
     if (submit) {
       if (isBusy) {
@@ -53,18 +51,11 @@
     }
     if (select) select.disabled = !!isBusy;
     if (closeBtn) closeBtn.disabled = !!isBusy;
-    if (toolbarSend) toolbarSend.disabled = !!isBusy || !ready;
   }
 
   function syncToolbar() {
-    const sendBtn = $('clickupSendBtn');
     const openBtn = $('clickupOpenBtn');
-    if (!sendBtn) return;
-    const ready = !!(bridge && bridge.isReady && bridge.isReady());
     const link = binding();
-    sendBtn.hidden = !ready;
-    sendBtn.disabled = !ready;
-    sendBtn.textContent = link && link.taskId ? 'حدّث في ClickUp' : 'أرسل إلى ClickUp';
     if (openBtn) {
       if (link && (link.url || link.taskId)) {
         openBtn.hidden = false;
@@ -313,12 +304,10 @@
   }
 
   function bindEvents() {
-    const sendBtn = $('clickupSendBtn');
     const closeBtn = $('clickupClose');
     const overlay = $('clickupOverlay');
     const submit = $('clickupSubmitBtn');
     const done = $('clickupDoneBtn');
-    if (sendBtn) sendBtn.addEventListener('click', openModal);
     if (closeBtn) closeBtn.addEventListener('click', closeModal);
     if (done) done.addEventListener('click', closeModal);
     if (submit) submit.addEventListener('click', submitPlan);

@@ -217,7 +217,6 @@ body.is-shared-view .header-nav-sep-core,
 body.is-shared-view .header-more,
 body.is-shared-view #openMyPlansFromProfile,
 body.is-shared-view #planEmailBtn,
-body.is-shared-view #clickupSendBtn,
 body.is-shared-view #clickupOpenBtn,
 body.is-shared-view #planShareBtn,
 body.is-shared-view #planCommentsBtn{display:none !important;}

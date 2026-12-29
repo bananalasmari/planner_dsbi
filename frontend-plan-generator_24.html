@@ -1099,17 +1099,6 @@
     text-decoration:none;
   }
   .toolbar a.toolbar-link[hidden]{display:none;}
-  button#clickupSendBtn{
-    display:inline-flex;
-    align-items:center;
-    gap:8px;
-  }
-  button#clickupSendBtn[hidden]{display:none !important;}
-  button#clickupSendBtn .clickup-logo-mark{
-    width:16px;
-    height:16px;
-  }
-  button#clickupSendBtn .clickup-logo{width:16px; height:16px; display:block;}
   .clickup-overlay{
     display:none;
     position:fixed;
@@ -4580,12 +4569,6 @@
     <div class="toolbar">
       <button id="downloadBtn" class="primary" disabled>تنزيل الخطة</button>
       <button id="planEmailBtn" type="button" hidden disabled>صياغة الإيميل</button>
-      <button id="clickupSendBtn" type="button" hidden disabled>
-        <span class="clickup-logo-mark" aria-hidden="true">
-          <svg class="clickup-logo" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path fill="currentColor" d="M2 18.439l3.69-2.828c1.917 1.637 4.378 2.632 7.054 2.632 2.68 0 5.145-.998 7.062-2.632L24 18.439C21.237 21.294 17.761 23 13.745 23c-4.02 0-7.495-1.706-10.258-4.561h.513zm9.728-5.41c-2.68 0-5.145-.998-7.062-2.632L0 12.828C2.763 15.683 6.239 17.389 10.258 17.389c4.02 0 7.492-1.706 10.258-4.561l-3.69-2.828c-1.917 1.634-4.38 2.629-7.06 2.629h-.038zM13.717 0L6.975 10.163l3.805 2.912c1.882-1.403 2.713-1.87 4.351-1.87 1.115 0 1.908.247 3.06 1.042l3.852-2.943L13.717 0z"/></svg>
-        </span>
-        أرسل لـ ClickUp
-      </button>
       <a id="clickupOpenBtn" class="toolbar-link" hidden target="_blank" rel="noopener noreferrer">فتح في ClickUp</a>
     </div>
     <div id="docPreview">
@@ -7110,6 +7093,7 @@ const KhuttaStorage = {
     session: 'khutta_session_v1',
     meta: 'khutta_store_meta_v1',
     plansPrefix: 'khutta_user_plans_',
+    deletedPlansPrefix: 'khutta_deleted_plans_',
     legacyPlans: 'khutta_saved_plans'
   },
   getJson(key, fallback){
@@ -7228,6 +7212,35 @@ const planRepository = {
   }
 };
 
+const deletedPlanRepository = {
+  keyFor(userId){
+    return KhuttaStorage.keys.deletedPlansPrefix + userId;
+  },
+  list(userId){
+    if(!userId) return [];
+    const ids = KhuttaStorage.getJson(this.keyFor(userId), []);
+    return Array.isArray(ids) ? ids.map(String) : [];
+  },
+  add(userId, ids){
+    const current = this.list(userId);
+    if(!userId || !Array.isArray(ids) || !ids.length) return current;
+    const next = [...new Set(current.concat(ids.filter(Boolean).map(String)))];
+    if(next.length !== current.length){
+      try{
+        KhuttaStorage.setJson(this.keyFor(userId), next);
+      }catch(err){
+        console.warn('تعذّر حفظ سجل الحذف محليًا', err);
+      }
+    }
+    return next;
+  },
+  filter(userId, plans){
+    const deleted = new Set(this.list(userId));
+    if(!deleted.size) return plans;
+    return plans.filter(plan => !(plan && deleted.has(String(plan.id))));
+  }
+};
+
 function mergePlanLists(...lists){
   const byId = new Map();
   lists.flat().forEach(plan => {
@@ -7246,20 +7259,32 @@ function mergePlanLists(...lists){
 
 let cloudSyncTimer = null;
 let cloudHydrating = false;
+let cloudSyncQueue = Promise.resolve();
 
 function getStoreClient(){
   return window.KhuttaStoreClient || null;
 }
 
-async function pushPlansToCloud(plans){
+function pushPlansToCloud(plans){
+  clearTimeout(cloudSyncTimer);
+  cloudSyncTimer = null;
   const client = getStoreClient();
   const token = sessionRepository.getToken();
-  if(!client || !token) return;
-  try{
-    await client.putPlans(token, Array.isArray(plans) ? plans : []);
-  }catch(err){
-    console.warn('تعذّر مزامنة الخطط للسحابة', err);
-  }
+  const session = sessionRepository.get();
+  if(!client || !token || !session) return Promise.resolve();
+  const list = Array.isArray(plans) ? plans : [];
+  cloudSyncQueue = cloudSyncQueue.then(async () => {
+    try{
+      const deletedIds = deletedPlanRepository.list(session.userId);
+      const result = await client.putPlans(token, deletedPlanRepository.filter(session.userId, list), deletedIds);
+      if(result && Array.isArray(result.deletedPlanIds)){
+        deletedPlanRepository.add(session.userId, result.deletedPlanIds);
+      }
+    }catch(err){
+      console.warn('تعذّر مزامنة الخطط للسحابة', err);
+    }
+  });
+  return cloudSyncQueue;
 }
 
 function scheduleCloudPlansSync(plans){
@@ -7277,16 +7302,24 @@ async function hydratePlansFromCloud(){
   cloudHydrating = true;
   try{
     const remote = await client.getPlans(token);
+    if(sessionRepository.getToken() !== token) return getSavedPlans();
     const remotePlans = Array.isArray(remote.plans) ? remote.plans : [];
+    const remoteDeleted = Array.isArray(remote.deletedPlanIds) ? remote.deletedPlanIds.map(String) : null;
+    const deletedIds = deletedPlanRepository.add(session.userId, remoteDeleted || []);
+    const deleted = new Set(deletedIds);
     const localPlans = planRepository.collectAllLocal();
-    const merged = mergePlanLists(remotePlans, localPlans).map(plan => ({
-      ...plan,
-      userId: session.userId
-    }));
+    const merged = mergePlanLists(remotePlans, localPlans)
+      .filter(plan => !deleted.has(String(plan.id)))
+      .map(plan => ({
+        ...plan,
+        userId: session.userId
+      }));
     const compact = merged.map(compactPlanForStorage);
     planRepository.saveForUser(session.userId, compact);
-    if(JSON.stringify(remotePlans.map(compactPlanForStorage)) !== JSON.stringify(compact)){
-      await client.putPlans(token, compact);
+    const plansChanged = JSON.stringify(remotePlans.map(compactPlanForStorage)) !== JSON.stringify(compact);
+    const deletionsPending = !!remoteDeleted && deletedIds.some(id => !remoteDeleted.includes(id));
+    if(plansChanged || deletionsPending){
+      await pushPlansToCloud(compact);
     }
     return merged;
   }catch(err){
@@ -7440,7 +7473,7 @@ function migrateLegacyPlansToUser(userId){
   if(meta.legacyClaimedBy && meta.legacyClaimedBy !== userId) return;
   const existing = planRepository.listByUser(userId);
   const existingIds = new Set(existing.map(plan => plan.id));
-  const claimed = legacy
+  const claimed = deletedPlanRepository.filter(userId, legacy)
     .map(plan => ({
       ...plan,
       userId,
@@ -7493,7 +7526,7 @@ function requireCurrentUserId(){
 function readPlansStore(){
   const userId = requireCurrentUserId();
   if(!userId) return [];
-  const owned = planRepository.listByUser(userId);
+  const owned = deletedPlanRepository.filter(userId, planRepository.listByUser(userId));
   if(owned.length) return owned;
   return [];
 }
@@ -7536,7 +7569,7 @@ function slimPlanForStorage(plan){
 function writePlansStore(plans){
   const userId = requireCurrentUserId();
   if(!userId) return [];
-  const sorted = [...plans]
+  const sorted = [...deletedPlanRepository.filter(userId, plans)]
     .map(plan => compactPlanForStorage({...plan, userId: plan.userId || userId}))
     .sort((a, b) => new Date(b.updatedAt) - new Date(a.updatedAt))
     .slice(0, SAVED_PLANS_LIMIT);
@@ -8855,8 +8888,11 @@ function confirmDeleteSavedPlan(){
   const id = pendingDeletePlanId;
   if(!id) return;
   const viewingDeleted = activeSavedPlanId === id || versionsPanelPlanId === id;
+  const userId = requireCurrentUserId();
   const plans = getSavedPlans().filter(plan => plan.id !== id);
   persistPlans(plans);
+  deletedPlanRepository.add(userId, [id]);
+  pushPlansToCloud(plans.map(compactPlanForStorage));
   if(window.KhuttaShareUI) KhuttaShareUI.forgetPlan(id);
   if(activeSavedPlanId === id){
     activeSavedPlanId = null;

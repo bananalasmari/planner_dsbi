@@ -94,8 +94,12 @@
     getPlans(token) {
       return request('/plans', { token });
     },
-    putPlans(token, plans) {
-      return request('/plans', { method: 'PUT', token, body: { plans: plans || [] } });
+    putPlans(token, plans, deletedPlanIds) {
+      return request('/plans', {
+        method: 'PUT',
+        token,
+        body: { plans: plans || [], deletedPlanIds: deletedPlanIds || [] }
+      });
     },
     getShare(token, planId) {
       return request('/share?' + new URLSearchParams({ planId }), { token });

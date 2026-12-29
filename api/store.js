@@ -105,7 +105,7 @@ async function handleStoreEvent({ method, route, body, headers, query }) {
 
   if (action === 'plans' && verb === 'PUT') {
     const token = getBearerToken(headers, body);
-    const result = await storeService.putPlansForToken(token, body && body.plans);
+    const result = await storeService.putPlansForToken(token, body && body.plans, body && body.deletedPlanIds);
     return { status: 200, body: result };
   }
 
