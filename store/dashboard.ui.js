@@ -75,6 +75,7 @@
   }
 
   function scopeCount(plan) {
+    if (typeof plan.itemCount === 'number') return plan.itemCount;
     const scope = Array.isArray(plan.scope) ? plan.scope : ((plan.form && plan.form.reqItems) || []);
     return scope.filter(item => item && String(item.text || '').trim()).length;
   }
@@ -420,7 +421,13 @@
   function renderHeaderAwards(user, total) {
     const wrap = document.getElementById('headerAwards');
     if (!wrap) return;
-    wrap.hidden = false;
+    wrap.hidden = !user;
+    if (!user) {
+      openAward = null;
+      awardsTotal = 0;
+      wrap.innerHTML = '';
+      return;
+    }
     awardsTotal = total;
     const earned = AWARDS.filter(a => total >= a.count).length;
     const next = AWARDS.find(a => total < a.count) || null;
@@ -456,6 +463,7 @@
     const user = bridge.getUser();
     const plans = user ? (bridge.getPlans() || []) : [];
     renderHeaderAwards(user, plans.length);
+    if (root.KhuttaAdmin) root.KhuttaAdmin.sync(user);
     el.hidden = false;
     const title = document.getElementById('dashTitle');
     const sub = document.getElementById('dashSub');
@@ -488,31 +496,86 @@
     body.innerHTML = renderStats(stats, plans);
   }
 
-  function showView(view) {
+  const ROUTES = ['planner', 'dashboard', 'profile', 'admin'];
+  let pendingRoute = null;
+
+  function routeFromHash() {
+    const name = location.hash.replace(/^#\/?/, '');
+    return ROUTES.includes(name) ? name : 'planner';
+  }
+
+  function writeRoute(view, replace) {
+    const hash = view === 'planner' ? '' : `#/${view}`;
+    if (location.hash === hash) return;
+    const url = location.pathname + location.search + hash;
+    history[replace ? 'replaceState' : 'pushState'](null, '', url);
+  }
+
+  function applyRoute(initial) {
+    const view = routeFromHash();
+    const user = bridge.getUser();
+    if (initial === true && view === 'admin' && user && !user.isAdmin) {
+      pendingRoute = view;
+      showView('planner', true);
+      return;
+    }
+    pendingRoute = null;
+    showView(view, true);
+  }
+
+  function resumeRoute() {
+    if (!pendingRoute) return;
+    const view = pendingRoute;
+    pendingRoute = null;
+    showView(view, true);
+  }
+
+  function showView(view, fromRoute) {
     const panel = document.getElementById('dashboardView');
     if (!panel || !bridge) return;
-    const isDash = view === 'dashboard';
-    const changed = panel.hidden === isDash;
-    panel.hidden = !isDash;
-    document.body.classList.toggle('is-dashboard-view', isDash);
-    document.querySelectorAll('.header-tab').forEach(tab => {
-      const on = tab.dataset.view === (isDash ? 'dashboard' : 'planner');
-      tab.setAttribute('aria-selected', String(on));
-      tab.tabIndex = on ? 0 : -1;
+    const profile = document.getElementById('profileView');
+    const admin = document.getElementById('adminView');
+    const user = bridge.getUser();
+    let current = 'planner';
+    if (view === 'dashboard') current = view;
+    else if (view === 'profile' && profile && user) current = view;
+    else if (view === 'admin' && admin && user && user.isAdmin) current = view;
+    const isDash = current === 'dashboard';
+    const isProfile = current === 'profile';
+    const isAdmin = current === 'admin';
+    let changed = false;
+    [[panel, isDash], [profile, isProfile], [admin, isAdmin]].forEach(([el, on]) => {
+      if (!el) return;
+      if (el.hidden === on) changed = true;
+      el.hidden = !on;
     });
+    document.body.classList.toggle('is-dashboard-view', isDash);
+    document.body.classList.toggle('is-profile-view', isProfile);
+    document.body.classList.toggle('is-admin-view', isAdmin);
+    document.querySelectorAll('.header-tab').forEach(tab => {
+      const on = tab.dataset.view === current;
+      tab.setAttribute('aria-selected', String(on));
+      tab.tabIndex = on || ((isProfile || isAdmin) && tab.dataset.view === 'planner') ? 0 : -1;
+    });
+    if (!fromRoute) pendingRoute = null;
+    if (!pendingRoute) writeRoute(current, !!fromRoute);
     if (isDash) render();
+    if (isProfile && root.KhuttaProfile) root.KhuttaProfile.open();
+    if (isAdmin && root.KhuttaAdmin) root.KhuttaAdmin.open();
     if (changed) window.scrollTo(0, 0);
   }
 
   function bindTabs() {
     const tabs = [...document.querySelectorAll('.header-tab')];
-    tabs.forEach((tab, index) => {
+    tabs.forEach((tab) => {
       tab.addEventListener('click', () => showView(tab.dataset.view));
       tab.addEventListener('keydown', (event) => {
         if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
         event.preventDefault();
         const step = event.key === 'ArrowLeft' ? 1 : -1;
-        const next = tabs[(index + step + tabs.length) % tabs.length];
+        const visible = tabs.filter(t => !t.hidden);
+        const at = visible.indexOf(tab);
+        const next = visible[(at + step + visible.length) % visible.length];
         showView(next.dataset.view);
         next.focus();
       });
@@ -530,6 +593,7 @@
     bindHeaderAwards();
     bindTimer();
     render();
+    window.addEventListener('hashchange', applyRoute);
   }
 
   function takeCreationMs() {
@@ -538,5 +602,5 @@
     return ms;
   }
 
-  root.KhuttaDashboard = { trophySvg, init, render, showView, timingFor, resetTimer, takeCreationMs, computeStats };
+  root.KhuttaDashboard = { trophySvg, init, render, showView, applyRoute, resumeRoute, timingFor, resetTimer, takeCreationMs, computeStats, esc, kpi, duration, plansLabel, arabicCount, monthTrend };
 })(typeof globalThis !== 'undefined' ? globalThis : this);

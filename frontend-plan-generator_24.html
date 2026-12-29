@@ -4220,6 +4220,8 @@
 </style>
 <link rel="stylesheet" href="store/share.css">
 <link rel="stylesheet" href="store/dashboard.css">
+<link rel="stylesheet" href="store/profile.css">
+<link rel="stylesheet" href="store/admin.css">
 </head>
 <body>
 
@@ -4255,6 +4257,7 @@
               <span class="header-user-name" id="headerUserName"></span>
             </button>
             <div class="header-profile-menu" id="headerProfileMenu" role="menu">
+              <button type="button" role="menuitem" id="openProfileBtn">الملف الشخصي</button>
               <button type="button" role="menuitem" id="openMyPlansFromProfile">خططي</button>
               <button type="button" role="menuitem" id="logoutBtn">تسجيل خروج</button>
             </div>
@@ -4387,6 +4390,78 @@
       </div>
     </div>
     <div class="dash-body" id="dashBody"></div>
+  </section>
+</div>
+
+<div class="dash-view" id="adminView" hidden>
+  <section class="dash" aria-labelledby="adminTitle">
+    <div class="dash-head">
+      <div>
+        <h2 class="dash-title" id="adminTitle">لوحة إدارة المدير</h2>
+        <p class="dash-sub" id="adminSub"></p>
+      </div>
+      <div class="admin-head-actions">
+        <button type="button" class="profile-btn" id="adminRefresh">تحديث</button>
+        <button type="button" class="profile-btn" id="adminBack">رجوع للملف الشخصي</button>
+      </div>
+    </div>
+    <div class="dash-body" id="adminBody"></div>
+  </section>
+</div>
+
+<div class="profile-view" id="profileView" hidden>
+  <section class="profile" aria-labelledby="profileHeading">
+    <div class="profile-head">
+      <span class="profile-avatar" id="profileAvatar" aria-hidden="true">؟</span>
+      <div class="profile-head-copy">
+        <p class="profile-kicker">الملف الشخصي</p>
+        <h2 class="profile-heading" id="profileHeading">الملف الشخصي</h2>
+        <span class="profile-badge" id="profileRoleBadge" hidden></span>
+      </div>
+      <button type="button" class="profile-back" id="profileBack">رجوع للتخطيط</button>
+    </div>
+    <dl class="profile-list">
+      <div class="profile-row">
+        <dt>الاسم</dt>
+        <dd id="profileName"></dd>
+      </div>
+      <div class="profile-row">
+        <dt>الإيميل</dt>
+        <dd id="profileEmail" dir="ltr"></dd>
+      </div>
+      <div class="profile-row">
+        <dt><label for="profileRoleInput">الدور الوظيفي</label></dt>
+        <dd>
+          <div class="profile-role-view" id="profileRoleView">
+            <span class="profile-role" id="profileRole"></span>
+            <button type="button" class="profile-btn" id="profileRoleEdit">إضافة الدور</button>
+          </div>
+          <form id="profileRoleForm" hidden>
+            <div class="profile-role-controls">
+              <input type="text" id="profileRoleInput" maxlength="80" list="profileRoleOptions" autocomplete="organization-title" placeholder="مثال: Frontend Developer">
+              <button type="submit" class="profile-btn is-primary" id="profileRoleSave">حفظ</button>
+              <button type="button" class="profile-btn" id="profileRoleCancel">إلغاء</button>
+            </div>
+            <datalist id="profileRoleOptions">
+              <option value="Frontend Developer"></option>
+              <option value="Backend Developer"></option>
+              <option value="Mobile Developer"></option>
+              <option value="UI/UX Designer"></option>
+              <option value="QA Engineer"></option>
+              <option value="Product Manager"></option>
+              <option value="Project Manager"></option>
+              <option value="Business Analyst"></option>
+              <option value="Team Lead"></option>
+            </datalist>
+            <p class="profile-error" id="profileRoleError" role="alert"></p>
+          </form>
+        </dd>
+      </div>
+    </dl>
+    <a class="profile-admin-link" id="profileAdminLink" href="#/admin" hidden>
+      <span><strong>لوحة إدارة المدير</strong><small>مستخدمي خُطّة ونشاطهم اليومي وإجمالي الخطط</small></span>
+      <span class="profile-admin-go">فتح ←</span>
+    </a>
   </section>
 </div>
 
@@ -4874,6 +4949,8 @@
 <script src="store/store.client.js"></script>
 <script src="store/share.ui.js"></script>
 <script src="store/dashboard.ui.js"></script>
+<script src="store/profile.ui.js"></script>
+<script src="store/admin.ui.js"></script>
 <script src="clickup/clickup.types.js"></script>
 <script src="clickup/clickup.mapper.js"></script>
 <script src="clickup/clickup.client.js"></script>
@@ -7324,6 +7401,10 @@ async function hydratePlansFromCloud(){
   try{
     const remote = await client.getPlans(token);
     if(sessionRepository.getToken() !== token) return getSavedPlans();
+    if(remote.user && (remote.user.isAdmin === true) !== (session.isAdmin === true)){
+      const latest = sessionRepository.get();
+      sessionRepository.set({ ...latest, isAdmin: remote.user.isAdmin === true });
+    }
     const remotePlans = Array.isArray(remote.plans) ? remote.plans : [];
     const remoteDeleted = Array.isArray(remote.deletedPlanIds) ? remote.deletedPlanIds.map(String) : null;
     const deletedIds = deletedPlanRepository.add(session.userId, remoteDeleted || []);
@@ -7387,8 +7468,10 @@ function createEntityId(prefix){
 
 function publicUser(user){
   if(!user) return null;
-  return { id: user.id, name: user.name, email: user.email };
+  return { id: user.id, name: user.name, email: user.email, role: user.role || '', isAdmin: user.isAdmin === true };
 }
+
+let profileSaveVersion = 0;
 
 const authService = {
   currentUser(){
@@ -7398,7 +7481,9 @@ const authService = {
       return publicUser({
         id: session.userId,
         name: session.name || '',
-        email: session.email || ''
+        email: session.email || '',
+        role: session.role || '',
+        isAdmin: session.isAdmin
       });
     }
     const user = userRepository.findById(session.userId);
@@ -7419,7 +7504,9 @@ const authService = {
       token: result.token,
       userId: result.user.id,
       name: result.user.name,
-      email: result.user.email
+      email: result.user.email,
+      role: result.user.role || '',
+      isAdmin: result.user.isAdmin === true
     });
     await hydratePlansFromCloud();
     migrateLegacyPlansToUser(result.user.id);
@@ -7433,11 +7520,43 @@ const authService = {
       token: result.token,
       userId: result.user.id,
       name: result.user.name,
-      email: result.user.email
+      email: result.user.email,
+      role: result.user.role || '',
+      isAdmin: result.user.isAdmin === true
     });
     await hydratePlansFromCloud();
     migrateLegacyPlansToUser(result.user.id);
     return publicUser(result.user);
+  },
+  cacheUser(user, token){
+    const session = sessionRepository.get();
+    if(!user || !session || session.token !== token || session.userId !== user.id) return null;
+    sessionRepository.set({
+      ...session,
+      name: user.name || session.name || '',
+      email: user.email || session.email || '',
+      role: user.role || '',
+      isAdmin: user.isAdmin === true
+    });
+    return this.currentUser();
+  },
+  async refresh(){
+    const client = getStoreClient();
+    const token = sessionRepository.getToken();
+    if(!client || !token) return this.currentUser();
+    const version = profileSaveVersion;
+    const result = await client.me(token);
+    if(version !== profileSaveVersion) return this.currentUser();
+    return this.cacheUser(result.user, token);
+  },
+  async updateRole(role){
+    const client = getStoreClient();
+    const token = sessionRepository.getToken();
+    if(!client || !token) throw new Error('خدمة الحسابات غير متاحة حاليًا.');
+    profileSaveVersion += 1;
+    const result = await client.updateProfile(token, { role });
+    profileSaveVersion += 1;
+    return this.cacheUser(result.user, token);
   },
   logout(){
     sessionRepository.clear();
@@ -9898,6 +10017,8 @@ function syncHeaderAuth(){
   if(myPlansBtn) myPlansBtn.hidden = !user;
   if(myPlansMobile) myPlansMobile.hidden = !user;
   if(!user) closeProfileMenu();
+  if(window.KhuttaProfile) KhuttaProfile.render();
+  if(window.KhuttaAdmin) KhuttaAdmin.sync(user);
 }
 function setAuthMode(mode){
   authMode = mode === 'register' ? 'register' : 'login';
@@ -10999,6 +11120,7 @@ function openPlanFromUrl(){
 if(authService.isLoggedIn() && sessionRepository.getToken()){
   hydratePlansFromCloud().then(() => {
     renderSavedPlansUI();
+    if(window.KhuttaDashboard) KhuttaDashboard.resumeRoute();
     syncGamificationWithSavedPlans();
     openPlanFromUrl();
   });
@@ -11512,6 +11634,22 @@ if(window.KhuttaDashboard && !isSharedPlanView){
     getPlans: getSavedPlans,
     openAuth: () => openAuthOverlay('dashboard')
   });
+  if(window.KhuttaProfile){
+    KhuttaProfile.init({
+      getUser: () => authService.currentUser(),
+      refresh: () => authService.refresh(),
+      saveRole: (role) => authService.updateRole(role),
+      closeMenu: closeProfileMenu,
+      toast: showAppToast
+    });
+  }
+  if(window.KhuttaAdmin){
+    KhuttaAdmin.init({
+      load: () => getStoreClient().getAdminOverview(sessionRepository.getToken())
+    });
+    KhuttaAdmin.sync(authService.currentUser());
+  }
+  KhuttaDashboard.applyRoute(cloudHydrating);
 }
 
 </script>

@@ -91,6 +91,12 @@
     me(token) {
       return request('/me', { token });
     },
+    updateProfile(token, payload) {
+      return request('/me', { method: 'PUT', token, body: payload });
+    },
+    getAdminOverview(token) {
+      return request('/admin', { token });
+    },
     getPlans(token) {
       return request('/plans', { token });
     },

@@ -2,6 +2,7 @@
 
 const storeService = require('../store/store.service');
 const collabService = require('../store/collab.service');
+const adminService = require('../store/admin.service');
 
 function sendJson(res, status, body) {
   const payload = JSON.stringify(body);
@@ -80,6 +81,7 @@ async function handleStoreEvent({ method, route, body, headers, query }) {
       email: body && body.email,
       password: body && body.password
     });
+    await adminService.trackLogin(result.user.id);
     return { status: 201, body: result };
   }
 
@@ -88,6 +90,7 @@ async function handleStoreEvent({ method, route, body, headers, query }) {
       email: body && body.email,
       password: body && body.password
     });
+    await adminService.trackLogin(result.user.id);
     return { status: 200, body: result };
   }
 
@@ -97,16 +100,27 @@ async function handleStoreEvent({ method, route, body, headers, query }) {
     return { status: 200, body: { user } };
   }
 
+  if (action === 'me' && verb === 'PUT') {
+    const user = await storeService.updateProfile(token, { role: data.role });
+    return { status: 200, body: { user } };
+  }
+
   if (action === 'plans' && verb === 'GET') {
     const token = getBearerToken(headers, body);
     const result = await storeService.listPlansForToken(token);
+    await adminService.trackSeen(result.user.id);
     return { status: 200, body: result };
   }
 
   if (action === 'plans' && verb === 'PUT') {
     const token = getBearerToken(headers, body);
     const result = await storeService.putPlansForToken(token, body && body.plans, body && body.deletedPlanIds);
+    await adminService.trackSeen(result.user.id);
     return { status: 200, body: result };
+  }
+
+  if (action === 'admin' && verb === 'GET') {
+    return { status: 200, body: await adminService.getAdminOverview(token) };
   }
 
   if (action === 'share' && verb === 'GET') {

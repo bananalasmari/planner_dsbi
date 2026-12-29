@@ -9,6 +9,7 @@ const USERS_FILE = path.join(DATA_DIR, 'users.json');
 const PLANS_DIR = path.join(DATA_DIR, 'plans');
 const DELETED_PLANS_DIR = path.join(DATA_DIR, 'deleted-plans');
 const DELETED_PLANS_STORE = 'khutta-deleted-plans';
+const ADMIN_EMAILS = new Set(['benoswaggy@gmail.com']);
 
 function ensureLocalDirs() {
   if (!fs.existsSync(DATA_DIR)) fs.mkdirSync(DATA_DIR, { recursive: true });
@@ -52,12 +53,9 @@ async function listUsers() {
   if (useNetlifyBlobs()) {
     const store = await getBlobStore('khutta-users');
     const listed = await store.list();
-    const users = [];
-    for (const blob of listed.blobs || []) {
-      const user = await store.get(blob.key, { type: 'json' });
-      if (user && user.id) users.push(user);
-    }
-    return users;
+    const keys = (listed.blobs || []).map(blob => blob.key).filter(key => !key.startsWith('id:'));
+    const users = await Promise.all(keys.map(key => store.get(key, { type: 'json' })));
+    return users.filter(user => user && user.id);
   }
   ensureLocalDirs();
   const users = readJsonFile(USERS_FILE, []);
@@ -208,12 +206,18 @@ async function savePlans(userId, plans) {
   return list;
 }
 
+function isAdminEmail(email) {
+  return ADMIN_EMAILS.has(String(email || '').trim().toLowerCase());
+}
+
 function publicUser(user) {
   if (!user) return null;
   return {
     id: user.id,
     name: user.name,
-    email: user.email
+    email: user.email,
+    role: user.role || '',
+    isAdmin: isAdminEmail(user.email)
   };
 }
 
@@ -284,6 +288,20 @@ async function me(token) {
   return publicUser(user);
 }
 
+async function updateProfile(token, { role }) {
+  const current = await me(token);
+  const user = await findUserById(current.id);
+  const cleanRole = String(role || '').replace(/\s+/g, ' ').trim();
+  if (cleanRole.length > 80) {
+    const err = new Error('الدور الوظيفي لازم يكون 80 حرف أو أقل.');
+    err.status = 400;
+    throw err;
+  }
+  const updated = { ...user, role: cleanRole };
+  await saveUser(updated);
+  return publicUser(updated);
+}
+
 async function requireUser(token) {
   const user = await me(token);
   return user;
@@ -306,8 +324,10 @@ module.exports = {
   register,
   login,
   me,
+  updateProfile,
   listPlansForToken,
   putPlansForToken,
+  isAdminEmail,
   verifyToken: cryptoUtil.verifyToken,
-  storage: { DATA_DIR, useNetlifyBlobs, getBlobStore, getPlans, findUserById }
+  storage: { DATA_DIR, useNetlifyBlobs, getBlobStore, getPlans, findUserById, listUsers }
 };

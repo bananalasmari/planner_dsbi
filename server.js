@@ -5,9 +5,43 @@ require('dotenv').config();
 const http = require('http');
 const fs = require('fs');
 const path = require('path');
-const { handleClickUpRequest } = require('./api/clickup');
-const { handleJiraRequest } = require('./api/jira');
-const { handleStoreRequest } = require('./api/store');
+const API_DIRS = ['api', 'store', 'clickup', 'jira'].map(dir => path.join(__dirname, dir) + path.sep);
+
+function apiStamp() {
+  let stamp = 0;
+  for (const dir of API_DIRS) {
+    for (const file of fs.readdirSync(dir)) {
+      if (file.endsWith('.js')) stamp = Math.max(stamp, fs.statSync(dir + file).mtimeMs);
+    }
+  }
+  return stamp;
+}
+
+function loadApis() {
+  return {
+    clickup: require('./api/clickup').handleClickUpRequest,
+    jira: require('./api/jira').handleJiraRequest,
+    store: require('./api/store').handleStoreRequest
+  };
+}
+
+// Reload backend modules when their files change, so edits apply without a restart.
+let apis = loadApis();
+let loadedStamp = apiStamp();
+function currentApis() {
+  const stamp = apiStamp();
+  if (stamp !== loadedStamp) {
+    loadedStamp = stamp;
+    const cached = Object.keys(require.cache).filter(key => API_DIRS.some(dir => key.startsWith(dir)));
+    cached.forEach(key => delete require.cache[key]);
+    try {
+      apis = loadApis();
+    } catch (err) {
+      console.error('API reload failed:', err.message);
+    }
+  }
+  return apis;
+}
 
 const PORT = Number(process.env.PORT) || 3456;
 const ROOT = __dirname;
@@ -64,15 +98,15 @@ const server = http.createServer((req, res) => {
     }
   }
   if (url.startsWith('/api/clickup')) {
-    handleClickUpRequest(req, res);
+    currentApis().clickup(req, res);
     return;
   }
   if (url.startsWith('/api/jira')) {
-    handleJiraRequest(req, res);
+    currentApis().jira(req, res);
     return;
   }
   if (url.startsWith('/api/store')) {
-    handleStoreRequest(req, res);
+    currentApis().store(req, res);
     return;
   }
   const filePath = safeJoin(ROOT, url);
