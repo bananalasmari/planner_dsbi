@@ -100,17 +100,18 @@
       name: (a, b) => a.name.localeCompare(b.name, 'ar')
     };
     list.sort(sorters[sort]);
-    if (!list.length) return '<tr><td colspan="7" class="admin-none">ما فيه نتائج مطابقة.</td></tr>';
+    if (!list.length) return '<tr><td colspan="8" class="admin-none">ما فيه نتائج مطابقة.</td></tr>';
     const today = new Set(data.daily[data.daily.length - 1].userIds);
     return list.map(u => `<tr>
       <td><span class="admin-user"><span class="admin-avatar${today.has(u.id) ? ' is-today' : ''}" aria-hidden="true">${esc((u.name || u.email).charAt(0))}</span>
-        <span><strong>${esc(u.name || '—')}</strong>${u.isAdmin ? ' <em class="admin-tag">إدارة</em>' : ''}<small dir="ltr">${esc(u.email)}</small></span></span></td>
+        <span><strong>${esc(u.name || '—')}</strong>${u.isAdmin ? ' <em class="admin-tag">إدارة</em>' : ''}${u.disabled ? ' <em class="admin-tag is-off">موقوف</em>' : ''}${u.emailVerified ? ' <em class="admin-tag is-ok" title="إيميل مؤكَّد">✓</em>' : ''}<small dir="ltr">${esc(u.email)}</small></span></span></td>
       <td>${esc(u.role || '—')}</td>
       <td><strong>${u.planCount}</strong></td>
       <td title="${esc(dateText(u.lastActiveAt, true))}">${esc(ago(u.lastActiveAt))}</td>
       <td title="${esc(dateText(u.lastLoginAt, true))}">${esc(ago(u.lastLoginAt))}</td>
       <td>${u.loginCount}</td>
       <td>${esc(dateText(u.createdAt))}</td>
+      <td class="admin-actions">${u.isAdmin ? '—' : `<button type="button" data-admin-toggle="${esc(u.id)}">${u.disabled ? 'تفعيل' : 'إيقاف'}</button>${u.disabled ? '' : `<button type="button" data-admin-reset="${esc(u.id)}">رمز استرجاع</button>`}`}</td>
     </tr>`).join('');
   }
 
@@ -175,13 +176,61 @@
             <select id="adminSort" aria-label="ترتيب المستخدمين">
               ${[['active', 'آخر نشاط'], ['plans', 'عدد الخطط'], ['newest', 'الأحدث تسجيلًا'], ['name', 'الاسم']].map(([v, t]) => `<option value="${v}"${v === sort ? ' selected' : ''}>${t}</option>`).join('')}
             </select>
+            <button type="button" class="profile-btn" data-admin-export>تصدير CSV</button>
           </div>
         </div>
         <div class="admin-table-wrap"><table class="admin-table">
-          <thead><tr><th>المستخدم</th><th>الدور</th><th>الخطط</th><th>آخر نشاط</th><th>آخر دخول</th><th>مرات الدخول</th><th>تاريخ التسجيل</th></tr></thead>
+          <thead><tr><th>المستخدم</th><th>الدور</th><th>الخطط</th><th>آخر نشاط</th><th>آخر دخول</th><th>مرات الدخول</th><th>تاريخ التسجيل</th><th>إجراءات</th></tr></thead>
           <tbody id="adminUsers">${userRows()}</tbody></table></div>
       </div>
+      <div class="dash-box admin-section">
+        <div class="admin-section-head"><h3>إعلان لكل المستخدمين</h3></div>
+        <form class="admin-broadcast" id="adminBroadcast">
+          <textarea id="adminBroadcastText" maxlength="300" rows="2" placeholder="نص الإعلان اللي يظهر أعلى الصفحة لكل المستخدمين" aria-label="نص الإعلان">${esc(data.announcement ? data.announcement.text : '')}</textarea>
+          <div class="admin-head-actions">
+            <button type="submit" class="profile-btn is-primary">${data.announcement ? 'تحديث الإعلان' : 'نشر الإعلان'}</button>
+            ${data.announcement ? '<button type="button" class="profile-btn" data-admin-unpublish>إيقاف الإعلان</button>' : ''}
+          </div>
+        </form>
+      </div>
       <p class="dash-foot">النشاط اليومي محسوب بتوقيت الرياض من فتح خُطّة وتسجيل الدخول وإنشاء الخطط وتعديلها. تسجيل عمليات الدخول يبدأ من تاريخ تفعيل لوحة الإدارة.</p>`;
+  }
+
+  function csvCell(value) {
+    let text = String(value == null ? '' : value);
+    if (/^[=+\-@\t\r]/.test(text)) text = `'${text}`;
+    return `"${text.replace(/"/g, '""')}"`;
+  }
+
+  function exportCsv() {
+    const head = ['الاسم', 'الإيميل', 'الدور', 'عدد الخطط', 'آخر نشاط', 'آخر دخول', 'مرات الدخول', 'تاريخ التسجيل', 'إيميل مؤكد', 'الحالة'];
+    const rows = data.users.map(u => [u.name, u.email, u.role, u.planCount, u.lastActiveAt, u.lastLoginAt, u.loginCount, u.createdAt, u.emailVerified ? 'نعم' : 'لا', u.disabled ? 'موقوف' : 'نشط']);
+    const csv = '\ufeff' + [head, ...rows].map(r => r.map(csvCell).join(',')).join('\r\n');
+    const url = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `khutta-users-${new Date().toISOString().slice(0, 10)}.csv`;
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+
+  async function act(btn, fn) {
+    btn.disabled = true;
+    try {
+      await fn();
+    } catch (err) {
+      window.alert(err.message || 'تعذّر تنفيذ الإجراء.');
+    } finally {
+      btn.disabled = false;
+    }
+  }
+
+  async function publish(text) {
+    const result = await bridge.post('admin/announcement', { text });
+    data.announcement = result.announcement;
+    if (root.KhuttaInbox) root.KhuttaInbox.setAnnouncement(result.announcement);
+    render();
+    bridge.toast(result.announcement ? 'تم نشر الإعلان ✓' : 'تم إيقاف الإعلان');
   }
 
   async function open() {
@@ -226,11 +275,45 @@
     $('adminRefresh').addEventListener('click', open);
     $('adminBack').addEventListener('click', () => D.showView('profile'));
     body.addEventListener('click', (event) => {
+      if (!data) return;
+      const t = event.target;
+      if (t.closest('[data-admin-export]')) return exportCsv();
+      const off = t.closest('[data-admin-unpublish]');
+      if (off) return act(off, () => publish(''));
+      const toggle = t.closest('[data-admin-toggle]');
+      if (toggle) {
+        const u = data.users.find(x => x.id === toggle.dataset.adminToggle);
+        if (!u) return;
+        const disabled = !u.disabled;
+        if (!window.confirm(`${disabled ? 'إيقاف' : 'تفعيل'} حساب ${u.name || u.email}؟`)) return;
+        return act(toggle, async () => {
+          await bridge.post('admin/user/disable', { userId: u.id, disabled });
+          u.disabled = disabled;
+          $('adminUsers').innerHTML = userRows();
+          bridge.toast(disabled ? 'تم إيقاف الحساب' : 'تم تفعيل الحساب ✓');
+        });
+      }
+      const reset = t.closest('[data-admin-reset]');
+      if (reset) {
+        const u = data.users.find(x => x.id === reset.dataset.adminReset);
+        if (!u || !window.confirm(`إنشاء رمز استرجاع كلمة المرور لـ ${u.name || u.email}؟`)) return;
+        return act(reset, async () => {
+          const { code } = await bridge.post('admin/user/reset', { userId: u.id });
+          window.prompt(`رمز الاسترجاع لـ ${u.email} (صالح 24 ساعة). يُستخدم من «نسيت كلمة المرور؟»:`, code);
+        });
+      }
       const btn = event.target.closest('[data-admin-range]');
       if (!btn || !data) return;
       range = Number(btn.dataset.adminRange);
       body.querySelectorAll('[data-admin-range]').forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
       $('adminDaily').innerHTML = dailyChart() + dailyTable();
+    });
+    body.addEventListener('submit', (event) => {
+      if (event.target.id !== 'adminBroadcast') return;
+      event.preventDefault();
+      const text = $('adminBroadcastText').value.trim();
+      if (!text) return $('adminBroadcastText').focus();
+      act(event.target.querySelector('[type=submit]'), () => publish(text));
     });
     body.addEventListener('input', (event) => {
       if (event.target.id !== 'adminSearch' || !data) return;

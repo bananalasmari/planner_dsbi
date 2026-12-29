@@ -37,6 +37,7 @@
     $('profileRole').textContent = role || 'غير محدد';
     $('profileRole').classList.toggle('is-unset', !role);
     $('profileRoleEdit').textContent = role ? 'تعديل' : 'إضافة الدور';
+    if (root.KhuttaAccount) root.KhuttaAccount.render();
   }
 
   function open() {

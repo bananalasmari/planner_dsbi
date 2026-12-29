@@ -15,6 +15,7 @@
   let shareSeq = 0;
   let shareLastFocus = null;
 
+  let replyTo = null;
   let target = null;
   let targetKey = '';
   let comments = [];
@@ -185,6 +186,7 @@
       </div>
       <div class="comments-list" data-c="list" aria-live="polite"></div>
       <form class="comments-form" data-c="form">
+        <div class="comments-replying" data-c="replying" hidden><span data-c="replyLabel"></span><button type="button" data-c="replyCancel" aria-label="إلغاء الرد">×</button></div>
         <textarea data-c="input" maxlength="${MAX_COMMENT}" placeholder="اكتب تعليقك على الخطة..." aria-label="تعليق جديد"></textarea>
         <div class="comments-form-row">
           <span class="comments-error" data-c="error" role="alert"></span>
@@ -222,7 +224,14 @@
       }
     });
     els.c_login.addEventListener('click', () => app.openAuth('comment'));
+    els.c_replyCancel.addEventListener('click', () => setReply(null));
     els.c_list.addEventListener('click', (e) => {
+      const reply = e.target.closest('[data-reply-comment]');
+      if (reply) {
+        setReply(comments.find(c => c.id === reply.dataset.replyComment) || null);
+        els.c_input.focus();
+        return;
+      }
       const btn = e.target.closest('[data-delete-comment]');
       if (btn) removeComment(btn.dataset.deleteComment, btn);
     });
@@ -395,6 +404,7 @@
     pendingDeleted = new Map();
     els.c_input.value = '';
     els.c_error.textContent = '';
+    setReply(null);
     renderComments();
     return true;
   }
@@ -434,8 +444,22 @@
       list.appendChild(el('p', 'comments-empty', text));
       return;
     }
-    comments.forEach(comment => {
-      const item = el('article', 'comment-item');
+    const ids = new Set(comments.map(c => c.id));
+    const replies = new Map();
+    comments.forEach(c => {
+      if (c.parentId && ids.has(c.parentId)) {
+        if (!replies.has(c.parentId)) replies.set(c.parentId, []);
+        replies.get(c.parentId).push(c);
+      }
+    });
+    const ordered = [];
+    comments.forEach(c => {
+      if (c.parentId && ids.has(c.parentId)) return;
+      ordered.push(c, ...(replies.get(c.id) || []));
+    });
+    ordered.forEach(comment => {
+      const isReply = !!(comment.parentId && ids.has(comment.parentId));
+      const item = el('article', isReply ? 'comment-item is-reply' : 'comment-item');
       const top = el('div', 'comment-top');
       const name = String(comment.authorName || '؟');
       top.appendChild(el('span', 'comment-avatar', name.trim().charAt(0) || '؟'));
@@ -454,8 +478,21 @@
       }
       item.appendChild(top);
       item.appendChild(el('p', 'comment-text', comment.text));
+      if (token()) {
+        const reply = el('button', 'comment-reply', 'رد');
+        reply.type = 'button';
+        reply.dataset.replyComment = comment.id;
+        item.appendChild(reply);
+      }
       list.appendChild(item);
     });
+  }
+
+  function setReply(comment) {
+    replyTo = comment;
+    els.c_replying.hidden = !comment;
+    els.c_replyLabel.textContent = comment ? `رد على ${comment.authorName || ''}` : '';
+    els.c_submit.textContent = comment ? 'إرسال الرد' : 'إضافة تعليق';
   }
 
   function syncComposer() {
@@ -504,15 +541,17 @@
     const key = targetKey;
     els.c_submit.disabled = true;
     try {
-      const result = await client().addComment(token(), target, text);
+      const result = await client().addComment(token(), target, text, replyTo && replyTo.id);
       if (key !== targetKey) return;
       loadSeq++;
       pendingAdded.set(result.comment.id, { comment: result.comment, at: Date.now() });
       comments = mergeComments(comments);
       commentsLoaded = true;
       els.c_input.value = '';
+      const wasReply = !!replyTo;
+      setReply(null);
       renderComments();
-      els.c_list.scrollTop = els.c_list.scrollHeight;
+      if (!wasReply) els.c_list.scrollTop = els.c_list.scrollHeight;
     } catch (err) {
       if (key !== targetKey) return;
       if (handleAuthError(err)) {
@@ -700,6 +739,7 @@
     init,
     sync,
     openShare,
+    openComments,
     onAuthChanged,
     focusComposer,
     forgetPlan,

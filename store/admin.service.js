@@ -3,8 +3,12 @@
 const fs = require('fs');
 const path = require('path');
 const storeService = require('./store.service');
+const accountService = require('./account.service');
+const { createKv, fail } = require('./kv');
 
-const { DATA_DIR, useNetlifyBlobs, getBlobStore, getPlans, listUsers } = storeService.storage;
+const kv = createKv('admin');
+
+const { DATA_DIR, useNetlifyBlobs, getBlobStore, getPlans, listUsers, findUserById, saveUser } = storeService.storage;
 const ACTIVITY_DIR = path.join(DATA_DIR, 'activity');
 const ACTIVITY_STORE = 'khutta-activity';
 const SEEN_THROTTLE_MS = 10 * 60 * 1000;
@@ -125,7 +129,7 @@ function planSummary(plan) {
   };
 }
 
-async function getAdminOverview(token) {
+async function requireAdmin(token) {
   const viewer = await storeService.me(token);
   if (!viewer.isAdmin) {
     const err = new Error('هذي الصفحة خاصة بالإدارة.');
@@ -133,6 +137,50 @@ async function getAdminOverview(token) {
     err.code = 'FORBIDDEN';
     throw err;
   }
+  return viewer;
+}
+
+async function getAnnouncement() {
+  const value = await kv.get('announcement');
+  return value && value.text ? value : null;
+}
+
+async function setAnnouncement(token, text) {
+  await requireAdmin(token);
+  const body = String(text || '').trim();
+  if (!body) {
+    await kv.remove('announcement');
+    return { announcement: null };
+  }
+  if (body.length > 300) throw fail(400, 'الإعلان لازم يكون 300 حرف أو أقل.');
+  const announcement = { id: Date.now().toString(36), text: body, createdAt: new Date().toISOString() };
+  await kv.set('announcement', announcement);
+  return { announcement };
+}
+
+async function managedUser(token, userId) {
+  const admin = await requireAdmin(token);
+  const user = await findUserById(userId);
+  if (!user) throw fail(404, 'المستخدم غير موجود.');
+  if (user.id === admin.id || storeService.isAdminEmail(user.email)) throw fail(400, 'ما يمكن تنفيذ هذا الإجراء على حساب الإدارة.');
+  return user;
+}
+
+async function setUserDisabled(token, userId, disabled) {
+  const user = await managedUser(token, userId);
+  const next = !!disabled;
+  await saveUser({ ...user, disabled: next, tokenVersion: (Number(user.tokenVersion) || 0) + (next ? 1 : 0) });
+  return { ok: true, disabled: next };
+}
+
+async function issueResetCode(token, userId) {
+  const user = await managedUser(token, userId);
+  if (user.disabled) throw fail(400, 'الحساب موقوف.');
+  return { code: await accountService.adminResetCode(user.id) };
+}
+
+async function getAdminOverview(token) {
+  await requireAdmin(token);
 
   const accounts = (await listUsers()).filter(u => u && u.id);
   const [activity, planLists] = await Promise.all([
@@ -197,6 +245,8 @@ async function getAdminOverview(token) {
       email: account.email || '',
       role: account.role || '',
       isAdmin: storeService.isAdminEmail(account.email),
+      disabled: !!account.disabled,
+      emailVerified: !!account.emailVerified,
       createdAt: account.createdAt || '',
       lastLoginAt: iso(lastLogin),
       loginCount: act.logins.length,
@@ -211,12 +261,17 @@ async function getAdminOverview(token) {
     users,
     plans,
     daily: [...daily.values()].map(d => ({ date: d.date, users: d.users.size, userIds: [...d.users], logins: d.logins, plans: d.plans, signups: d.signups })),
-    recentLogins: logins.slice(0, 15)
+    recentLogins: logins.slice(0, 15),
+    announcement: await getAnnouncement()
   };
 }
 
 module.exports = {
   trackLogin: (userId) => track(userId, true),
   trackSeen: (userId) => track(userId, false),
-  getAdminOverview
+  getAdminOverview,
+  getAnnouncement,
+  setAnnouncement,
+  setUserDisabled,
+  issueResetCode
 };

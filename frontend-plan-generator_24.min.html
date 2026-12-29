@@ -4229,6 +4229,7 @@
 <link rel="stylesheet" href="store/dashboard.css">
 <link rel="stylesheet" href="store/profile.css">
 <link rel="stylesheet" href="store/admin.css">
+<link rel="stylesheet" href="store/features.css">
 </head>
 <body>
 
@@ -4257,6 +4258,16 @@
         </div>
         <div class="header-actions-tail">
           <span class="header-nav-sep header-nav-sep-account" aria-hidden="true"></span>
+          <div class="inbox-wrap" id="inboxWrap" hidden>
+            <button type="button" class="inbox-btn" id="inboxBtn" aria-label="الإشعارات" aria-expanded="false" aria-controls="inboxPanel">
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+              <span class="inbox-badge" id="inboxBadge" hidden></span>
+            </button>
+            <div class="inbox-panel" id="inboxPanel" hidden>
+              <p class="inbox-head">الإشعارات</p>
+              <div class="inbox-list" id="inboxList"></div>
+            </div>
+          </div>
           <div class="header-account" id="headerAccount">
             <button type="button" class="header-auth-btn" id="openAuthBtn">دخول</button>
             <button type="button" class="header-profile-btn" id="headerProfileBtn" hidden aria-expanded="false" aria-controls="headerProfileMenu" aria-haspopup="true">
@@ -4283,6 +4294,10 @@
     </div>
   </div>
   <section class="header-awards" id="headerAwards" aria-label="جوائزي" hidden></section>
+  <div class="broadcast-bar" id="broadcastBar" role="status" hidden>
+    <p id="broadcastText"></p>
+    <button type="button" id="broadcastClose" aria-label="إخفاء الإعلان">×</button>
+  </div>
 </div>
 
 <div id="announceDismissOverlay" class="announce-dismiss-overlay" role="dialog" aria-modal="true" aria-labelledby="announceDismissTitle">
@@ -4436,7 +4451,19 @@
       </div>
       <div class="profile-row">
         <dt>الإيميل</dt>
-        <dd id="profileEmail" dir="ltr"></dd>
+        <dd>
+          <div class="profile-email-row"><span id="profileEmail" dir="ltr"></span><span class="verify-status" id="verifyStatus"></span></div>
+          <div id="verifyBox" hidden>
+            <form id="verifyForm" hidden>
+              <div class="profile-role-controls">
+                <input type="text" id="verifyCode" inputmode="numeric" maxlength="6" autocomplete="one-time-code" placeholder="رمز التأكيد من 6 أرقام" aria-label="رمز التأكيد">
+                <button type="submit" class="profile-btn is-primary">تأكيد</button>
+              </div>
+            </form>
+            <button type="button" class="profile-btn" id="verifySend">إرسال رمز التأكيد</button>
+            <p class="profile-error" id="verifyError" role="alert"></p>
+          </div>
+        </dd>
       </div>
       <div class="profile-row">
         <dt><label for="profileRoleInput">الدور الوظيفي</label></dt>
@@ -4463,6 +4490,22 @@
               <option value="Team Lead"></option>
             </datalist>
             <p class="profile-error" id="profileRoleError" role="alert"></p>
+          </form>
+        </dd>
+      </div>
+      <div class="profile-row">
+        <dt>كلمة المرور</dt>
+        <dd>
+          <button type="button" class="profile-btn" id="passwordOpen">تغيير كلمة المرور</button>
+          <form class="security-form" id="passwordForm" hidden>
+            <input type="password" id="currentPassword" autocomplete="current-password" placeholder="كلمة المرور الحالية" aria-label="كلمة المرور الحالية" required>
+            <input type="password" id="newPassword" autocomplete="new-password" minlength="6" placeholder="كلمة المرور الجديدة" aria-label="كلمة المرور الجديدة" required>
+            <input type="password" id="newPasswordConfirm" autocomplete="new-password" minlength="6" placeholder="تأكيد كلمة المرور الجديدة" aria-label="تأكيد كلمة المرور الجديدة" required>
+            <p class="profile-error" id="passwordError" role="alert"></p>
+            <div class="security-actions">
+              <button type="submit" class="profile-btn is-primary" id="passwordSave">حفظ</button>
+              <button type="button" class="profile-btn" id="passwordCancel">إلغاء</button>
+            </div>
           </form>
         </dd>
       </div>
@@ -4636,6 +4679,7 @@
       <div class="tags-box" id="assignedTags"></div>
       <input type="hidden" id="assigned">
       <div class="hint">يظهر هنا الاسم فقط. فئة الموظف (Grade) تُحدَّد من قسم التكلفة عند الحاجة.</div>
+      <div class="workload-note">توزيع الحمل على الفريق متوفر في ClickUp، وهناك تقدرون تشيكون على مهام كل شخص. <a href="https://app.clickup.com/1100390000016745/home" target="_blank" rel="noopener noreferrer">فتح ClickUp ←</a></div>
     </div>
     </div>
 
@@ -4731,6 +4775,27 @@
       <p class="auth-error" id="authError" role="alert"></p>
       <button type="submit" class="auth-submit" id="authSubmit">دخول</button>
     </form>
+    <form class="auth-form" id="resetForm" novalidate hidden>
+      <div class="field">
+        <label for="resetEmail">الإيميل</label>
+        <input type="email" id="resetEmail" autocomplete="email" placeholder="you@elm.sa" dir="ltr">
+      </div>
+      <div id="resetCodeFields" hidden>
+        <div class="field">
+          <label for="resetCode">رمز الاسترجاع</label>
+          <input type="text" id="resetCode" inputmode="numeric" maxlength="6" autocomplete="one-time-code" placeholder="000000" dir="ltr">
+        </div>
+        <div class="field">
+          <label for="resetPassword">كلمة المرور الجديدة</label>
+          <input type="password" id="resetPassword" autocomplete="new-password" placeholder="••••••••" dir="ltr">
+        </div>
+      </div>
+      <p class="auth-error" id="resetError" role="alert"></p>
+      <button type="button" class="link-btn" id="resetHaveCode">عندي رمز استرجاع</button>
+      <button type="submit" class="auth-submit" id="resetSubmit">إرسال الرمز</button>
+    </form>
+    <p class="auth-switch" id="resetBack" hidden><button type="button" id="resetBackBtn">رجوع لتسجيل الدخول</button></p>
+    <p class="auth-switch" id="forgotLine"><button type="button" id="forgotBtn">نسيت كلمة المرور؟</button></p>
     <p class="auth-switch" id="authSwitchLine">ما عندك حساب؟ <button type="button" id="authSwitchBtn">أنشئ حساب</button></p>
   </div>
 </div>
@@ -4960,6 +5025,8 @@
 <script src="store/dashboard.ui.js"></script>
 <script src="store/profile.ui.js"></script>
 <script src="store/admin.ui.js"></script>
+<script src="store/inbox.ui.js"></script>
+<script src="store/account.ui.js"></script>
 <script src="clickup/clickup.types.js"></script>
 <script src="clickup/clickup.mapper.js"></script>
 <script src="clickup/clickup.client.js"></script>
@@ -7477,7 +7544,7 @@ function createEntityId(prefix){
 
 function publicUser(user){
   if(!user) return null;
-  return { id: user.id, name: user.name, email: user.email, role: user.role || '', isAdmin: user.isAdmin === true };
+  return { id: user.id, name: user.name, email: user.email, role: user.role || '', isAdmin: user.isAdmin === true, emailVerified: user.emailVerified === true };
 }
 
 let profileSaveVersion = 0;
@@ -7492,7 +7559,8 @@ const authService = {
         name: session.name || '',
         email: session.email || '',
         role: session.role || '',
-        isAdmin: session.isAdmin
+        isAdmin: session.isAdmin,
+        emailVerified: session.emailVerified
       });
     }
     const user = userRepository.findById(session.userId);
@@ -7509,13 +7577,15 @@ const authService = {
     const client = getStoreClient();
     if(!client) throw new Error('خدمة الحسابات غير متاحة حاليًا.');
     const result = await client.register({ name, email, password });
+    this.verificationSent = !!result.verificationSent;
     sessionRepository.set({
       token: result.token,
       userId: result.user.id,
       name: result.user.name,
       email: result.user.email,
       role: result.user.role || '',
-      isAdmin: result.user.isAdmin === true
+      isAdmin: result.user.isAdmin === true,
+      emailVerified: result.user.emailVerified === true
     });
     await hydratePlansFromCloud();
     migrateLegacyPlansToUser(result.user.id);
@@ -7531,7 +7601,8 @@ const authService = {
       name: result.user.name,
       email: result.user.email,
       role: result.user.role || '',
-      isAdmin: result.user.isAdmin === true
+      isAdmin: result.user.isAdmin === true,
+      emailVerified: result.user.emailVerified === true
     });
     await hydratePlansFromCloud();
     migrateLegacyPlansToUser(result.user.id);
@@ -7545,7 +7616,8 @@ const authService = {
       name: user.name || session.name || '',
       email: user.email || session.email || '',
       role: user.role || '',
-      isAdmin: user.isAdmin === true
+      isAdmin: user.isAdmin === true,
+      emailVerified: user.emailVerified === true
     });
     return this.currentUser();
   },
@@ -7566,6 +7638,19 @@ const authService = {
     const result = await client.updateProfile(token, { role });
     profileSaveVersion += 1;
     return this.cacheUser(result.user, token);
+  },
+  async adopt(result){
+    sessionRepository.set({
+      token: result.token,
+      userId: result.user.id,
+      name: result.user.name,
+      email: result.user.email,
+      role: result.user.role || '',
+      isAdmin: result.user.isAdmin === true,
+      emailVerified: result.user.emailVerified === true
+    });
+    await hydratePlansFromCloud();
+    migrateLegacyPlansToUser(result.user.id);
   },
   logout(){
     sessionRepository.clear();
@@ -10031,8 +10116,11 @@ function syncHeaderAuth(){
   if(!user) closeProfileMenu();
   if(window.KhuttaProfile) KhuttaProfile.render();
   if(window.KhuttaAdmin) KhuttaAdmin.sync(user);
+  if(window.KhuttaInbox) KhuttaInbox.sync(user);
 }
 function setAuthMode(mode){
+  if(window.KhuttaAccount) KhuttaAccount.closeReset();
+  document.getElementById('forgotLine').hidden = mode === 'register';
   authMode = mode === 'register' ? 'register' : 'login';
   const isRegister = authMode === 'register';
   document.getElementById('authTabLogin').classList.toggle('is-on', !isRegister);
@@ -10117,6 +10205,7 @@ async function submitAuthForm(e){
     renderSavedPlansUI();
     if(window.KhuttaShareUI) KhuttaShareUI.onAuthChanged();
     showAppToast(authMode === 'register' ? 'تم إنشاء الحساب ✓' : 'حياك الله ✓');
+    if(authMode === 'register' && !pendingAuthAction && !isSharedPlanView && window.KhuttaAccount) KhuttaAccount.onRegistered(authService.verificationSent);
     runPendingAuthAction();
   }catch(err){
     errorEl.textContent = err.message || 'تعذّر إكمال العملية';
@@ -11657,11 +11746,51 @@ if(window.KhuttaDashboard && !isSharedPlanView){
   }
   if(window.KhuttaAdmin){
     KhuttaAdmin.init({
-      load: () => getStoreClient().getAdminOverview(sessionRepository.getToken())
+      load: () => getStoreClient().getAdminOverview(sessionRepository.getToken()),
+      post: (path, body) => getStoreClient().post(path, body, sessionRepository.getToken()),
+      toast: showAppToast
     });
     KhuttaAdmin.sync(authService.currentUser());
   }
+  if(window.KhuttaInbox){
+    KhuttaInbox.init({
+      getToken: () => (authService.isLoggedIn() ? sessionRepository.getToken() : ''),
+      formatDate: fmtVersionDate,
+      openPlanComments: (planId) => {
+        if(!findPlanRecord(planId)){
+          showAppToast('الخطة غير موجودة');
+          return;
+        }
+        openSavedPlan(planId, 'view');
+        if(window.KhuttaShareUI) KhuttaShareUI.openComments();
+      }
+    });
+    KhuttaInbox.sync(authService.currentUser());
+  }
   KhuttaDashboard.applyRoute(cloudHydrating);
+}
+if(window.KhuttaAccount && getStoreClient()){
+  KhuttaAccount.init({
+    getUser: () => authService.currentUser(),
+    getToken: () => sessionRepository.getToken(),
+    toast: showAppToast,
+    backToLogin: () => setAuthMode('login'),
+    showProfile: () => KhuttaDashboard.showView('profile'),
+    updateSession: (token, user, nextToken) => {
+      profileSaveVersion += 1;
+      if(!authService.cacheUser(user, token)) return;
+      if(nextToken) sessionRepository.set({ ...sessionRepository.get(), token: nextToken });
+    },
+    signIn: async (result) => {
+      await authService.adopt(result);
+      closeAuthOverlay();
+      syncHeaderAuth();
+      migrateSavedPlansStorage();
+      renderSavedPlansUI();
+      if(window.KhuttaShareUI) KhuttaShareUI.onAuthChanged();
+      runPendingAuthAction();
+    }
+  });
 }
 
 </script>

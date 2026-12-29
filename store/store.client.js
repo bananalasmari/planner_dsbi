@@ -97,6 +97,12 @@
     getAdminOverview(token) {
       return request('/admin', { token });
     },
+    get(path, token) {
+      return request('/' + path, { token });
+    },
+    post(path, body, token) {
+      return request('/' + path, { method: 'POST', token, body: body || {} });
+    },
     getPlans(token) {
       return request('/plans', { token });
     },
@@ -122,8 +128,8 @@
     getComments(token, target) {
       return request('/comments?' + new URLSearchParams(target), { token });
     },
-    addComment(token, target, text) {
-      return request('/comments', { method: 'POST', token, body: Object.assign({}, target, { text }) });
+    addComment(token, target, text, parentId) {
+      return request('/comments', { method: 'POST', token, body: Object.assign({}, target, { text, parentId: parentId || undefined }) });
     },
     deleteComment(token, target, commentId) {
       return request('/comments/delete', { method: 'POST', token, body: Object.assign({}, target, { commentId }) });

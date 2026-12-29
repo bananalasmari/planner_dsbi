@@ -92,6 +92,9 @@ async function kvList(prefix) {
 const planKey = (ownerId, planId) => `plans/${ownerId}/${planId}`;
 const shareKey = (shareId) => `shares/${shareId}`;
 const commentsPrefix = (ownerId, planId) => `comments/${ownerId}/${planId}/`;
+const notificationsPrefix = (userId) => `notifications/${userId}/`;
+const readKey = (userId) => `notifications-read/${userId}`;
+const MAX_NOTIFICATIONS = 50;
 
 // ---- helpers ----
 
@@ -155,6 +158,7 @@ function publicComment(comment, ownerId, viewer) {
     authorName: comment.authorName,
     isOwner: comment.authorId === ownerId,
     text: comment.text,
+    parentId: comment.parentId || null,
     createdAt: comment.createdAt,
     canDelete: !!viewer && (viewer.id === comment.authorId || viewer.id === ownerId)
   };
@@ -164,7 +168,7 @@ async function resolveTarget({ shareId, planId }, token, requireAuth) {
   if (shareId) {
     const share = await loadShare(shareId);
     const viewer = requireAuth ? await storeService.me(token) : await optionalUser(token);
-    return { ownerId: share.ownerId, planId: share.planId, viewer };
+    return { ownerId: share.ownerId, planId: share.planId, viewer, share };
   }
   const viewer = await storeService.me(token);
   return { ownerId: viewer.id, planId: requireId(planId), viewer };
@@ -250,22 +254,81 @@ async function getComments(token, target) {
   return { comments: await listComments(ownerId, planId, viewer) };
 }
 
-async function addComment(token, target, text) {
-  const { ownerId, planId, viewer } = await resolveTarget(target, token, true);
+async function notifyComment({ ownerId, planId, viewer, share, comment, parent }) {
+  const recipients = new Set([ownerId]);
+  if (parent) recipients.add(parent.authorId);
+  recipients.delete(viewer.id);
+  if (!recipients.size) return;
+  let planName = share && share.snapshot ? (share.snapshot.projectName || share.snapshot.projectNameEn) : '';
+  if (!share) {
+    const record = await kvGet(planKey(ownerId, planId));
+    share = record && record.shareId ? await kvGet(shareKey(record.shareId)) : null;
+    if (!share) return;
+    planName = share.snapshot ? (share.snapshot.projectName || share.snapshot.projectNameEn) : '';
+  }
+  await Promise.all([...recipients].map(async (userId) => {
+    const prefix = notificationsPrefix(userId);
+    const id = cryptoUtil.randomId('ntf');
+    await kvSet(prefix + id, {
+      id,
+      type: parent && parent.authorId === userId ? 'reply' : 'comment',
+      authorName: viewer.name,
+      planName: planName || '',
+      planId: userId === ownerId ? planId : null,
+      shareId: userId === ownerId ? null : share.shareId,
+      commentId: comment.id,
+      text: comment.text.slice(0, 140),
+      createdAt: comment.createdAt
+    });
+    const all = (await kvList(prefix)).sort((a, b) => timeOf(b.createdAt) - timeOf(a.createdAt));
+    await Promise.all(all.slice(MAX_NOTIFICATIONS).map(n => kvDelete(prefix + n.id)));
+  }));
+}
+
+async function getNotifications(token) {
+  const user = await storeService.me(token);
+  const [list, read] = await Promise.all([kvList(notificationsPrefix(user.id)), kvGet(readKey(user.id))]);
+  const readAt = timeOf(read && read.readAt);
+  const items = list
+    .sort((a, b) => timeOf(b.createdAt) - timeOf(a.createdAt))
+    .slice(0, MAX_NOTIFICATIONS)
+    .map(n => ({ ...n, unread: timeOf(n.createdAt) > readAt }));
+  return { notifications: items, unread: items.filter(n => n.unread).length };
+}
+
+async function markNotificationsRead(token) {
+  const user = await storeService.me(token);
+  await kvSet(readKey(user.id), { readAt: new Date().toISOString() });
+  return { ok: true };
+}
+
+async function addComment(token, target, text, parentId) {
+  const { ownerId, planId, viewer, share } = await resolveTarget(target, token, true);
   const body = String(text || '').trim();
   if (!body) throw fail(400, 'اكتب تعليقك أول.');
   if (body.length > MAX_COMMENT_LENGTH) throw fail(400, `التعليق أطول من ${MAX_COMMENT_LENGTH} حرف.`);
   const prefix = commentsPrefix(ownerId, planId);
   const existing = await kvList(prefix);
   if (existing.length >= MAX_COMMENTS) throw fail(400, 'وصلت الخطة للحد الأقصى من التعليقات.');
+  let parent = null;
+  if (parentId) {
+    parent = existing.find(c => c.id === cleanId(parentId)) || null;
+    if (!parent) throw fail(404, 'التعليق الأصلي غير موجود.');
+  }
   const comment = {
     id: cryptoUtil.randomId('cmt'),
     authorId: viewer.id,
     authorName: viewer.name,
     text: body,
+    parentId: parent ? (parent.parentId || parent.id) : null,
     createdAt: new Date().toISOString()
   };
   await kvSet(prefix + comment.id, comment);
+  try {
+    await notifyComment({ ownerId, planId, viewer, share, comment, parent });
+  } catch (err) {
+    console.warn('notification failed', err && err.message);
+  }
   return { comment: publicComment(comment, ownerId, viewer) };
 }
 
@@ -299,5 +362,7 @@ module.exports = {
   getComments,
   addComment,
   deleteComment,
-  deleteCollab
+  deleteCollab,
+  getNotifications,
+  markNotificationsRead
 };

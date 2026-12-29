@@ -3,6 +3,7 @@
 const storeService = require('../store/store.service');
 const collabService = require('../store/collab.service');
 const adminService = require('../store/admin.service');
+const accountService = require('../store/account.service');
 
 function sendJson(res, status, body) {
   const payload = JSON.stringify(body);
@@ -82,7 +83,16 @@ async function handleStoreEvent({ method, route, body, headers, query }) {
       password: body && body.password
     });
     await adminService.trackLogin(result.user.id);
-    return { status: 201, body: result };
+    let verificationSent = false;
+    if (accountService.mailAvailable()) {
+      try {
+        await accountService.sendVerification(result.user);
+        verificationSent = true;
+      } catch (err) {
+        console.warn('verification mail failed', err && err.message);
+      }
+    }
+    return { status: 201, body: { ...result, verificationSent } };
   }
 
   if (action === 'login' && verb === 'POST') {
@@ -119,6 +129,43 @@ async function handleStoreEvent({ method, route, body, headers, query }) {
     return { status: 200, body: result };
   }
 
+  if (action === 'account/config' && verb === 'GET') {
+    return { status: 200, body: { mail: accountService.mailAvailable() } };
+  }
+  if (verb === 'POST') {
+    switch (action) {
+      case 'account/verify/send':
+        return { status: 200, body: await accountService.requestVerification(token) };
+      case 'account/verify':
+        return { status: 200, body: await accountService.verifyEmail(token, data.code) };
+      case 'account/reset/request':
+        return { status: 200, body: await accountService.requestReset(data.email) };
+      case 'account/reset': {
+        const result = await accountService.resetPassword(data.email, data.code, data.password);
+        await adminService.trackLogin(result.user.id);
+        return { status: 200, body: result };
+      }
+      case 'account/password':
+        return { status: 200, body: await accountService.changePassword(token, data.currentPassword, data.newPassword) };
+      case 'notifications/read':
+        return { status: 200, body: await collabService.markNotificationsRead(token) };
+      case 'admin/announcement':
+        return { status: 200, body: await adminService.setAnnouncement(token, data.text) };
+      case 'admin/user/disable':
+        return { status: 200, body: await adminService.setUserDisabled(token, data.userId, data.disabled === true) };
+      case 'admin/user/reset':
+        return { status: 200, body: await adminService.issueResetCode(token, data.userId) };
+      default:
+        break;
+    }
+  }
+  if (action === 'notifications' && verb === 'GET') {
+    return { status: 200, body: await collabService.getNotifications(token) };
+  }
+  if (action === 'announcement' && verb === 'GET') {
+    return { status: 200, body: { announcement: await adminService.getAnnouncement() } };
+  }
+
   if (action === 'admin' && verb === 'GET') {
     return { status: 200, body: await adminService.getAdminOverview(token) };
   }
@@ -139,7 +186,7 @@ async function handleStoreEvent({ method, route, body, headers, query }) {
     return { status: 200, body: await collabService.getComments(token, queryTarget) };
   }
   if (action === 'comments' && verb === 'POST') {
-    return { status: 201, body: await collabService.addComment(token, bodyTarget, data.text) };
+    return { status: 201, body: await collabService.addComment(token, bodyTarget, data.text, data.parentId) };
   }
   if (action === 'comments/delete' && verb === 'POST') {
     return { status: 200, body: await collabService.deleteComment(token, bodyTarget, data.commentId) };

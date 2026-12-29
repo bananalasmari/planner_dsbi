@@ -217,8 +217,17 @@ function publicUser(user) {
     name: user.name,
     email: user.email,
     role: user.role || '',
-    isAdmin: isAdminEmail(user.email)
+    isAdmin: isAdminEmail(user.email),
+    emailVerified: !!user.emailVerified
   };
+}
+
+const MAX_LOGIN_ATTEMPTS = 8;
+const LOGIN_LOCK_MS = 15 * 60 * 1000;
+const loginAttempts = new Map();
+
+function issueToken(user) {
+  return cryptoUtil.signToken({ userId: user.id, email: user.email, v: Number(user.tokenVersion) || 0 });
 }
 
 async function register({ name, email, password }) {
@@ -254,20 +263,33 @@ async function register({ name, email, password }) {
     createdAt: new Date().toISOString()
   };
   await saveUser(user);
-  const token = cryptoUtil.signToken({ userId: user.id, email: user.email });
-  return { token, user: publicUser(user) };
+  return { token: issueToken(user), user: publicUser(user) };
 }
 
 async function login({ email, password }) {
   const cleanEmail = String(email || '').trim().toLowerCase();
+  const attempt = loginAttempts.get(cleanEmail);
+  if (attempt && attempt.count >= MAX_LOGIN_ATTEMPTS && Date.now() - attempt.at < LOGIN_LOCK_MS) {
+    const err = new Error('محاولات دخول كثيرة. المحاولة متاحة بعد 15 دقيقة.');
+    err.status = 429;
+    throw err;
+  }
   const user = await findUserByEmail(cleanEmail);
   if (!user || !cryptoUtil.verifyPassword(password, user.salt, user.passwordHash)) {
+    const fresh = attempt && Date.now() - attempt.at < LOGIN_LOCK_MS;
+    loginAttempts.set(cleanEmail, { count: fresh ? attempt.count + 1 : 1, at: Date.now() });
     const err = new Error('الإيميل أو كلمة المرور غير صحيحة');
     err.status = 401;
     throw err;
   }
-  const token = cryptoUtil.signToken({ userId: user.id, email: user.email });
-  return { token, user: publicUser(user) };
+  loginAttempts.delete(cleanEmail);
+  if (user.disabled) {
+    const err = new Error('هذا الحساب موقوف. الرجاء التواصل مع إدارة خُطّة.');
+    err.status = 403;
+    err.code = 'ACCOUNT_DISABLED';
+    throw err;
+  }
+  return { token: issueToken(user), user: publicUser(user) };
 }
 
 async function me(token) {
@@ -281,6 +303,12 @@ async function me(token) {
   const user = await findUserById(payload.userId);
   if (!user) {
     const err = new Error('الحساب غير موجود.');
+    err.status = 401;
+    err.code = 'UNAUTHORIZED';
+    throw err;
+  }
+  if (user.disabled || (Number(payload.v) || 0) !== (Number(user.tokenVersion) || 0)) {
+    const err = new Error(user.disabled ? 'هذا الحساب موقوف.' : 'انتهت الجلسة. سجّل دخولك مرة ثانية.');
     err.status = 401;
     err.code = 'UNAUTHORIZED';
     throw err;
@@ -328,6 +356,9 @@ module.exports = {
   listPlansForToken,
   putPlansForToken,
   isAdminEmail,
+  issueToken,
+  publicUser,
+  clearLoginAttempts: (email) => loginAttempts.delete(email),
   verifyToken: cryptoUtil.verifyToken,
-  storage: { DATA_DIR, useNetlifyBlobs, getBlobStore, getPlans, findUserById, listUsers }
+  storage: { DATA_DIR, useNetlifyBlobs, getBlobStore, getPlans, findUserById, findUserByEmail, saveUser, listUsers }
 };
