@@ -96,6 +96,30 @@
     },
     putPlans(token, plans) {
       return request('/plans', { method: 'PUT', token, body: { plans: plans || [] } });
+    },
+    getShare(token, planId) {
+      return request('/share?' + new URLSearchParams({ planId }), { token });
+    },
+    createShare(token, planId, plan) {
+      return request('/share', { method: 'POST', token, body: { planId, plan } });
+    },
+    revokeShare(token, planId) {
+      return request('/share/revoke', { method: 'POST', token, body: { planId } });
+    },
+    getSharedPlan(shareId, token) {
+      return request('/shared?' + new URLSearchParams({ id: shareId }), { token });
+    },
+    getComments(token, target) {
+      return request('/comments?' + new URLSearchParams(target), { token });
+    },
+    addComment(token, target, text) {
+      return request('/comments', { method: 'POST', token, body: Object.assign({}, target, { text }) });
+    },
+    deleteComment(token, target, commentId) {
+      return request('/comments/delete', { method: 'POST', token, body: Object.assign({}, target, { commentId }) });
+    },
+    deleteCollab(token, planId) {
+      return request('/collab/delete', { method: 'POST', token, body: { planId } });
     }
   };
 });

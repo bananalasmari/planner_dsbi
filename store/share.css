@@ -1,0 +1,241 @@
+.toolbar{flex-wrap:wrap;}
+.toolbar button[hidden]{display:none !important;}
+
+.share-count{
+  display:inline-block;
+  min-width:18px;
+  margin-inline-start:6px;
+  padding:0 5px;
+  border-radius:9px;
+  background:var(--blue);
+  color:#fff;
+  font-size:11px;
+  line-height:18px;
+  text-align:center;
+}
+.share-count[hidden]{display:none;}
+
+.share-modal{width:min(520px, 100%);}
+.share-modal [hidden]{display:none !important;}
+.share-link-row{display:flex; gap:8px; align-items:stretch;}
+.share-link-row input{
+  flex:1;
+  min-width:0;
+  border:1px solid var(--border);
+  border-radius:9px;
+  padding:10px 12px;
+  font-family:inherit;
+  font-size:13px;
+  background:#f9fafb;
+  color:#1f2937;
+  direction:ltr;
+}
+.share-btn{
+  border:1px solid transparent;
+  border-radius:9px;
+  padding:10px 16px;
+  font-family:'Tajawal', sans-serif;
+  font-size:13px;
+  font-weight:700;
+  cursor:pointer;
+  text-decoration:none;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+}
+.share-btn.primary{background:var(--blue); color:#fff;}
+.share-btn.secondary{background:#fff; color:var(--navy); border-color:var(--border);}
+.share-btn.danger{background:#fff; color:#c0392b; border-color:#f1c4bf;}
+.share-btn:disabled{opacity:.5; cursor:default;}
+.share-actions{display:flex; flex-wrap:wrap; gap:8px; justify-content:center; margin-top:14px;}
+.share-status{min-height:18px; margin:10px 0 0; font-size:12px; color:#059669; text-align:center;}
+.share-status.is-error{color:#c0392b;}
+
+.comments-panel{
+  direction:rtl;
+  font-family:'Tajawal', sans-serif;
+  background:#fff;
+  display:flex;
+  flex-direction:column;
+  min-height:0;
+}
+.comments-panel[hidden]{display:none !important;}
+.comments-panel.is-drawer{
+  position:fixed;
+  top:0;
+  left:0;
+  bottom:0;
+  width:min(380px, 100vw);
+  z-index:140;
+  box-shadow:8px 0 30px rgba(15,17,71,.18);
+}
+.comments-panel.is-inline{
+  width:380px;
+  flex-shrink:0;
+  border-radius:14px;
+  box-shadow:0 1px 3px rgba(0,0,0,.08);
+  position:sticky;
+  top:16px;
+  max-height:calc(100vh - 32px);
+}
+.comments-head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  padding:18px 18px 12px;
+  border-bottom:1px solid var(--border);
+}
+.comments-head h2{margin:0; font-size:18px; color:var(--navy);}
+.comments-close{
+  width:32px;
+  height:32px;
+  border:1px solid var(--border);
+  background:#fff;
+  border-radius:9px;
+  color:var(--navy);
+  font-size:18px;
+  line-height:1;
+  cursor:pointer;
+}
+.comments-list{
+  flex:1;
+  overflow:auto;
+  padding:14px 18px;
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+  min-height:80px;
+}
+.comments-empty{margin:12px 0; color:#6b7280; font-size:13px; text-align:center; line-height:1.7;}
+.comment-item{
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:10px 12px;
+  background:#fafbfc;
+}
+.comment-top{display:flex; align-items:center; gap:8px; margin-bottom:6px;}
+.comment-avatar{
+  width:28px;
+  height:28px;
+  flex-shrink:0;
+  border-radius:50%;
+  background:var(--navy);
+  color:#fff;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:13px;
+  font-weight:700;
+}
+.comment-meta{flex:1; min-width:0;}
+.comment-author{font-size:13px; font-weight:700; color:var(--navy); overflow-wrap:anywhere;}
+.comment-badge{
+  margin-inline-start:6px;
+  padding:1px 6px;
+  border-radius:6px;
+  background:var(--blue-light);
+  color:var(--blue);
+  font-size:10px;
+}
+.comment-date{font-size:11px; color:#8a90a0;}
+.comment-delete{
+  border:none;
+  background:none;
+  color:#c0392b;
+  font-family:inherit;
+  font-size:12px;
+  cursor:pointer;
+  padding:2px 4px;
+}
+.comment-text{
+  margin:0;
+  font-size:13.5px;
+  line-height:1.7;
+  color:#1f2937;
+  white-space:pre-wrap;
+  overflow-wrap:anywhere;
+  unicode-bidi:plaintext;
+  text-align:start;
+}
+.comments-form{
+  border-top:1px solid var(--border);
+  padding:12px 18px 16px;
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+}
+.comments-form[hidden], .comments-guest[hidden]{display:none !important;}
+.comments-form textarea{
+  width:100%;
+  min-height:76px;
+  resize:vertical;
+  border:1px solid var(--border);
+  border-radius:10px;
+  padding:10px 12px;
+  font-family:inherit;
+  font-size:13.5px;
+  direction:rtl;
+}
+.comments-form textarea:focus{outline:2px solid var(--blue-light); border-color:var(--blue);}
+.comments-form-row{display:flex; align-items:center; justify-content:space-between; gap:8px;}
+.comments-error{font-size:12px; color:#c0392b;}
+.comments-guest{
+  border-top:1px solid var(--border);
+  padding:14px 18px 18px;
+  text-align:center;
+  font-size:13px;
+  color:#6b7280;
+}
+.comments-guest p{margin:0 0 10px;}
+
+.shared-banner{
+  direction:rtl;
+  width:100%;
+  max-width:794px;
+  background:#fff;
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:12px 16px;
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+}
+.shared-banner h2{margin:0 0 2px; font-size:16px; color:var(--navy);}
+.shared-banner p{margin:0; font-size:12.5px; color:#6b7280;}
+.shared-banner-actions{display:flex; flex-wrap:wrap; gap:8px;}
+.shared-jump{display:none;}
+
+body.is-shared-view .app > .panel,
+body.is-shared-view .saved-home,
+body.is-shared-view .agent-card-wrap,
+body.is-shared-view .tips-help-wrap,
+body.is-shared-view #openVisionBtn,
+body.is-shared-view .header-nav-cluster,
+body.is-shared-view .header-nav-sep-core,
+body.is-shared-view .header-more,
+body.is-shared-view #openMyPlansFromProfile,
+body.is-shared-view #planEmailBtn,
+body.is-shared-view #clickupSendBtn,
+body.is-shared-view #clickupOpenBtn,
+body.is-shared-view #planShareBtn,
+body.is-shared-view #planCommentsBtn{display:none !important;}
+body.is-shared-view .app{justify-content:center;}
+body.is-shared-view .preview-wrap{flex:0 1 794px;}
+body.is-shared-error .toolbar,
+body.is-shared-error #docPreview{display:none;}
+
+@media (max-width: 1260px){
+  .shared-jump{display:inline-flex;}
+  body.is-shared-view .comments-panel.is-inline{
+    width:100%;
+    max-width:794px;
+    position:static;
+    max-height:none;
+    order:2;
+  }
+  body.is-shared-view .app{flex-direction:column; align-items:center;}
+  body.is-shared-view .preview-wrap{flex:none; width:100%; max-width:794px;}
+}

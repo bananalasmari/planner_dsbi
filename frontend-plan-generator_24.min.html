@@ -1729,9 +1729,8 @@
     align-items:center;
     justify-content:space-between;
     gap:12px;
-    max-width:1240px;
-    margin:0 auto;
-    padding:8px 20px;
+    width:100%;
+    padding:8px 24px;
     min-height:48px;
   }
   .header-actions{
@@ -1753,13 +1752,11 @@
     border:1px solid rgba(255,255,255,.14);
     flex-shrink:0;
   }
-  .header-nav-cluster .curious-header-btn,
   .header-nav-cluster .advocate-header-btn{
     border:none;
     padding:6px 11px;
     font-size:12px;
   }
-  .header-nav-cluster .curious-header-btn:hover,
   .header-nav-cluster .advocate-header-btn:hover{
     background:rgba(255,255,255,.1);
     border-radius:999px;
@@ -2257,265 +2254,6 @@
     box-shadow:0 0 0 3px rgba(255,255,255,.12);
   }
   .vision-header-btn:hover{background:#eef4ff;}
-  .curious-header-btn{
-    flex-shrink:0;
-    background:transparent;
-    color:#fff;
-    border:1px solid rgba(255,255,255,.28);
-    border-radius:999px;
-    padding:8px 12px;
-    font-family:inherit;
-    font-size:12.5px;
-    font-weight:700;
-    cursor:pointer;
-    line-height:1.35;
-    white-space:nowrap;
-  }
-  .curious-header-btn:hover{
-    background:rgba(255,255,255,.08);
-    border-color:rgba(255,255,255,.42);
-  }
-  .curious-overlay{
-    display:none;
-    position:fixed;
-    inset:0;
-    background:
-      radial-gradient(ellipse at 50% 42%, rgba(196,138,82,.14), transparent 46%),
-      rgba(15,17,71,.48);
-    align-items:center;
-    justify-content:center;
-    z-index:168;
-    padding:20px;
-  }
-  .curious-overlay.open{display:flex;}
-  .curious-modal{
-    position:relative;
-    width:min(460px, 100%);
-    max-height:min(90vh, 760px);
-    overflow:auto;
-    background:#fff;
-    border:1px solid rgba(196,138,82,.12);
-    border-radius:22px;
-    direction:rtl;
-    font-family:'Tajawal', sans-serif;
-    box-shadow:
-      0 22px 56px rgba(15,17,71,.22),
-      0 0 0 1px rgba(196,138,82,.06),
-      0 18px 70px rgba(196,138,82,.12);
-    padding:26px 24px 20px;
-    text-align:center;
-    animation:welcomeIn .32s ease;
-  }
-  .curious-modal::before{
-    content:'';
-    position:absolute;
-    inset:0 0 auto 0;
-    height:148px;
-    background:radial-gradient(ellipse at 50% -10%, rgba(196,138,82,.12), transparent 72%);
-    pointer-events:none;
-    border-radius:22px 22px 0 0;
-  }
-  .curious-close{
-    position:absolute;
-    top:14px;
-    left:14px;
-    width:34px;
-    height:34px;
-    border:none;
-    background:var(--orange-light);
-    border-radius:50%;
-    color:var(--navy);
-    font-size:20px;
-    line-height:1;
-    cursor:pointer;
-    z-index:2;
-  }
-  .curious-close:hover{background:#ffe4cc;}
-  .curious-badge{
-    position:relative;
-    display:inline-flex;
-    align-items:center;
-    background:var(--orange-light);
-    color:var(--orange-dark);
-    font-size:11px;
-    font-weight:700;
-    padding:4px 10px;
-    border-radius:999px;
-    margin-bottom:10px;
-  }
-  .curious-modal h2{
-    position:relative;
-    margin:0 0 8px;
-    color:var(--navy);
-    font-size:22px;
-    padding-inline:28px;
-  }
-  .curious-ask,
-  .curious-soon,
-  .curious-soon-note,
-  .curious-support,
-  .curious-note{
-    position:relative;
-    margin:0;
-    line-height:1.75;
-  }
-  .curious-ask{
-    color:#5b6470;
-    font-size:14px;
-    margin-bottom:14px;
-  }
-  .curious-punch{
-    position:relative;
-    margin:0 0 12px;
-    color:var(--navy);
-    font-size:18px;
-    font-weight:800;
-    line-height:1.65;
-  }
-  .curious-clickup{
-    color:var(--orange);
-    font-weight:800;
-  }
-  .curious-soon{
-    color:var(--navy);
-    font-size:14.5px;
-    font-weight:700;
-    margin-bottom:6px;
-  }
-  .curious-soon-note{
-    color:#5b6470;
-    font-size:13.5px;
-    margin-bottom:16px;
-  }
-  .curious-journey{
-    position:relative;
-    display:flex;
-    align-items:stretch;
-    justify-content:center;
-    gap:6px;
-    margin:0 0 12px;
-    padding:10px 8px;
-    list-style:none;
-    background:linear-gradient(180deg, #fff8f2 0%, #fff3e8 100%);
-    border:1px solid rgba(196,138,82,.12);
-    border-radius:16px;
-  }
-  .curious-journey-step{
-    flex:1;
-    min-width:0;
-    display:flex;
-    flex-direction:column;
-    align-items:center;
-    justify-content:center;
-    gap:3px;
-    background:#fff;
-    border:1px solid #f0e4d6;
-    border-radius:12px;
-    padding:10px 6px 9px;
-  }
-  .curious-journey-step.is-khutta{
-    background:var(--navy);
-    border-color:var(--navy);
-  }
-  .curious-journey-step.is-clickup{
-    background:var(--orange);
-    border-color:var(--orange);
-    box-shadow:0 6px 12px rgba(196,138,82,.14);
-  }
-  .curious-journey-name{
-    color:var(--navy);
-    font-size:13.5px;
-    font-weight:800;
-    line-height:1.3;
-  }
-  .curious-journey-hint{
-    color:#6b7280;
-    font-size:11.5px;
-    font-weight:500;
-  }
-  .curious-journey-step.is-khutta .curious-journey-name,
-  .curious-journey-step.is-khutta .curious-journey-hint,
-  .curious-journey-step.is-clickup .curious-journey-name,
-  .curious-journey-step.is-clickup .curious-journey-hint{
-    color:#fff;
-  }
-  .curious-journey-step.is-khutta .curious-journey-hint,
-  .curious-journey-step.is-clickup .curious-journey-hint{
-    color:rgba(255,255,255,.8);
-  }
-  .curious-journey-arrow{
-    align-self:center;
-    color:#d9a06a;
-    font-size:15px;
-    line-height:1;
-    flex-shrink:0;
-  }
-  .curious-tease{
-    position:relative;
-    margin:0 0 14px;
-    background:var(--orange-light);
-    color:var(--navy);
-    border-radius:12px;
-    padding:10px 12px;
-    font-size:13.5px;
-    font-weight:700;
-    line-height:1.7;
-  }
-  .curious-support{
-    color:#5b6470;
-    font-size:13.5px;
-    margin-bottom:4px;
-  }
-  .curious-note{
-    color:#8a8d9a;
-    font-size:12.5px;
-    margin-bottom:12px;
-  }
-  .curious-sticky{
-    position:relative;
-    display:inline-block;
-    margin:0 auto 16px;
-    background:#fff8ee;
-    color:var(--navy);
-    border:1px solid rgba(196,138,82,.16);
-    border-radius:6px;
-    padding:9px 14px;
-    font-size:12.5px;
-    font-weight:700;
-    line-height:1.55;
-    text-align:center;
-    box-shadow:2px 3px 0 rgba(196,138,82,.08);
-    transform:rotate(-1.4deg);
-  }
-  .curious-sticky p{margin:0;}
-  .curious-sticky .curious-sticky-muted{
-    color:#8a5a2b;
-    font-weight:600;
-  }
-  .curious-ok{
-    position:relative;
-    width:100%;
-    background:var(--orange);
-    color:#fff;
-    border:none;
-    border-radius:12px;
-    padding:12px 16px;
-    font-family:inherit;
-    font-size:14.5px;
-    font-weight:700;
-    cursor:pointer;
-    box-shadow:0 6px 14px rgba(196,138,82,.16);
-    transition:background .18s ease, transform .18s ease, box-shadow .18s ease;
-  }
-  .curious-ok:hover{
-    background:var(--orange-dark);
-    transform:translateY(-1px);
-    box-shadow:0 10px 18px rgba(196,138,82,.2);
-  }
-  .curious-ok:focus-visible{
-    outline:2px solid var(--orange);
-    outline-offset:2px;
-  }
   .advocate-header-btn{
     position:relative;
     flex-shrink:0;
@@ -2536,7 +2274,6 @@
     border-color:rgba(255,255,255,.42);
   }
   .advocate-header-btn:focus-visible,
-  .curious-header-btn:focus-visible,
   .vision-header-btn:focus-visible,
   .header-more-btn:focus-visible{
     outline:2px solid #fff;
@@ -2773,6 +2510,31 @@
   .auth-form input{direction:ltr; text-align:start;}
   .auth-form input[name="name"],
   .auth-form #authName{direction:rtl; text-align:start;}
+  .password-field{position:relative;}
+  .password-field input{padding-right:40px;}
+  .password-toggle{
+    position:absolute;
+    top:50%;
+    right:6px;
+    transform:translateY(-50%);
+    width:30px;
+    height:30px;
+    padding:0;
+    border:none;
+    border-radius:7px;
+    background:transparent;
+    color:#64748b;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    cursor:pointer;
+  }
+  .password-toggle:hover{color:var(--navy); background:#eef2f7;}
+  .password-toggle:focus-visible{outline:2px solid var(--blue); outline-offset:1px;}
+  .password-toggle svg{width:18px; height:18px;}
+  .password-toggle .eye-off,
+  .password-toggle[aria-pressed="true"] .eye-on{display:none;}
+  .password-toggle[aria-pressed="true"] .eye-off{display:block;}
   .auth-error{
     min-height:18px;
     margin:0 0 10px;
@@ -3144,9 +2906,6 @@
     line-height:1.6;
   }
   @media (prefers-reduced-motion: reduce){
-    .curious-modal{animation:none;}
-    .curious-ok,
-    .curious-ok:hover{transition:none; transform:none;}
     .plan-versions-panel{animation:none;}
     .advocate-modal{animation:none;}
     .advocate-header-btn[data-tooltip]::after{transition:none;}
@@ -3756,6 +3515,11 @@
     background:#fff;
     color:var(--navy);
     border:1px solid var(--border);
+  }
+  .plan-card-cta.danger{
+    color:#c0392b;
+    border:1px solid #f0d4d1;
+    background:#fff8f7;
   }
   .plan-card-actions{
     display:grid;
@@ -4765,12 +4529,6 @@
     .header-nav-sep-account{display:none;}
     .advocate-header-btn[data-tooltip]::after{display:none;}
     .advocate-actions{flex-direction:column;}
-    .curious-modal{padding:22px 16px 16px;}
-    .curious-modal h2{font-size:20px;}
-    .curious-punch{font-size:16.5px;}
-    .curious-journey{padding:8px 6px; gap:4px;}
-    .curious-journey-name{font-size:12.5px;}
-    .curious-journey-hint{font-size:10.5px;}
     .plan-versions-panel{width:100%;}
     .editing-banner{flex-direction:column; align-items:stretch;}
     .editing-banner-actions{justify-content:flex-end;}
@@ -4881,7 +4639,103 @@
       transform:none;
     }
   }
+  .agent-card-wrap{padding:18px 24px 0;}
+  .agent-card{
+    direction:rtl;
+    width:100%;
+    background:#fff;
+    border:1px solid var(--border);
+    border-radius:16px;
+    padding:16px 18px;
+    display:flex;
+    align-items:center;
+    gap:16px;
+    box-shadow:0 1px 3px rgba(0,0,0,.06);
+  }
+  .agent-avatar{
+    position:relative;
+    width:58px;
+    height:58px;
+    flex-shrink:0;
+    border-radius:50%;
+    padding:3px;
+    background:conic-gradient(from 200deg, #7b68ee, #49ccf9, #ff6a00, #ffa167, #7b68ee);
+  }
+  .agent-avatar-inner{
+    width:100%;
+    height:100%;
+    border-radius:50%;
+    background:#fff;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+  }
+  .agent-avatar svg{width:32px; height:32px;}
+  .agent-online{
+    position:absolute;
+    bottom:1px;
+    left:1px;
+    width:13px;
+    height:13px;
+    border-radius:50%;
+    background:#22c55e;
+    border:2px solid #fff;
+  }
+  .agent-info{flex:1; min-width:0;}
+  .agent-title{margin:0 0 3px; font-size:17px; color:var(--navy); line-height:1.4;}
+  .agent-desc{margin:0 0 6px; font-size:13px; color:#6b7280; line-height:1.6;}
+  .agent-meta{
+    display:flex;
+    flex-wrap:wrap;
+    align-items:center;
+    gap:4px 8px;
+    margin:0;
+    font-size:12px;
+    color:#4b5563;
+  }
+  .agent-owner{display:inline-flex; align-items:center; gap:6px;}
+  .agent-manager{
+    width:18px;
+    height:18px;
+    border-radius:50%;
+    background:#6d28d9;
+    color:#fff;
+    font-size:10px;
+    font-weight:700;
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+  }
+  .agent-actions{display:flex; flex-direction:column; align-items:center; gap:5px; flex-shrink:0;}
+  .agent-cta{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:8px;
+    min-width:210px;
+    padding:10px 18px;
+    border-radius:10px;
+    background:#ff6a00;
+    color:#fff;
+    font-size:14px;
+    font-weight:700;
+    text-decoration:none;
+    transition:background .15s ease;
+  }
+  .agent-cta:hover{background:#e55f00;}
+  .agent-cta:focus-visible{outline:2px solid var(--navy); outline-offset:2px;}
+  .agent-cta svg{width:17px; height:17px;}
+  @media (max-width: 720px){
+    .agent-card-wrap{padding:12px 14px 0;}
+    .agent-card{flex-wrap:wrap; padding:14px; gap:12px;}
+    .agent-avatar{width:48px; height:48px;}
+    .agent-avatar svg{width:26px; height:26px;}
+    .agent-title{font-size:15px;}
+    .agent-actions{width:100%;}
+    .agent-cta{width:100%;}
+  }
 </style>
+<link rel="stylesheet" href="store/share.css">
 </head>
 <body>
 
@@ -4891,7 +4745,6 @@
       <div class="header-actions">
         <button type="button" class="vision-header-btn" id="openVisionBtn">عندنا سالفة</button>
         <div class="header-nav-cluster header-nav-secondary" aria-label="روابط إضافية">
-          <button type="button" class="curious-header-btn header-secondary-btn" id="openCuriousBtn">أنا فضولي 👀</button>
           <button type="button" class="advocate-header-btn header-secondary-btn" id="openAdvocateBtn" data-tooltip="خُطّة تبي مصلحتك" aria-label="عزّز لنا، خُطّة تبي مصلحتك">عزّز لنا</button>
         </div>
         <span class="header-nav-sep header-nav-sep-core" aria-hidden="true"></span>
@@ -4901,7 +4754,6 @@
         <div class="header-more">
           <button type="button" class="header-more-btn" id="headerMoreBtn" aria-expanded="false" aria-controls="headerMoreMenu" aria-haspopup="true" aria-label="المزيد">⋯</button>
           <div class="header-more-menu" id="headerMoreMenu" role="menu">
-            <button type="button" role="menuitem" id="openCuriousBtnMobile">أنا فضولي 👀</button>
             <button type="button" role="menuitem" id="openAdvocateBtnMobile">عزّز لنا</button>
             <button type="button" role="menuitem" id="openVisionBtnMobile">عندنا سالفة</button>
             <button type="button" role="menuitem" id="openMyPlansBtnMobile">خططي</button>
@@ -4991,43 +4843,6 @@
   </div>
 </div>
 
-<div id="curiousOverlay" class="curious-overlay" role="dialog" aria-modal="true" aria-labelledby="curiousTitle">
-  <div class="curious-modal">
-    <button type="button" class="curious-close" id="curiousClose" aria-label="إغلاق">×</button>
-    <span class="curious-badge">قريبًا في خُطّة</span>
-    <h2 id="curiousTitle">يا فضولي...</h2>
-    <p class="curious-ask">تبي تشوف خطط تيمك ومين ماسك وش؟</p>
-    <p class="curious-punch">بتشوفها كلها في <span class="curious-clickup">ClickUp</span> يا فضوووولي 😂</p>
-    <p class="curious-soon">إيه نعم… ClickUp جاي لخُطّة.</p>
-    <p class="curious-soon-note">بعد ما تخلص خطتك، بنرسلها لـ ClickUp عشان تتابعون الشغل والتقدم هناك.</p>
-    <ol class="curious-journey" aria-label="من Jira إلى خُطّة ثم ClickUp">
-      <li class="curious-journey-step">
-        <span class="curious-journey-name">Jira</span>
-        <span class="curious-journey-hint">جيب الطلب</span>
-      </li>
-      <li class="curious-journey-arrow" aria-hidden="true">←</li>
-      <li class="curious-journey-step is-khutta">
-        <span class="curious-journey-name">خُطّة</span>
-        <span class="curious-journey-hint">خطط ورتّب</span>
-      </li>
-      <li class="curious-journey-arrow" aria-hidden="true">←</li>
-      <li class="curious-journey-step is-clickup">
-        <span class="curious-journey-name">ClickUp</span>
-        <span class="curious-journey-hint">تابع التنفيذ</span>
-      </li>
-    </ol>
-    <p class="curious-tease">يعني محد يقول بعدين: ما شفت، ما دريت، ما علمتوني 👀</p>
-    <p class="curious-support">خُطّة ترتّب وتخطط، والمتابعة نخليها لـ ClickUp.</p>
-    <p class="curious-note">كل أداة لها شغلتها.</p>
-    <aside class="curious-sticky">
-      <!-- <p>محد يسأل ويقول:</p>
-      <p class="curious-sticky-muted">ما شفت…</p> -->
-      <p>علمناك!</p>
-    </aside>
-    <button type="button" class="curious-ok" id="curiousOkBtn">خلاص فهمنا</button>
-  </div>
-</div>
-
 <div id="advocateOverlay" class="advocate-overlay" role="dialog" aria-modal="true" aria-labelledby="advocateTitle">
   <div class="advocate-modal" id="advocateModal">
     <button type="button" class="advocate-close" id="advocateClose" aria-label="إغلاق">×</button>
@@ -5081,6 +4896,39 @@
       <p class="advocate-motto">خُطّة تبي مصلحتك… ساعدها تساعدك.</p>
     </div>
   </div>
+</div>
+
+<div class="agent-card-wrap">
+  <section class="agent-card" aria-labelledby="agentCardTitle">
+    <div class="agent-avatar" aria-hidden="true">
+      <div class="agent-avatar-inner">
+        <svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
+          <path d="M16 2l5 3v6l-5 3-5-3V5z" fill="#a855f7"/>
+          <path d="M8 8l5 3v6l-5 3-5-3v-6z" fill="#7b68ee"/>
+          <path d="M24 8l5 3v6l-5 3-5-3v-6z" fill="#38bdf8"/>
+          <path d="M16 14l5 3v6l-5 3-5-3v-6z" fill="#1f6fd1"/>
+          <path d="M8 20l5 3v6l-5 3-5-3v-6z" fill="#ffa167"/>
+          <path d="M24 20l5 3v6l-5 3-5-3v-6z" fill="#ff6a00"/>
+        </svg>
+      </div>
+      <span class="agent-online"></span>
+    </div>
+    <div class="agent-info">
+      <h2 class="agent-title" id="agentCardTitle">خُطّة | مساعدك الذكي لتخطيط المشاريع</h2>
+      <p class="agent-desc">ينشئ لك خطط تنفيذ بصيغة PDF من أي قائمة في ClickUp.</p>
+      <p class="agent-meta">
+        <span>متاح لجميع الأعضاء</span>
+        <span aria-hidden="true">·</span>
+        <span class="agent-owner"><span class="agent-manager" aria-hidden="true">ب</span><span>بإدارة <strong>بنان الأسمري</strong> والمشرفين</span></span>
+      </p>
+    </div>
+    <div class="agent-actions">
+      <a class="agent-cta" href="https://app.clickup.com/1100390000016745/ai/agents/z8tj1h1fb9-16078" target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9h8M8 13h5"/></svg>
+        استخدم المساعد في ClickUp
+      </a>
+    </div>
+  </section>
 </div>
 
 <div class="app">
@@ -5325,11 +5173,23 @@
       </div>
       <div class="field">
         <label for="authPassword">كلمة المرور</label>
-        <input type="password" id="authPassword" name="password" autocomplete="current-password" placeholder="••••••••" dir="ltr">
+        <div class="password-field">
+          <input type="password" id="authPassword" name="password" autocomplete="current-password" placeholder="••••••••" dir="ltr" autocapitalize="off" spellcheck="false">
+          <button type="button" class="password-toggle" data-password-toggle="authPassword" aria-controls="authPassword" aria-pressed="false" aria-label="إظهار كلمة المرور" title="إظهار كلمة المرور">
+            <svg class="eye-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
+            <svg class="eye-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.6 5.1A10.4 10.4 0 0 1 12 5c6.4 0 10 7 10 7a17.6 17.6 0 0 1-2.2 3.2M6.6 6.6A17.4 17.4 0 0 0 2 12s3.6 7 10 7a9.7 9.7 0 0 0 5.4-1.6"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/><path d="m2 2 20 20"/></svg>
+          </button>
+        </div>
       </div>
       <div class="field" id="authConfirmField" hidden>
         <label for="authPasswordConfirm">تأكيد كلمة المرور</label>
-        <input type="password" id="authPasswordConfirm" name="passwordConfirm" autocomplete="new-password" placeholder="••••••••" dir="ltr">
+        <div class="password-field">
+          <input type="password" id="authPasswordConfirm" name="passwordConfirm" autocomplete="new-password" placeholder="••••••••" dir="ltr" autocapitalize="off" spellcheck="false">
+          <button type="button" class="password-toggle" data-password-toggle="authPasswordConfirm" aria-controls="authPasswordConfirm" aria-pressed="false" aria-label="إظهار كلمة المرور" title="إظهار كلمة المرور">
+            <svg class="eye-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
+            <svg class="eye-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.6 5.1A10.4 10.4 0 0 1 12 5c6.4 0 10 7 10 7a17.6 17.6 0 0 1-2.2 3.2M6.6 6.6A17.4 17.4 0 0 0 2 12s3.6 7 10 7a9.7 9.7 0 0 0 5.4-1.6"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/><path d="m2 2 20 20"/></svg>
+          </button>
+        </div>
       </div>
       <p class="auth-error" id="authError" role="alert"></p>
       <button type="submit" class="auth-submit" id="authSubmit">دخول</button>
@@ -5559,6 +5419,7 @@
 </div>
 
 <script src="store/store.client.js"></script>
+<script src="store/share.ui.js"></script>
 <script src="clickup/clickup.types.js"></script>
 <script src="clickup/clickup.mapper.js"></script>
 <script src="clickup/clickup.client.js"></script>
@@ -6187,8 +6048,9 @@ const EMPLOYEE_LIST = [
   {en:"Dania Mohammed Alkathiri", ar:"دانية محمد الكثيري"},
   {en:"Dina Helmy", ar:"دينا حلمي"},
   {en:"Abdulrahman Ahmed", ar:"عبدالرحمن أحمد"},
-  {en:"Ashwaq Alruwaitea", ar:"أشواق الرويتع"},
-  {en:"Amr H. Yaseen", ar:"عمرو ياسين"}
+  {en:"Ashwaq Alruwaytie", ar:"أشواق الرويتعي"},
+  {en:"Amr H. Yaseen", ar:"عمرو ياسين"},
+  {en:"Daad Abdullah Alrasheed", ar:"دعد عبدالله الرشيد"}
 ];
 
 const GRADE_OPTIONS = [
@@ -9187,6 +9049,8 @@ function renderHomePlanCard(plan){
     <button type="button" class="plan-card-cta" data-plan-id="${escapeHtml(plan.id)}" data-plan-action="continue">افتح الخطة</button>
     <button type="button" class="plan-card-cta ghost" data-plan-id="${escapeHtml(plan.id)}" data-plan-action="duplicate">نسخ الخطة</button>
     <button type="button" class="plan-card-cta ghost" data-plan-id="${escapeHtml(plan.id)}" data-plan-action="versions">النسخ السابقة</button>
+    <button type="button" class="plan-card-cta ghost" data-plan-id="${escapeHtml(plan.id)}" data-plan-action="share">مشاركة</button>
+    <button type="button" class="plan-card-cta danger" data-plan-id="${escapeHtml(plan.id)}" data-plan-action="delete">حذف الخطة</button>
   </article>`;
 }
 
@@ -9207,6 +9071,7 @@ function renderLibraryPlanCard(plan){
       <button type="button" class="plan-action-btn" data-plan-id="${escapeHtml(plan.id)}" data-plan-action="duplicate">نسخ</button>
       <button type="button" class="plan-action-btn" data-plan-id="${escapeHtml(plan.id)}" data-plan-action="versions">سجل النسخ</button>
       <button type="button" class="plan-action-btn" data-plan-id="${escapeHtml(plan.id)}" data-plan-action="view">عرض</button>
+      <button type="button" class="plan-action-btn" data-plan-id="${escapeHtml(plan.id)}" data-plan-action="share">مشاركة</button>
       <button type="button" class="plan-action-btn danger" data-plan-id="${escapeHtml(plan.id)}" data-plan-action="delete">حذف</button>
     </div>
   </article>`;
@@ -9352,6 +9217,7 @@ function renderSavedPlansUI(){
   renderSavedHome();
   renderPlansLibrary();
   syncEditingBanner();
+  if(window.KhuttaShareUI) KhuttaShareUI.sync();
 }
 
 function openPlansLibrary(){
@@ -9465,6 +9331,7 @@ function confirmDeleteSavedPlan(){
   const viewingDeleted = activeSavedPlanId === id || versionsPanelPlanId === id;
   const plans = getSavedPlans().filter(plan => plan.id !== id);
   persistPlans(plans);
+  if(window.KhuttaShareUI) KhuttaShareUI.forgetPlan(id);
   if(activeSavedPlanId === id){
     activeSavedPlanId = null;
     resetVersionWorkspace();
@@ -9498,6 +9365,7 @@ function handleSavedPlanAction(action, id){
   else if(action === 'versions') openPlanVersionsPanel(id);
   else if(action === 'duplicate') duplicateSavedPlan(id);
   else if(action === 'delete') openDeletePlanConfirm(id);
+  else if(action === 'share' && window.KhuttaShareUI) KhuttaShareUI.openShare(id);
 }
 
 function renderPlanVersionsList(){
@@ -9833,8 +9701,8 @@ function isTourOpen(){
 function isOtherModalOpen(){
   return [
     'welcomeOverlay', 'tipsOverlay', 'announceDismissOverlay', 'khuttaVision',
-    'curiousOverlay', 'advocateOverlay', 'milestoneOverlay', 'deletePlanOverlay',
-    'planVersionsOverlay', 'plansLibraryOverlay', 'authOverlay'
+    'advocateOverlay', 'milestoneOverlay', 'deletePlanOverlay',
+    'planVersionsOverlay', 'plansLibraryOverlay', 'authOverlay', 'planShareOverlay'
   ].some(id => document.getElementById(id)?.classList.contains('open'));
 }
 function maybeOfferGuide(){
@@ -9868,7 +9736,6 @@ function closeOverlaysForTour(){
   hideGuideAsk();
   document.getElementById('tipsOverlay').classList.remove('open');
   document.getElementById('khuttaVision').classList.remove('open');
-  document.getElementById('curiousOverlay').classList.remove('open');
   document.getElementById('advocateOverlay').classList.remove('open');
   document.getElementById('announceDismissOverlay').classList.remove('open');
   document.getElementById('welcomeOverlay').classList.remove('open');
@@ -9999,21 +9866,6 @@ function showKhuttaVision(){
 function hideKhuttaVision(){
   document.getElementById('khuttaVision').classList.remove('open');
 }
-function showCuriousModal(){
-  document.getElementById('curiousOverlay').classList.add('open');
-  const okBtn = document.getElementById('curiousOkBtn');
-  if(okBtn) okBtn.focus();
-}
-function hideCuriousModal(){
-  document.getElementById('curiousOverlay').classList.remove('open');
-}
-document.getElementById('openCuriousBtn').addEventListener('click', showCuriousModal);
-document.getElementById('curiousClose').addEventListener('click', hideCuriousModal);
-document.getElementById('curiousOkBtn').addEventListener('click', hideCuriousModal);
-document.getElementById('curiousOverlay').addEventListener('click', (e) => {
-  if(e.target.id === 'curiousOverlay') hideCuriousModal();
-});
-
 const ADVOCATE_SUBJECT = 'خُطّة تستاهل نكمّل عليها';
 const ADVOCATE_BODY = 'السلام عليكم،\n\nجربت خُطّة وشفت إنها جدًا مفيدة في ترتيب وتوحيد خطط المشاريع وتسهّل علينا التخطيط بشكل واضح.\n\nأشوف إنها تستاهل تكون أداة داخلية في علم، ونكمّل تطويرها وربطها مع Jira وClickUp عشان تصير الرحلة من استلام الطلب إلى التخطيط والتنفيذ أسهل.\n\nباختصار: خُطّة أرهب Tool فيك يا علم 😂';
 const ADVOCATE_COPY_FAIL = 'ما قدرنا ننسخها تلقائيًا، تقدر تحدد النص وتنسخه.';
@@ -10480,10 +10332,12 @@ function setAuthMode(mode){
 function openAuthOverlay(reason){
   pendingAuthAction = reason || pendingAuthAction;
   const note = document.getElementById('authGuestNote');
-  const showNote = reason === 'save' || reason === 'create' || reason === 'generate';
+  const showNote = ['save', 'create', 'generate', 'comment', 'share'].includes(reason);
   if(note){
     note.hidden = !showNote;
-    if(reason === 'create') note.textContent = 'لازم تسجّل دخول قبل إنشاء خطة جديدة، حتى ما تضيع خططك بعد إغلاق الصفحة.';
+    if(reason === 'comment') note.textContent = 'سجّل دخولك عشان تقدر تعلّق على الخطة.';
+    else if(reason === 'share') note.textContent = 'سجّل دخولك عشان تقدر تشارك الخطة.';
+    else if(reason === 'create') note.textContent = 'لازم تسجّل دخول قبل إنشاء خطة جديدة، حتى ما تضيع خططك بعد إغلاق الصفحة.';
     else if(reason === 'save' || reason === 'generate') note.textContent = 'لازم تسجّل دخول قبل حفظ الخطة، حتى ما تضيع بعد ما تسكّر المتصفح.';
     else note.textContent = 'سجل دخولك عشان تشوف خططك فقط، وتبقى محفوظة هنا.';
   }
@@ -10492,7 +10346,16 @@ function openAuthOverlay(reason){
   const first = document.getElementById(authMode === 'register' ? 'authName' : 'authEmail');
   if(first) first.focus();
 }
+function setPasswordVisible(btn, visible){
+  const input = document.getElementById(btn.dataset.passwordToggle);
+  const label = visible ? 'إخفاء كلمة المرور' : 'إظهار كلمة المرور';
+  input.type = visible ? 'text' : 'password';
+  btn.setAttribute('aria-pressed', String(visible));
+  btn.setAttribute('aria-label', label);
+  btn.title = label;
+}
 function closeAuthOverlay(){
+  document.querySelectorAll('[data-password-toggle]').forEach(btn => setPasswordVisible(btn, false));
   document.getElementById('authOverlay').classList.remove('open');
   document.getElementById('authError').textContent = '';
 }
@@ -10502,6 +10365,7 @@ function runPendingAuthAction(){
   if(action === 'generate' || action === 'save') generatePlan();
   else if(action === 'create') startNewPlan();
   else if(action === 'plans') openPlansLibrary();
+  else if(action === 'comment' && window.KhuttaShareUI) KhuttaShareUI.focusComposer();
 }
 async function submitAuthForm(e){
   e.preventDefault();
@@ -10526,6 +10390,7 @@ async function submitAuthForm(e){
     syncHeaderAuth();
     migrateSavedPlansStorage();
     renderSavedPlansUI();
+    if(window.KhuttaShareUI) KhuttaShareUI.onAuthChanged();
     showAppToast(authMode === 'register' ? 'تم إنشاء الحساب ✓' : 'حياك الله ✓');
     runPendingAuthAction();
   }catch(err){
@@ -10543,6 +10408,7 @@ function logoutCurrentUser(){
   closePlanVersionsPanel();
   syncHeaderAuth();
   renderSavedPlansUI();
+  if(window.KhuttaShareUI) KhuttaShareUI.onAuthChanged();
   showAppToast('تم تسجيل الخروج');
 }
 function showAdvocateModal(){
@@ -10641,10 +10507,6 @@ document.getElementById('headerMoreBtn').addEventListener('click', (e) => {
   const open = menu.classList.toggle('open');
   btn.setAttribute('aria-expanded', open ? 'true' : 'false');
 });
-document.getElementById('openCuriousBtnMobile').addEventListener('click', () => {
-  closeHeaderMore();
-  showCuriousModal();
-});
 document.getElementById('openAdvocateBtnMobile').addEventListener('click', showAdvocateModal);
 document.getElementById('openAuthBtn').addEventListener('click', () => openAuthOverlay());
 document.getElementById('authClose').addEventListener('click', closeAuthOverlay);
@@ -10654,6 +10516,9 @@ document.getElementById('authOverlay').addEventListener('click', (e) => {
 document.getElementById('authTabLogin').addEventListener('click', () => setAuthMode('login'));
 document.getElementById('authTabRegister').addEventListener('click', () => setAuthMode('register'));
 document.getElementById('authForm').addEventListener('submit', submitAuthForm);
+document.querySelectorAll('[data-password-toggle]').forEach(btn => {
+  btn.addEventListener('click', () => setPasswordVisible(btn, btn.getAttribute('aria-pressed') !== 'true'));
+});
 document.getElementById('headerProfileBtn').addEventListener('click', (e) => {
   e.stopPropagation();
   closeHeaderMore();
@@ -10800,10 +10665,6 @@ document.addEventListener('keydown', (e) => {
   }
   if(document.getElementById('advocateOverlay').classList.contains('open')){
     hideAdvocateModal();
-    return;
-  }
-  if(document.getElementById('curiousOverlay').classList.contains('open')){
-    hideCuriousModal();
     return;
   }
   if(document.getElementById('khuttaVision').classList.contains('open')){
@@ -11380,15 +11241,25 @@ syncGamificationWithSavedPlans();
 syncHeaderAuth();
 renderSavedPlansUI();
 syncSprintFieldsMode();
+const isSharedPlanView = !!(window.KhuttaShareUI && KhuttaShareUI.isSharedView());
+const openPlanParam = new URLSearchParams(location.search).get('open');
+function openPlanFromUrl(){
+  if(!openPlanParam || isSharedPlanView) return;
+  history.replaceState(null, '', location.pathname + location.hash);
+  if(findPlanRecord(openPlanParam)) openSavedPlan(openPlanParam, 'edit');
+}
 if(authService.isLoggedIn() && sessionRepository.getToken()){
   hydratePlansFromCloud().then(() => {
     renderSavedPlansUI();
     syncGamificationWithSavedPlans();
+    openPlanFromUrl();
   });
+}else{
+  setTimeout(openPlanFromUrl, 0);
 }
 
 function generatePlan(){
-  if(isRestoringPlan) return;
+  if(isRestoringPlan || isSharedPlanView) return;
   if(!authService.isLoggedIn()){
     pendingAuthAction = 'generate';
     openAuthOverlay('save');
@@ -11583,7 +11454,7 @@ document.getElementById('teamTag').addEventListener('change', renderReleasePhase
 if(!hasWelcomeSeen() && localStorage.getItem(ONBOARDING_KEY)){
   markWelcomeSeen();
 }
-if(!hasWelcomeSeen()){
+if(!hasWelcomeSeen() && !isSharedPlanView){
   showKhuttaWelcome();
 }
 
@@ -12168,6 +12039,35 @@ if(window.KhuttaClickUpUI){
     buildPdf: buildClickUpPlanPdf,
     isReady: hasGeneratedOnce,
     escapeHtml
+  });
+}
+
+if(window.KhuttaShareUI){
+  KhuttaShareUI.init({
+    getToken: () => (authService.isLoggedIn() ? sessionRepository.getToken() : ''),
+    getActivePlanId: () => activeSavedPlanId,
+    getPlan: findPlanRecord,
+    hasPlan: hasGeneratedOnce,
+    resolveHtml: (plan) => resolvePlanHtml(plan),
+    flushPlans: async () => {
+      clearTimeout(cloudSyncTimer);
+      await pushPlansToCloud(getSavedPlans().map(compactPlanForStorage));
+    },
+    openAuth: openAuthOverlay,
+    expireSession: () => {
+      sessionRepository.clear();
+      syncHeaderAuth();
+      renderSavedPlansUI();
+    },
+    copyText: copyTextSafe,
+    formatDate: fmtVersionDate,
+    onSharedRendered: (plan) => {
+      const preview = document.getElementById('docPreview');
+      preview.dataset.projectName = plan.projectNameEn || plan.projectName || '';
+      document.getElementById('teamTag').value = plan.teamTag || '';
+      layoutPlanPages(preview);
+      document.getElementById('downloadBtn').disabled = false;
+    }
   });
 }
 

@@ -1,6 +1,7 @@
 'use strict';
 
 const storeService = require('../store/store.service');
+const collabService = require('../store/collab.service');
 
 function sendJson(res, status, body) {
   const payload = JSON.stringify(body);
@@ -53,9 +54,14 @@ function getBearerToken(headers, body) {
   return '';
 }
 
-async function handleStoreEvent({ method, route, body, headers }) {
+async function handleStoreEvent({ method, route, body, headers, query }) {
   const verb = String(method || 'GET').toUpperCase();
   const action = String(route || '').replace(/\/$/, '');
+  const params = new URLSearchParams(query || '');
+  const token = getBearerToken(headers, body);
+  const data = body || {};
+  const queryTarget = { shareId: params.get('shareId'), planId: params.get('planId') };
+  const bodyTarget = { shareId: data.shareId, planId: data.planId };
 
   if (verb === 'OPTIONS') {
     return { status: 204, body: {} };
@@ -103,6 +109,31 @@ async function handleStoreEvent({ method, route, body, headers }) {
     return { status: 200, body: result };
   }
 
+  if (action === 'share' && verb === 'GET') {
+    return { status: 200, body: await collabService.getShareStatus(token, params.get('planId')) };
+  }
+  if (action === 'share' && verb === 'POST') {
+    return { status: 200, body: await collabService.createShare(token, data.planId, data.plan) };
+  }
+  if (action === 'share/revoke' && verb === 'POST') {
+    return { status: 200, body: await collabService.revokeShare(token, data.planId) };
+  }
+  if (action === 'shared' && verb === 'GET') {
+    return { status: 200, body: await collabService.getSharedPlan(params.get('id'), token) };
+  }
+  if (action === 'comments' && verb === 'GET') {
+    return { status: 200, body: await collabService.getComments(token, queryTarget) };
+  }
+  if (action === 'comments' && verb === 'POST') {
+    return { status: 201, body: await collabService.addComment(token, bodyTarget, data.text) };
+  }
+  if (action === 'comments/delete' && verb === 'POST') {
+    return { status: 200, body: await collabService.deleteComment(token, bodyTarget, data.commentId) };
+  }
+  if (action === 'collab/delete' && verb === 'POST') {
+    return { status: 200, body: await collabService.deleteCollab(token, data.planId) };
+  }
+
   return {
     status: 404,
     body: {
@@ -121,6 +152,7 @@ async function handleStoreRequest(req, res) {
     const result = await handleStoreEvent({
       method,
       route: routeName(req),
+      query: String(req.url || '').split('?')[1] || '',
       body,
       headers: req.headers || {}
     });

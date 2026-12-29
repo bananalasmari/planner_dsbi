@@ -239,5 +239,6 @@ module.exports = {
   me,
   listPlansForToken,
   putPlansForToken,
-  verifyToken: cryptoUtil.verifyToken
+  verifyToken: cryptoUtil.verifyToken,
+  storage: { DATA_DIR, useNetlifyBlobs, getBlobStore, getPlans, findUserById }
 };

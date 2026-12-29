@@ -13,12 +13,11 @@ exports.handler = async (event) => {
         : event.body;
       body = raw ? JSON.parse(raw) : {};
     }
+    const query = event.rawQuery || (event.queryStringParameters && new URLSearchParams(event.queryStringParameters).toString()) || '';
     const result = await handleStoreEvent({
       method: event.httpMethod,
-      route: routeNameFromPath(
-        event.path,
-        event.rawQuery || (event.queryStringParameters && new URLSearchParams(event.queryStringParameters).toString())
-      ),
+      route: routeNameFromPath(event.path, query),
+      query,
       body,
       headers: event.headers || {}
     });
