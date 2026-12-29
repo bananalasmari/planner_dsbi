@@ -3186,6 +3186,7 @@
     pointer-events:none;
     z-index:130;
   }
+  .confetti-canvas.is-front{z-index:150;}
   .milestone-overlay{
     display:none;
     position:fixed;
@@ -4218,6 +4219,7 @@
   }
 </style>
 <link rel="stylesheet" href="store/share.css">
+<link rel="stylesheet" href="store/dashboard.css">
 </head>
 <body>
 
@@ -4225,6 +4227,10 @@
   <div class="app-toolbar">
     <div class="app-toolbar-inner">
       <div class="header-actions">
+        <div class="header-tabs" role="tablist" aria-label="أقسام خُطّة">
+          <button type="button" class="header-tab" role="tab" id="tabPlanner" data-view="planner" aria-selected="true" aria-controls="plannerView">التخطيط</button>
+          <button type="button" class="header-tab" role="tab" id="tabDashboard" data-view="dashboard" aria-selected="false" aria-controls="dashboardView" tabindex="-1" aria-label="لوحة الإنجاز"><span class="header-tab-long">لوحة الإنجاز</span><span class="header-tab-short">الإنجاز</span></button>
+        </div>
         <div class="header-nav-cluster header-nav-secondary" aria-label="روابط إضافية">
           <button type="button" class="advocate-header-btn header-secondary-btn" id="openAdvocateBtn" data-tooltip="خُطّة تبي مصلحتك" aria-label="عزّز لنا، خُطّة تبي مصلحتك">عزّز لنا</button>
         </div>
@@ -4264,6 +4270,7 @@
       </div>
     </div>
   </div>
+  <section class="header-awards" id="headerAwards" aria-label="جوائزي" hidden></section>
 </div>
 
 <div id="announceDismissOverlay" class="announce-dismiss-overlay" role="dialog" aria-modal="true" aria-labelledby="announceDismissTitle">
@@ -4354,7 +4361,7 @@
     </div>
     <div class="agent-info">
       <h2 class="agent-title" id="agentCardTitle">خُطّة | مساعدك الذكي لتخطيط المشاريع</h2>
-      <p class="agent-desc">ينشئ لك خطط تنفيذ بصيغة PDF من أي قائمة في ClickUp.</p>
+      <p class="agent-desc">وقتك يهمنا، والمساعد جاهز يشتغل معك. يحوّل أي قائمة في ClickUp إلى خطة تنفيذ PDF جاهزة للمشاركة.</p>
       <p class="agent-meta">
         <span>متاح لجميع الأعضاء</span>
         <span aria-hidden="true">·</span>
@@ -4364,13 +4371,26 @@
     <div class="agent-actions">
       <a class="agent-cta" href="https://app.clickup.com/1100390000016745/ai/agents/z8tj1h1fb9-16078" target="_blank" rel="noopener noreferrer">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9h8M8 13h5"/></svg>
-        استخدم المساعد في ClickUp
+        يلا للمساعد في ClickUp
       </a>
+      <p class="agent-cta-note">خطتك الجاية تبدأ معه</p>
     </div>
   </section>
 </div>
 
-<div class="app">
+<div class="dash-view" id="dashboardView" role="tabpanel" aria-labelledby="tabDashboard" hidden>
+  <section class="dash" id="khuttaDashboard" aria-labelledby="dashTitle" hidden>
+    <div class="dash-head">
+      <div>
+        <h2 class="dash-title" id="dashTitle">لوحة إنجازك</h2>
+        <p class="dash-sub" id="dashSub"></p>
+      </div>
+    </div>
+    <div class="dash-body" id="dashBody"></div>
+  </section>
+</div>
+
+<div class="app" id="plannerView">
   <div class="panel">
     <img id="panelLogo" class="panel-logo" alt="شعار">
     <div class="panel-title-row">
@@ -4853,6 +4873,7 @@
 
 <script src="store/store.client.js"></script>
 <script src="store/share.ui.js"></script>
+<script src="store/dashboard.ui.js"></script>
 <script src="clickup/clickup.types.js"></script>
 <script src="clickup/clickup.mapper.js"></script>
 <script src="clickup/clickup.client.js"></script>
@@ -8483,6 +8504,7 @@ function saveGeneratedPlan(meta){
 
   const plans = getSavedPlans();
   const existing = findExistingSavedPlan(plans, payload);
+  const timing = window.KhuttaDashboard ? KhuttaDashboard.timingFor(existing) : {};
   if(!existing){
     const first = buildPlanVersionSnapshot(payload, 1, now, 'أول نسخة');
     first.createdAt = now;
@@ -8493,7 +8515,8 @@ function saveGeneratedPlan(meta){
       updatedAt: now,
       currentVersion: 1,
       versions: [first],
-      ...payload
+      ...payload,
+      ...timing
     };
     plans.unshift(plan);
     persistPlans(plans);
@@ -8512,6 +8535,10 @@ function saveGeneratedPlan(meta){
   activeSavedPlanId = planId;
   const latest = getLatestPlanVersion(planId);
   const comparison = comparePlanVersions(latest, payload);
+  if(timing.buildTimeSec){
+    Object.assign(existing, timing);
+    persistPlans(plans);
+  }
   if(!comparison.changed){
     renderSavedPlansUI();
     return { planId, createdVersion: false, versionNumber: existing.currentVersion || 1, unchanged: true };
@@ -8752,6 +8779,10 @@ function startNewPlan(){
   }
   activeSavedPlanId = null;
   resetVersionWorkspace();
+  if(window.KhuttaDashboard){
+    KhuttaDashboard.resetTimer();
+    KhuttaDashboard.showView('planner');
+  }
   applyFormSnapshot({
     startDate: toIsoDate(new Date()),
     reqItems: [blankReqItem()]
@@ -8777,6 +8808,7 @@ function renderSavedPlansUI(){
   renderPlansLibrary();
   syncEditingBanner();
   if(window.KhuttaShareUI) KhuttaShareUI.sync();
+  if(window.KhuttaDashboard) KhuttaDashboard.render();
 }
 
 function openPlansLibrary(){
@@ -8793,6 +8825,7 @@ function closePlansLibrary(){
 }
 
 function revealGeneratedPlan(planHtml){
+  if(window.KhuttaDashboard) KhuttaDashboard.showView('planner');
   if(!planHtml) return;
   const preview = document.getElementById('docPreview');
   preview.innerHTML = planHtml;
@@ -8809,6 +8842,7 @@ function openSavedPlan(id, mode){
   const plan = getSavedPlans().find(item => item.id === id);
   if(!plan) return;
   activeSavedPlanId = id;
+  if(window.KhuttaDashboard) KhuttaDashboard.resetTimer();
   versionWorkspace = {
     planId: id,
     draftVersion: null,
@@ -8846,6 +8880,9 @@ function duplicateSavedPlan(id){
   copy.projectCode = '';
   copy.status = src.status || 'جاهزة';
   delete copy.clickup;
+  delete copy.buildTimeEstimatedSec;
+  copy.buildTimeSec = 1;
+  if(window.KhuttaDashboard) KhuttaDashboard.resetTimer();
   if(copy.form){
     copy.form.ticketNum = '';
     copy.form.productNameValue = copy.projectName;
@@ -8896,6 +8933,7 @@ function confirmDeleteSavedPlan(){
   if(window.KhuttaShareUI) KhuttaShareUI.forgetPlan(id);
   if(activeSavedPlanId === id){
     activeSavedPlanId = null;
+    if(window.KhuttaDashboard) KhuttaDashboard.resetTimer();
     resetVersionWorkspace();
   }
   if(versionsPanelPlanId === id) closePlanVersionsPanel();
@@ -9294,6 +9332,7 @@ function acceptGuideAsk(){
   startKhuttaTour();
 }
 function closeOverlaysForTour(){
+  if(window.KhuttaDashboard) KhuttaDashboard.showView('planner');
   closeHeaderMore();
   hideGuideAsk();
   document.getElementById('tipsOverlay').classList.remove('open');
@@ -9955,6 +9994,7 @@ async function submitAuthForm(e){
 function logoutCurrentUser(){
   authService.logout();
   activeSavedPlanId = null;
+  if(window.KhuttaDashboard) KhuttaDashboard.resetTimer();
   resetVersionWorkspace();
   closeProfileMenu();
   closePlansLibrary();
@@ -10319,24 +10359,36 @@ const MILESTONES = {
     actions: [{label: 'لا تعلمهم 🤫', action: 'close'}]
   },
   5: {
-    emoji: '🍬',
-    title: 'خمس خطط؟! ما شاء الله عليك 🍬',
-    message: 'كمّل وأعطيك حلاوة.',
-    reveals: [{delay: 1000, text: 'لا صدق… كمّل أول 😂'}],
+    award: true,
+    trophy: 'bronze',
+    emoji: '🏆',
+    title: 'مبروك! جائزة سرعة البرق صارت لك',
+    message: '5 خطط جاهزة، وانطلاقتك كانت سريعة ومميزة.',
+    reveals: [{delay: 900, text: 'الجائزة الجاية عند 10 خطط'}],
+    badge: 'سرعة البرق',
+    confetti: 'medium',
+    actions: [{label: 'يلا نكمّل', action: 'close'}]
+  },
+  6: {
+    emoji: '🎯',
+    title: 'ما شاء الله عليك، خططك دقيقة 🎯',
+    message: 'أكثر من خمس خطط، وواضح إن الشغل المرتّب يهمك وما يفوتك تفصيل.',
+    reveals: [{delay: 900, text: 'التيم محظوظ فيك ✨'}],
+    badge: 'دقة في التخطيط 🎯',
     confetti: 'small',
-    actions: [{label: 'أبي أشوف وش عندكم بعد', action: 'close'}]
+    actions: [{label: 'أكيد، نكمّل', action: 'close'}]
   },
   10: {
-    emoji: '🍽️',
-    title: '10 خطط!! خلاص وقف 😂🏆',
-    message: 'غداء الشهر علينا ولا يهمك.',
-    reveals: [
-      {delay: 1000, text: 'بس المحاسبة للحين ما تدري 👀'},
-      {delay: 2200, text: 'إذا سألوك… قل خُطّة قالت 🤝'}
-    ],
-    confetti: 'medium',
+    award: true,
+    trophy: 'silver',
+    emoji: '🏆',
+    title: 'مبروك الترقية! جائزة مدير التخطيط صارت لك 😎',
+    message: '10 خطط! شكلك حتى جدول الغداء صار عندك بخطة 😂',
+    reveals: [{delay: 900, text: 'الجائزة الكبرى عند 20 خطة'}],
+    badge: 'مدير التخطيط',
+    confetti: 'paper',
     actions: [
-      {label: '😂 تم', action: 'close'},
+      {label: 'تم', action: 'close'},
       {label: 'عندي خُطّة ثانية', action: 'newPlan', ghost: true}
     ]
   },
@@ -10347,12 +10399,15 @@ const MILESTONES = {
     actions: [{label: 'كمّل التخطيط', action: 'close'}]
   },
   20: {
+    award: true,
+    trophy: 'gold',
     emoji: '🏆',
-    title: '20 خُطّة؟ الموضوع صار شخصي 😂',
-    message: 'أنت ما تخطط للمشاريع… أنت مخطط للشركة كلها.',
-    badge: 'مخطط محترف 🏆',
-    confetti: 'medium',
-    actions: [{label: 'نكمّل السيطرة', action: 'close'}]
+    title: 'مبروك! جائزة أسطورة التخطيط صارت لك',
+    message: '20 خطة! مستواك صار عالي، وخططك صارت مرجع للفريق.',
+    reveals: [{delay: 900, text: 'الجائزة الجاية بعد 25 خطة'}],
+    badge: 'أسطورة التخطيط',
+    confetti: 'large',
+    actions: [{label: 'نكمّل الإنجاز', action: 'close'}]
   },
   25: {
     emoji: '☕',
@@ -10361,12 +10416,37 @@ const MILESTONES = {
     reveals: [{delay: 1000, text: 'غالبًا 👀'}],
     actions: [{label: 'آخر وحدة بس', action: 'close'}]
   },
+  26: {
+    award: true,
+    trophy: 'platinum',
+    emoji: '🏆',
+    title: 'مبروك! جائزة مؤسس التخطيط صارت لك',
+    message: 'خلاص عاد، استخدامك لخُطّة صار كافي! يلا الحين نروح لمساعد خُطّة في ClickUp.',
+    reveals: [{delay: 900, text: 'وترا هناك مجال للإبداع، وبنعطيك الإشراف على مساعد خُطّة الذكي 🚀'}],
+    badge: 'مؤسس التخطيط',
+    confetti: 'large',
+    actions: [
+      {label: 'يلا للمساعد في ClickUp', action: 'agent'},
+      {label: 'بعدين', action: 'close', ghost: true}
+    ]
+  },
   30: {
     emoji: '🫡',
     title: '30 خُطّة؟ 🫡',
     message: 'خلاص إذا اختلفوا على الـTimeline، بنقول لهم يرجعون لك.',
     badge: 'معتمد من خُطّة ✓',
     actions: [{label: 'تم، حولهم علي', action: 'close'}]
+  },
+  31: {
+    award: true,
+    trophy: 'diamond',
+    emoji: '🏆',
+    title: 'مبروك! جائزة مخططاتي صارت لك',
+    message: 'خلاص، بنسلّمك إدارة خُطّة! وإدارة خُطّة معناها مسؤولية كبيرة جدًا.',
+    reveals: [{delay: 900, text: 'الله يعينك، وإن شاء الله قدها 💪'}],
+    badge: 'مخططاتي',
+    confetti: 'paper',
+    actions: [{label: 'نكمّل الإنجاز', action: 'close'}]
   },
   35: {
     emoji: '👀',
@@ -10591,13 +10671,78 @@ function stopConfetti(){
   confettiAnim = null;
   const canvas = document.getElementById('confettiCanvas');
   if(canvas){
+    canvas.classList.remove('is-front');
     const ctx = canvas.getContext('2d');
     ctx.clearRect(0, 0, canvas.width, canvas.height);
   }
 }
 
+function burstPaperConfetti(){
+  const canvas = document.getElementById('confettiCanvas');
+  const ctx = canvas.getContext('2d');
+  const dpr = window.devicePixelRatio || 1;
+  const w = window.innerWidth;
+  const h = window.innerHeight;
+  canvas.width = w * dpr;
+  canvas.height = h * dpr;
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  canvas.classList.add('is-front');
+  const colors = ['#1f6fd1', '#ff6a00', '#f5b82e', '#7c3aed', '#22c55e', '#ec4899', '#38bdf8'];
+  const pieces = Array.from({length: 180}, (_, i) => {
+    const fromSide = i % 3 !== 0;
+    const left = i % 2 === 0;
+    return {
+      x: fromSide ? (left ? -10 : w + 10) : Math.random() * w,
+      y: fromSide ? h * (0.55 + Math.random() * 0.25) : -20 - Math.random() * h * 0.6,
+      vx: fromSide ? (left ? 1 : -1) * (5 + Math.random() * 9) : (Math.random() - 0.5) * 2,
+      vy: fromSide ? -(9 + Math.random() * 9) : 1 + Math.random() * 2,
+      pw: 6 + Math.random() * 6,
+      ph: 10 + Math.random() * 8,
+      c: colors[i % colors.length],
+      rot: Math.random() * Math.PI * 2,
+      spin: (Math.random() - 0.5) * 0.2,
+      flip: Math.random() * Math.PI * 2,
+      flipSpeed: 0.08 + Math.random() * 0.12
+    };
+  });
+  const start = performance.now();
+  const life = 5000;
+  let last = start;
+  const tick = (now) => {
+    const dt = Math.min(2.5, (now - last) / 16.67);
+    last = now;
+    const t = now - start;
+    ctx.clearRect(0, 0, w, h);
+    ctx.globalAlpha = Math.max(0, Math.min(1, (life - t) / 1000));
+    pieces.forEach(p => {
+      p.vx *= Math.pow(0.97, dt);
+      p.vy = Math.min(p.vy + 0.28 * dt, 3.2);
+      p.flip += p.flipSpeed * dt;
+      p.rot += p.spin * dt;
+      p.x += (p.vx + Math.sin(p.flip) * 0.8) * dt;
+      p.y += p.vy * dt;
+      ctx.save();
+      ctx.translate(p.x, p.y);
+      ctx.rotate(p.rot);
+      ctx.scale(1, Math.cos(p.flip));
+      ctx.fillStyle = p.c;
+      ctx.fillRect(-p.pw / 2, -p.ph / 2, p.pw, p.ph);
+      ctx.restore();
+    });
+    ctx.globalAlpha = 1;
+    if(t < life) confettiAnim = requestAnimationFrame(tick);
+    else stopConfetti();
+  };
+  confettiAnim = requestAnimationFrame(tick);
+}
+
 function burstConfetti(level){
   if(prefersReducedMotion || !level || level === 'none') return;
+  if(level === 'paper'){
+    stopConfetti();
+    burstPaperConfetti();
+    return;
+  }
   const canvas = document.getElementById('confettiCanvas');
   const ctx = canvas.getContext('2d');
   const dpr = window.devicePixelRatio || 1;
@@ -10652,12 +10797,24 @@ function revealGeneratedPlanView(){
   preview.scrollIntoView({behavior: prefersReducedMotion ? 'auto' : 'smooth', block: 'start'});
 }
 
+const FAST_PLAN_MS = 13000;
+let pendingFastPlanMs = null;
+
 function hideMilestoneModal(){
   const shouldReveal = revealPlanOnMilestoneClose;
   revealPlanOnMilestoneClose = false;
   clearMilestoneTimers();
   stopConfetti();
   document.getElementById('milestoneOverlay').classList.remove('open');
+  if(pendingFastPlanMs != null){
+    const ms = pendingFastPlanMs;
+    pendingFastPlanMs = null;
+    const lastFocus = milestoneLastFocus;
+    showFastPlanModal(ms);
+    milestoneLastFocus = lastFocus;
+    revealPlanOnMilestoneClose = shouldReveal;
+    return;
+  }
   if(shouldReveal){
     revealGeneratedPlanView();
     const downloadBtn = document.getElementById('downloadBtn');
@@ -10672,8 +10829,12 @@ function hideMilestoneModal(){
 function runMilestoneAction(action){
   if(action === 'newPlan') revealPlanOnMilestoneClose = false;
   if(action === 'view') revealPlanOnMilestoneClose = true;
+  if(action === 'newPlan' || action === 'download' || action === 'agent') pendingFastPlanMs = null;
   hideMilestoneModal();
-  if(action === 'download'){
+  if(action === 'agent'){
+    const link = document.querySelector('.agent-cta');
+    if(link) window.open(link.href, '_blank', 'noopener,noreferrer');
+  }else if(action === 'download'){
     const downloadBtn = document.getElementById('downloadBtn');
     if(downloadBtn) downloadBtn.disabled = false;
     setTimeout(() => downloadBtn && downloadBtn.click(), 80);
@@ -10683,7 +10844,26 @@ function runMilestoneAction(action){
 }
 
 function showMilestone(count){
-  const config = getMilestoneConfig(count);
+  showCelebrationModal(getMilestoneConfig(count), count === 1);
+  markMilestoneAchieved(count);
+}
+
+function showFastPlanModal(ms){
+  const seconds = Math.max(1, Math.floor(ms / 1000));
+  const time = seconds === 1 ? 'ثانية وحدة' : seconds === 2 ? 'ثانيتين' : seconds <= 10 ? `${seconds} ثواني` : `${seconds} ثانية`;
+  showCelebrationModal({
+    emoji: '⚡',
+    title: 'ما شاء الله، ذكاء وسرعة!',
+    message: `خطتك خلصت في ${time} بس. واضح إن مشروعك واضح عندك وهدفك محدد بالضبط.`,
+    reveals: [{text: 'تفكير واضح وتنفيذ أسرع 👌', delay: 300}],
+    badge: `إنجاز خاطف · ${time}`,
+    note: 'إبداع يستاهل يستمر، والجاي أحلى.',
+    confetti: 'medium',
+    actions: [{label: 'عرض خطتي', action: 'view'}]
+  }, false);
+}
+
+function showCelebrationModal(config, revealOnClose){
   const overlay = document.getElementById('milestoneOverlay');
   const modal = document.getElementById('milestoneModal');
   const emoji = document.getElementById('milestoneEmoji');
@@ -10697,9 +10877,14 @@ function showMilestone(count){
 
   clearMilestoneTimers();
   milestoneLastFocus = document.activeElement;
-  revealPlanOnMilestoneClose = count === 1;
+  revealPlanOnMilestoneClose = revealOnClose;
   modal.classList.toggle('large', config.size === 'large');
-  emoji.textContent = config.emoji || '🎉';
+  modal.classList.toggle('is-award', !!config.award);
+  if(config.trophy && window.KhuttaDashboard){
+    emoji.innerHTML = KhuttaDashboard.trophySvg(config.trophy);
+  }else{
+    emoji.textContent = config.emoji || '🎉';
+  }
   title.textContent = config.title;
   message.textContent = config.message;
   reveal.textContent = '';
@@ -10748,7 +10933,6 @@ function showMilestone(count){
   });
 
   overlay.classList.add('open');
-  markMilestoneAchieved(count);
   burstConfetti(config.confetti);
   const firstBtn = actions.querySelector('button');
   if(firstBtn) firstBtn.focus();
@@ -10763,9 +10947,33 @@ function showNormalSuccessToast(){
   showAppToast(NORMAL_TOASTS[index]);
 }
 
-function celebrateNewUniquePlan(count){
+function celebrateNewUniquePlan(count, creationMs){
+  const fast = creationMs != null && creationMs < FAST_PLAN_MS;
   if(isMilestoneCount(count) && !hasAchievedMilestone(count)){
+    pendingFastPlanMs = fast ? creationMs : null;
     showMilestone(count);
+    return;
+  }
+  if(count > 30 && !hasAchievedMilestone(31)){
+    pendingFastPlanMs = fast ? creationMs : null;
+    markMilestoneAchieved(6);
+    markMilestoneAchieved(26);
+    showMilestone(31);
+    return;
+  }
+  if(count > 25 && !hasAchievedMilestone(26)){
+    pendingFastPlanMs = fast ? creationMs : null;
+    markMilestoneAchieved(6);
+    showMilestone(26);
+    return;
+  }
+  if(count > 5 && !hasAchievedMilestone(6)){
+    pendingFastPlanMs = fast ? creationMs : null;
+    showMilestone(6);
+    return;
+  }
+  if(fast){
+    showFastPlanModal(creationMs);
     return;
   }
   showNormalSuccessToast();
@@ -10895,10 +11103,11 @@ function generatePlan(){
       costAmountVal,
       risks: []
     });
+    const creationMs = window.KhuttaDashboard ? KhuttaDashboard.takeCreationMs() : null;
     if(!saved || saved.requiresAuth || !saved.planId) return;
     const unique = registerUniquePlan(saved.planId);
     if(unique.isNewUnique){
-      celebrateNewUniquePlan(unique.count);
+      celebrateNewUniquePlan(unique.count, wasAlreadyGenerated ? null : creationMs);
     }else if(saved.createdVersion){
       showVersionCreatedToast(saved.versionNumber);
     }else if(!saved.unchanged && wasAlreadyGenerated && !document.getElementById('milestoneOverlay').classList.contains('open')){
@@ -11294,6 +11503,14 @@ if(window.KhuttaShareUI){
       layoutPlanPages(preview);
       document.getElementById('downloadBtn').disabled = false;
     }
+  });
+}
+
+if(window.KhuttaDashboard && !isSharedPlanView){
+  KhuttaDashboard.init({
+    getUser: () => authService.currentUser(),
+    getPlans: getSavedPlans,
+    openAuth: () => openAuthOverlay('dashboard')
   });
 }
 
