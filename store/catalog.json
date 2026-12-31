@@ -1,0 +1,584 @@
+{
+ "teams": [
+  {
+   "ar": "فريق تصميم تجربة المستخدم",
+   "en": "UX/UI Team"
+  },
+  {
+   "ar": "فريق تطوير الويب",
+   "en": "Web Development"
+  },
+  {
+   "ar": "فريق تطوير الموبايل",
+   "en": "Mobile Development"
+  },
+  {
+   "ar": "فريق الجودة",
+   "en": "Quality"
+  }
+ ],
+ "products": [
+  {
+   "ar": "حلول رابط",
+   "en": "Rabet Solutions"
+  },
+  {
+   "ar": "النفاذ الوطني الموحد",
+   "en": "Unified National Access"
+  },
+  {
+   "ar": "التحقق من ملكية رقم الجوال",
+   "en": "Mobile Number Ownership Verification"
+  },
+  {
+   "ar": "نذير",
+   "en": "Nathir"
+  },
+  {
+   "ar": "يقين",
+   "en": "Yaqeen"
+  },
+  {
+   "ar": "العنوان الوطني",
+   "en": "National Address"
+  },
+  {
+   "ar": "ذكي",
+   "en": "Zaki"
+  },
+  {
+   "ar": "عميلـي",
+   "en": "Ameely"
+  },
+  {
+   "ar": "دخلي",
+   "en": "Dakhli"
+  },
+  {
+   "ar": "فرصة",
+   "en": "Forsa"
+  },
+  {
+   "ar": "لزام",
+   "en": "Lizam"
+  },
+  {
+   "ar": "تم",
+   "en": "Tam"
+  },
+  {
+   "ar": "مرجع",
+   "en": "Marja"
+  },
+  {
+   "ar": "باشر",
+   "en": "Bashir"
+  },
+  {
+   "ar": "إيجاز",
+   "en": "Ejaz"
+  },
+  {
+   "ar": "أسطول",
+   "en": "Ostool"
+  },
+  {
+   "ar": "مزادات",
+   "en": "Muzadat"
+  },
+  {
+   "ar": "ربط وثائق تأمين المركبات",
+   "en": "Vehicle Insurance Documents Linking"
+  },
+  {
+   "ar": "شمول",
+   "en": "Shumoul"
+  },
+  {
+   "ar": "شمول بوكس",
+   "en": "Shumoul Box"
+  },
+  {
+   "ar": "شمول مركبات",
+   "en": "Shumoul Vehicles"
+  },
+  {
+   "ar": "مقيم",
+   "en": "Muqeem"
+  },
+  {
+   "ar": "بوابة أمن",
+   "en": "Amn Gateway"
+  },
+  {
+   "ar": "الهيئة العليا للأمن الصناعي",
+   "en": "Supreme Authority for Industrial Security (SAIS)"
+  },
+  {
+   "ar": "بوابة سلامة",
+   "en": "Salamah Gateway"
+  },
+  {
+   "ar": "بوابة زاول",
+   "en": "Zawal Gateway"
+  },
+  {
+   "ar": "التصاريح الأمنية",
+   "en": "Security Permits"
+  },
+  {
+   "ar": "البوابة الذكية",
+   "en": "Smart Gateway"
+  },
+  {
+   "ar": "البوابة منذر",
+   "en": "Munthir Gateway"
+  },
+  {
+   "ar": "انجز",
+   "en": "Anjaz"
+  },
+  {
+   "ar": "منصة برج الساعة",
+   "en": "Clock Tower Platform"
+  },
+  {
+   "ar": "مراسي",
+   "en": "Marasi"
+  },
+  {
+   "ar": "تطبيق نسك",
+   "en": "Nusuk App"
+  },
+  {
+   "ar": "منصة نسك – أفراد",
+   "en": "Nusuk Platform – Individuals"
+  },
+  {
+   "ar": "منصة نسك – أعمال",
+   "en": "Nusuk Platform – Business"
+  },
+  {
+   "ar": "نسك - تمكين",
+   "en": "Nusuk - Tamkeen"
+  },
+  {
+   "ar": "زمزم",
+   "en": "Zamzam"
+  },
+  {
+   "ar": "فسح باي",
+   "en": "Fasah Pay"
+  },
+  {
+   "ar": "كويك تك",
+   "en": "Quick Tech"
+  },
+  {
+   "ar": "المحفظة الإلكترونية",
+   "en": "E-Wallet"
+  },
+  {
+   "ar": "نظام إدارة الشاحنات",
+   "en": "Truck Management System"
+  },
+  {
+   "ar": "نظام مجتمع الموانئ",
+   "en": "Port Community System"
+  },
+  {
+   "ar": "منصة فسح",
+   "en": "Fasah Platform"
+  },
+  {
+   "ar": "منصة سالسل",
+   "en": "Salasel Platform"
+  },
+  {
+   "ar": "وتد",
+   "en": "Watad"
+  },
+  {
+   "ar": "النقل البري",
+   "en": "Land Transport"
+  },
+  {
+   "ar": "النقل البحري",
+   "en": "Maritime Transport"
+  },
+  {
+   "ar": "بيان",
+   "en": "Bayan"
+  },
+  {
+   "ar": "تأجير",
+   "en": "Tajeer"
+  },
+  {
+   "ar": "دخول المدن",
+   "en": "City Access"
+  },
+  {
+   "ar": "وصل",
+   "en": "Wasel"
+  },
+  {
+   "ar": "توصيل",
+   "en": "Tawseel"
+  },
+  {
+   "ar": "مناول",
+   "en": "Manawil"
+  },
+  {
+   "ar": "دليل",
+   "en": "Daleel"
+  },
+  {
+   "ar": "أثر",
+   "en": "Athar"
+  },
+  {
+   "ar": "منصة وشج",
+   "en": "Washj Platform"
+  },
+  {
+   "ar": "نظام الشحن الجوي (ACS)",
+   "en": "Air Cargo System (ACS)"
+  },
+  {
+   "ar": "منصة االستيراد والتصدير",
+   "en": "Import & Export Platform"
+  },
+  {
+   "ar": "وشج ترانزيت",
+   "en": "Washj Transit"
+  },
+  {
+   "ar": "Cargo Gate",
+   "en": "Cargo Gate"
+  },
+  {
+   "ar": "منصة أسواق النفع العام (نماء)",
+   "en": "Public Benefit Markets Platform (Nama)"
+  },
+  {
+   "ar": "سابر",
+   "en": "Saber"
+  },
+  {
+   "ar": "بوابة القبول",
+   "en": "Acceptance Gateway"
+  },
+  {
+   "ar": "تقييس",
+   "en": "Taqyees"
+  },
+  {
+   "ar": "تصنيف الورش",
+   "en": "Workshop Classification"
+  },
+  {
+   "ar": "الفحص الفني الدوري",
+   "en": "Periodic Technical Inspection"
+  },
+  {
+   "ar": "مدارس القيادة",
+   "en": "Driving Schools"
+  },
+  {
+   "ar": "مياه",
+   "en": "Meyah"
+  },
+  {
+   "ar": "تصريح",
+   "en": "Tasreeh"
+  },
+  {
+   "ar": "قيمة",
+   "en": "Qeemah"
+  },
+  {
+   "ar": "عدادي",
+   "en": "Addadi"
+  },
+  {
+   "ar": "عبر",
+   "en": "Aber"
+  },
+  {
+   "ar": "شهادة المنشأ",
+   "en": "Certificate of Origin"
+  },
+  {
+   "ar": "كشف",
+   "en": "Kashf"
+  },
+  {
+   "ar": "Brazil COO",
+   "en": "Brazil COO"
+  },
+  {
+   "ar": "حالل",
+   "en": "Halal"
+  },
+  {
+   "ar": "نشرتك",
+   "en": "Nashratak"
+  },
+  {
+   "ar": "مستمر",
+   "en": "Mustamir"
+  },
+  {
+   "ar": "إفادة",
+   "en": "Ifadah"
+  },
+  {
+   "ar": "سدر",
+   "en": "Sidr"
+  },
+  {
+   "ar": "فسح",
+   "en": "Fasah"
+  },
+  {
+   "ar": "واثق",
+   "en": "Wathiq"
+  },
+  {
+   "ar": "متم",
+   "en": "Mutamm"
+  },
+  {
+   "ar": "B2B Marketplace",
+   "en": "B2B Marketplace"
+  },
+  {
+   "ar": "منصة تجار",
+   "en": "Tujjar Platform"
+  },
+  {
+   "ar": "ناجز أعمال",
+   "en": "Najiz Business"
+  },
+  {
+   "ar": "خبرة",
+   "en": "Khibrah"
+  },
+  {
+   "ar": "الموثق",
+   "en": "Al-Muwaththiq"
+  },
+  {
+   "ar": "نافذ",
+   "en": "Nafith"
+  },
+  {
+   "ar": "إنفاذ",
+   "en": "Infath"
+  },
+  {
+   "ar": "التحكيم",
+   "en": "Arbitration"
+  },
+  {
+   "ar": "البورصة العقارية (الفرز والدمج)",
+   "en": "Real Estate Exchange (Subdivision & Merging)"
+  },
+  {
+   "ar": "إحكام",
+   "en": "Ihkam"
+  },
+  {
+   "ar": "المزاد الإلكتروني",
+   "en": "Electronic Auction"
+  },
+  {
+   "ar": "تحديث الصكوك",
+   "en": "Deed Update"
+  },
+  {
+   "ar": "رواج",
+   "en": "Rawaj"
+  }
+ ],
+ "employees": [
+  {
+   "en": "Ali Ibrahim Alduaylij",
+   "ar": "علي ابراهيم الدعيلج"
+  },
+  {
+   "en": "Abdullah Saud Bin Saif",
+   "ar": "عبدالله سعود بن سيف"
+  },
+  {
+   "en": "Banan Mohammed A Alasmari",
+   "ar": "بنان محمد الأسمري"
+  },
+  {
+   "en": "Manal Ibraheem Aljuhani",
+   "ar": "منال إبراهيم الجهني"
+  },
+  {
+   "en": "Munirah Mohammed A Alamer",
+   "ar": "منيرة محمد العامر"
+  },
+  {
+   "en": "Omaimah Ebrahim Alhindi",
+   "ar": "أميمة إبراهيم الهندي"
+  },
+  {
+   "en": "Reema Khalid Alwehaibi",
+   "ar": "ريما خالد الوهيبي"
+  },
+  {
+   "en": "Sara Yousef Alsaadon",
+   "ar": "سارا يوسف السعدون"
+  },
+  {
+   "en": "Faisal Taleb Altayyari",
+   "ar": "فيصل طالب الطياري"
+  },
+  {
+   "en": "Mohammad Ali AlShehri",
+   "ar": "محمد علي الشهري"
+  },
+  {
+   "en": "Renad Abdulaziz Alkhuredly",
+   "ar": "ريناد عبدالعزيز الخريدلي"
+  },
+  {
+   "en": "Garam Nawaf ALOnazi",
+   "ar": "غرام نواف العنزي"
+  },
+  {
+   "en": "Osama Dwedar",
+   "ar": "أسامة دويدار"
+  },
+  {
+   "en": "Mohamed Ahmed",
+   "ar": "محمد أحمد"
+  },
+  {
+   "en": "Eslam Elsayed",
+   "ar": "إسلام السيد"
+  },
+  {
+   "en": "Ali Khafagy",
+   "ar": "علي خفاجي"
+  },
+  {
+   "en": "Ahmed Eltohamy",
+   "ar": "أحمد التهامي"
+  },
+  {
+   "en": "Abdulaziz Saud A Alobaili",
+   "ar": "عبدالعزيز سعود العبيلي"
+  },
+  {
+   "en": "Abdullah Mohammed N Alqahtani",
+   "ar": "عبدالله محمد القحطاني"
+  },
+  {
+   "en": "Abdulrahman Atiyah S Alluhaibi",
+   "ar": "عبدالرحمن عطية اللهيبي"
+  },
+  {
+   "en": "Ahad Abdullah Alotaibi",
+   "ar": "عهد عبدالله العتيبي"
+  },
+  {
+   "en": "Ahmed Abobakr Radwan",
+   "ar": "أحمد أبوبكر رضوان"
+  },
+  {
+   "en": "Abrar Abdullah Alharbi",
+   "ar": "أبرار عبدالله الحربي"
+  },
+  {
+   "en": "Arwa Abdulaziz Abdullah Alzeaagi",
+   "ar": "أروى عبدالعزيز عبدالله الزعاقي"
+  },
+  {
+   "en": "Deem Abdulsalam Alqudaimi",
+   "ar": "ديم عبدالسلام القديمي"
+  },
+  {
+   "en": "Faisal Hassan Alotaibi",
+   "ar": "فيصل حسن العتيبي"
+  },
+  {
+   "en": "Kareem Mahmoud Elsaid Shehab",
+   "ar": "كريم محمود السيد شهاب"
+  },
+  {
+   "en": "Linah Abdulaziz S Alsallumi",
+   "ar": "لينا عبدالعزيز السلومي"
+  },
+  {
+   "en": "Nada Jahz J Alharbi",
+   "ar": "ندى جهز الحربي"
+  },
+  {
+   "en": "Sarah Ibrahim Alarifi",
+   "ar": "سارة إبراهيم العريفي"
+  },
+  {
+   "en": "Yasmine Emadeldin Haggag",
+   "ar": "ياسمين عماد الدين حجاج"
+  },
+  {
+   "en": "Ghaida Abdulaziz Almuhaysh",
+   "ar": "غيداء عبدالعزيز المحيش"
+  },
+  {
+   "en": "Saffanah Abdulaziz Aljawi",
+   "ar": "سفانة عبدالعزيز الجاوي"
+  },
+  {
+   "en": "Eslam Yousry Abdallah",
+   "ar": "إسلام يسري عبدالله"
+  },
+  {
+   "en": "Norah Abdullah AlSadan",
+   "ar": "نورة عبدالله السدحان"
+  },
+  {
+   "en": "Kareem Saadeldin",
+   "ar": "كريم سعد الدين"
+  },
+  {
+   "en": "Ahmed Ibrahim",
+   "ar": "أحمد إبراهيم"
+  },
+  {
+   "en": "Ahmed Abbas",
+   "ar": "أحمد عباس"
+  },
+  {
+   "en": "Dania Mohammed Alkathiri",
+   "ar": "دانية محمد الكثيري"
+  },
+  {
+   "en": "Dina Helmy",
+   "ar": "دينا حلمي"
+  },
+  {
+   "en": "Abdulrahman Ahmed",
+   "ar": "عبدالرحمن أحمد"
+  },
+  {
+   "en": "Ashwaq Alruwaytie",
+   "ar": "أشواق الرويتعي"
+  },
+  {
+   "en": "Amr H. Yaseen",
+   "ar": "عمرو ياسين"
+  },
+  {
+   "en": "Daad Abdullah Alrasheed",
+   "ar": "دعد عبدالله الرشيد"
+  }
+ ]
+}

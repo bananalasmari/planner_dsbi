@@ -24,6 +24,16 @@
   status = 200
 
 [[redirects]]
+  from = "/api/mcp"
+  to = "/.netlify/functions/mcp"
+  status = 200
+
+[[redirects]]
+  from = "/api/mcp/*"
+  to = "/.netlify/functions/mcp/:splat"
+  status = 200
+
+[[redirects]]
   from = "/api/store/*"
   to = "/.netlify/functions/store/:splat"
   status = 200

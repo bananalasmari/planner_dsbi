@@ -4278,6 +4278,7 @@
             <div class="header-profile-menu" id="headerProfileMenu" role="menu">
               <p class="header-menu-greeting" id="headerMenuGreeting" role="presentation"></p>
               <button type="button" role="menuitem" id="openProfileBtn">الملف الشخصي</button>
+              <button type="button" role="menuitem" id="openMcpFromProfile" data-open-mcp hidden>ربط Claude</button>
               <button type="button" role="menuitem" id="openMyPlansFromProfile">خططي</button>
               <button type="button" role="menuitem" id="logoutBtn">تسجيل خروج</button>
             </div>
@@ -4403,6 +4404,11 @@
       <p class="agent-cta-note">خطتك الجاية تبدأ معه</p>
     </div>
   </section>
+  <div class="claude-strip" id="claudeStrip" hidden>
+    <span class="claude-mark" aria-hidden="true">✳</span>
+    <p><strong>Claude حقك صار يقدر يشتغل مع خُطّة</strong> <span>يسوي لك الخطط ويعدّلها من المحادثة مباشرة.</span></p>
+    <button type="button" class="claude-strip-btn" data-open-mcp>ربط Claude ←</button>
+  </div>
 </div>
 
 <div class="dash-view" id="dashboardView" role="tabpanel" aria-labelledby="tabDashboard" hidden>
@@ -4510,6 +4516,29 @@
         </dd>
       </div>
     </dl>
+    <div class="mcp-box" id="mcpBox" hidden>
+      <div class="mcp-head"><h3>ربط Claude مع خُطّة</h3><span class="verify-status" id="mcpStatus">غير مفعّل</span></div>
+      <p class="mcp-lead">بعد الربط، Claude يقدر يقرأ خططك وينشئ ويعدّل خطط في حسابك من المحادثة مباشرة.</p>
+      <ol class="mcp-steps">
+        <li>إنشاء رابط الربط ونسخه.</li>
+        <li>في Claude: <bdi dir="ltr">Settings → Connectors → Add custom connector</bdi>.</li>
+        <li>كتابة الاسم <bdi>Khutta</bdi> ولصق الرابط، ثم الإضافة.</li>
+        <li>تفعيل <bdi>Khutta</bdi> في المحادثة وكتابة الطلب، مثل: «سوّ لي خطة لمشروع يقين تبدأ الأحد الجاي».</li>
+      </ol>
+      <p class="mcp-note" id="mcpLocalNote" hidden>هذا الرابط محلي وما يشتغل مع Claude على الويب. للربط الفعلي، الرابط يكون من موقع خُطّة المنشور.</p>
+      <div id="mcpSecret" hidden>
+        <div class="profile-role-controls">
+          <input type="text" id="mcpUrl" readonly dir="ltr" aria-label="رابط ربط Claude">
+          <button type="button" class="profile-btn is-primary" id="mcpCopy">نسخ</button>
+        </div>
+        <p class="mcp-note">الرابط سري ويظهر مرة وحدة بس. أي شخص عنده الرابط يقدر يوصل لخططك.</p>
+      </div>
+      <p class="profile-error" id="mcpError" role="alert"></p>
+      <div class="security-actions">
+        <button type="button" class="profile-btn is-primary" id="mcpCreate">إنشاء رابط الربط</button>
+        <button type="button" class="profile-btn" id="mcpRevoke" hidden>إيقاف الربط</button>
+      </div>
+    </div>
     <a class="profile-admin-link" id="profileAdminLink" href="#/admin" hidden>
       <span><strong>لوحة إدارة المدير</strong><small>مستخدمي خُطّة ونشاطهم اليومي وإجمالي الخطط</small></span>
       <span class="profile-admin-go">فتح ←</span>
@@ -4602,7 +4631,7 @@
 
     <div class="field" id="tourScope">
       <label>نطاق العمل / المتطلبات</label>
-      <div class="hint" id="reqSprintAssignHint" hidden>فعّلي «إضافة حقل لكل سبرنت» فوق، ثم اختاري السبرنت لكل بند من القائمة داخل البند.</div>
+      <div class="hint" id="reqSprintAssignHint" hidden>فعّل «إضافة حقل لكل سبرنت» فوق، ثم اختر السبرنت لكل بند من القائمة داخل البند.</div>
       <div id="tourFeatures">
       <div class="req-toolbar" id="reqToolbar" hidden>
         <span class="req-count" id="reqCount"></span>
@@ -5027,6 +5056,7 @@
 <script src="store/admin.ui.js"></script>
 <script src="store/inbox.ui.js"></script>
 <script src="store/account.ui.js"></script>
+<script src="store/mcp.ui.js"></script>
 <script src="clickup/clickup.types.js"></script>
 <script src="clickup/clickup.mapper.js"></script>
 <script src="clickup/clickup.client.js"></script>
@@ -5177,12 +5207,12 @@ function syncReqSprintAssignHint(){
   const assignable = getAssignableSprints();
   if(!enabled){
     hint.hidden = false;
-    hint.textContent = 'عشان تربط البنود بالسبرنتات: فعّلي «إضافة حقل لكل سبرنت» فوق، ثم اختاري السبرنت داخل كل بند.';
+    hint.textContent = 'عشان تربط البنود بالسبرنتات: فعّل «إضافة حقل لكل سبرنت» فوق، ثم اختر السبرنت داخل كل بند.';
     return;
   }
   hint.hidden = false;
   hint.textContent = assignable.length
-    ? 'اختاري السبرنت لكل بند من القائمة داخل البند — تظهر مجمّعة في خطة العمل.'
+    ? 'اختر السبرنت لكل بند من القائمة داخل البند — تظهر مجمّعة في خطة العمل.'
     : 'أضيفي سبرنت واحد على الأقل عشان تربط البنود.';
 }
 
@@ -10178,6 +10208,7 @@ function runPendingAuthAction(){
   if(action === 'generate' || action === 'save') generatePlan();
   else if(action === 'create') startNewPlan();
   else if(action === 'plans') openPlansLibrary();
+  else if(action === 'mcp' && window.KhuttaMcp) KhuttaMcp.open();
   else if(action === 'comment' && window.KhuttaShareUI) KhuttaShareUI.focusComposer();
 }
 async function submitAuthForm(e){
@@ -11767,6 +11798,20 @@ if(window.KhuttaDashboard && !isSharedPlanView){
     });
     KhuttaInbox.sync(authService.currentUser());
   }
+  if(window.KhuttaMcp){
+    KhuttaMcp.init({
+      getToken: () => sessionRepository.getToken(),
+      copy: copyTextSafe,
+      toast: showAppToast,
+      isLoggedIn: () => authService.isLoggedIn(),
+      login: () => openAuthOverlay('mcp'),
+      closeMenu: closeProfileMenu
+    });
+  }
+  document.addEventListener('visibilitychange', () => {
+    if(document.hidden || !authService.isLoggedIn() || cloudSyncTimer) return;
+    cloudSyncQueue.then(() => hydratePlansFromCloud()).then(() => renderSavedPlansUI());
+  });
   KhuttaDashboard.applyRoute(cloudHydrating);
 }
 if(window.KhuttaAccount && getStoreClient()){

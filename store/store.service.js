@@ -341,10 +341,27 @@ async function listPlansForToken(token) {
   return { user, plans: withoutDeletedPlans(stored, deletedPlanIds), deletedPlanIds };
 }
 
+const planTime = (plan) => Date.parse((plan && (plan.updatedAt || plan.createdAt)) || '') || 0;
+
+// A browser tab that was open before an MCP write must not overwrite that write.
+function keepMcpPlans(incoming, stored) {
+  const byId = new Map(incoming.filter(Boolean).map(plan => [String(plan.id), plan]));
+  const result = incoming.slice();
+  for (const plan of stored) {
+    if (!plan || !plan.mcpUpdatedAt) continue;
+    const local = byId.get(String(plan.id));
+    if (!local) result.unshift(plan);
+    else if (planTime(plan) > planTime(local)) result[result.indexOf(local)] = plan;
+  }
+  return result;
+}
+
 async function putPlansForToken(token, plans, deletedIds) {
   const user = await requireUser(token);
   const deletedPlanIds = await addDeletedPlanIds(user.id, deletedIds);
-  const saved = await savePlans(user.id, withoutDeletedPlans(plans, deletedPlanIds));
+  const incoming = withoutDeletedPlans(plans, deletedPlanIds);
+  const stored = withoutDeletedPlans(await readStoredPlans(user.id), deletedPlanIds);
+  const saved = await savePlans(user.id, keepMcpPlans(incoming, stored));
   return { user, plans: saved, deletedPlanIds };
 }
 
@@ -360,5 +377,5 @@ module.exports = {
   publicUser,
   clearLoginAttempts: (email) => loginAttempts.delete(email),
   verifyToken: cryptoUtil.verifyToken,
-  storage: { DATA_DIR, useNetlifyBlobs, getBlobStore, getPlans, findUserById, findUserByEmail, saveUser, listUsers }
+  storage: { DATA_DIR, useNetlifyBlobs, getBlobStore, getPlans, findUserById, findUserByEmail, saveUser, listUsers, savePlans }
 };

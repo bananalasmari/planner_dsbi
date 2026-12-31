@@ -4224,6 +4224,234 @@
     .agent-actions{width:100%;}
     .agent-cta{width:100%;}
   }
+
+  .nye-overlay{
+    display:none;
+    position:fixed;
+    inset:0;
+    background:rgba(15,17,71,.52);
+    align-items:center;
+    justify-content:center;
+    z-index:185;
+    padding:20px;
+  }
+  .nye-overlay.open{display:flex;}
+  .nye-modal{
+    position:relative;
+    width:min(440px, 100%);
+    max-height:min(92vh, 760px);
+    overflow:auto;
+    background:
+      radial-gradient(circle at 12% 0%, rgba(255,161,103,.28), transparent 42%),
+      radial-gradient(circle at 100% 8%, rgba(245,184,46,.22), transparent 38%),
+      #fff;
+    border-radius:24px;
+    padding:30px 26px 22px;
+    text-align:center;
+    font-family:'Tajawal', sans-serif;
+    box-shadow:0 22px 56px rgba(15,17,71,.28);
+    animation:welcomeIn .32s ease;
+  }
+  .nye-modal::before,
+  .nye-modal::after{
+    content:'';
+    position:absolute;
+    width:88px;
+    height:88px;
+    border-radius:50%;
+    pointer-events:none;
+  }
+  .nye-modal::before{top:-28px; right:-22px; background:rgba(255,106,0,.12);}
+  .nye-modal::after{bottom:-34px; left:-18px; background:rgba(31,111,209,.1);}
+  .nye-close{
+    position:absolute;
+    top:12px;
+    left:12px;
+    width:32px;
+    height:32px;
+    border:0;
+    border-radius:50%;
+    background:#f4f5f8;
+    color:#6b7280;
+    font-size:20px;
+    line-height:1;
+    cursor:pointer;
+  }
+  .nye-kicker{
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+    margin:0 0 10px;
+    padding:4px 10px;
+    border-radius:999px;
+    background:#fff4e8;
+    color:#c2410c;
+    font-size:12px;
+    font-weight:800;
+  }
+  .nye-year{
+    margin:0;
+    color:#c9a227;
+    font-family:'Poppins', sans-serif;
+    font-size:13px;
+    font-weight:700;
+    letter-spacing:.18em;
+  }
+  .nye-modal h2{
+    margin:6px 0 4px;
+    color:var(--navy);
+    font-size:30px;
+    font-weight:800;
+    line-height:1.25;
+  }
+  .nye-en-title{
+    margin:0 0 14px;
+    color:#1f6fd1;
+    font-family:'Poppins', sans-serif;
+    font-size:18px;
+    font-weight:700;
+    direction:ltr;
+  }
+  .nye-ar{
+    margin:0 0 8px;
+    color:#374151;
+    font-size:15.5px;
+    line-height:1.8;
+    direction:rtl;
+    text-align:center;
+  }
+  .nye-en{
+    margin:0 0 18px;
+    color:#6b7280;
+    font-family:'Poppins', sans-serif;
+    font-size:13.5px;
+    line-height:1.7;
+    direction:ltr;
+  }
+  .nye-cta{
+    display:block;
+    width:100%;
+    border:0;
+    border-radius:12px;
+    padding:12px 16px;
+    background:linear-gradient(135deg, #0f1147, #1f6fd1);
+    color:#fff;
+    font-family:inherit;
+    font-size:15px;
+    font-weight:800;
+    cursor:pointer;
+    text-decoration:none;
+    box-sizing:border-box;
+  }
+  .nye-cta:hover{filter:brightness(1.06);}
+  .nye-skip{
+    display:block;
+    width:100%;
+    margin-top:8px;
+    border:0;
+    background:none;
+    color:#6b7280;
+    font-family:inherit;
+    font-size:13px;
+    font-weight:700;
+    cursor:pointer;
+    padding:6px;
+    text-align:center;
+    text-decoration:none;
+  }
+  .nye-skip:hover{color:var(--navy);}
+  .nye-pledge-intro{
+    margin:0 0 14px;
+    color:#374151;
+    font-size:15px;
+    line-height:1.7;
+  }
+  .nye-pledge-list{
+    list-style:none;
+    margin:0 0 16px;
+    padding:0;
+    direction:rtl;
+    text-align:right;
+  }
+  .nye-pledge-list li + li{margin-top:8px;}
+  .nye-pledge-item{
+    display:flex;
+    flex-direction:row;
+    align-items:flex-start;
+    gap:10px;
+    padding:10px 12px;
+    border:1px solid #eceef3;
+    border-radius:12px;
+    background:#fbfcfe;
+    cursor:pointer;
+    direction:rtl;
+    text-align:right;
+  }
+  .nye-pledge-item input{
+    margin-top:4px;
+    width:16px;
+    height:16px;
+    accent-color:#1f6fd1;
+    flex:0 0 auto;
+  }
+  .nye-pledge-item span{
+    flex:1;
+    color:#1f2937;
+    font-size:14.5px;
+    font-weight:700;
+    line-height:1.6;
+    text-align:right;
+  }
+  .nye-pledge-item small{
+    display:block;
+    margin-top:2px;
+    color:#6b7280;
+    font-family:'Poppins', sans-serif;
+    font-size:12px;
+    font-weight:500;
+    direction:ltr;
+    text-align:left;
+  }
+  .nye-cta:disabled{
+    opacity:.45;
+    cursor:not-allowed;
+    filter:none;
+  }
+  .nye-cheer-emoji{
+    font-size:46px;
+    line-height:1;
+    margin:4px 0 8px;
+  }
+  .nye-cheer-list{
+    list-style:none;
+    margin:0 0 16px;
+    padding:0;
+  }
+  .nye-cheer-list li{
+    margin-top:8px;
+    padding:10px 12px;
+    border-radius:12px;
+    background:#fff7ed;
+    color:#9a3412;
+    font-size:16px;
+    font-weight:800;
+  }
+  .nye-cheer-list li:nth-child(2){background:#eff6ff; color:#1d4ed8;}
+  .nye-cheer-list li:nth-child(3){background:#f0fdf4; color:#15803d;}
+  .nye-cheer-note{
+    margin:0 0 16px;
+    color:#4b5563;
+    font-size:14.5px;
+    line-height:1.7;
+  }
+  .confetti-canvas.is-nye{z-index:192;}
+  @media (prefers-reduced-motion: reduce){
+    .nye-modal{animation:none;}
+  }
+  @media (max-width:720px){
+    .nye-modal{padding:28px 18px 18px;}
+    .nye-modal h2{font-size:26px;}
+  }
 </style>
 <link rel="stylesheet" href="store/share.css">
 <link rel="stylesheet" href="store/dashboard.css">
@@ -4278,6 +4506,7 @@
             <div class="header-profile-menu" id="headerProfileMenu" role="menu">
               <p class="header-menu-greeting" id="headerMenuGreeting" role="presentation"></p>
               <button type="button" role="menuitem" id="openProfileBtn">الملف الشخصي</button>
+              <button type="button" role="menuitem" id="openMcpFromProfile" data-open-mcp hidden>ربط Claude</button>
               <button type="button" role="menuitem" id="openMyPlansFromProfile">خططي</button>
               <button type="button" role="menuitem" id="logoutBtn">تسجيل خروج</button>
             </div>
@@ -4403,6 +4632,11 @@
       <p class="agent-cta-note">خطتك الجاية تبدأ معه</p>
     </div>
   </section>
+  <div class="claude-strip" id="claudeStrip" hidden>
+    <span class="claude-mark" aria-hidden="true">✳</span>
+    <p><strong>Claude حقك صار يقدر يشتغل مع خُطّة</strong> <span>يسوي لك الخطط ويعدّلها من المحادثة مباشرة.</span></p>
+    <button type="button" class="claude-strip-btn" data-open-mcp>ربط Claude ←</button>
+  </div>
 </div>
 
 <div class="dash-view" id="dashboardView" role="tabpanel" aria-labelledby="tabDashboard" hidden>
@@ -4510,6 +4744,29 @@
         </dd>
       </div>
     </dl>
+    <div class="mcp-box" id="mcpBox" hidden>
+      <div class="mcp-head"><h3>ربط Claude مع خُطّة</h3><span class="verify-status" id="mcpStatus">غير مفعّل</span></div>
+      <p class="mcp-lead">بعد الربط، Claude يقدر يقرأ خططك وينشئ ويعدّل خطط في حسابك من المحادثة مباشرة.</p>
+      <ol class="mcp-steps">
+        <li>إنشاء رابط الربط ونسخه.</li>
+        <li>في Claude: <bdi dir="ltr">Settings → Connectors → Add custom connector</bdi>.</li>
+        <li>كتابة الاسم <bdi>Khutta</bdi> ولصق الرابط، ثم الإضافة.</li>
+        <li>تفعيل <bdi>Khutta</bdi> في المحادثة وكتابة الطلب، مثل: «سوّ لي خطة لمشروع يقين تبدأ الأحد الجاي».</li>
+      </ol>
+      <p class="mcp-note" id="mcpLocalNote" hidden>هذا الرابط محلي وما يشتغل مع Claude على الويب. للربط الفعلي، الرابط يكون من موقع خُطّة المنشور.</p>
+      <div id="mcpSecret" hidden>
+        <div class="profile-role-controls">
+          <input type="text" id="mcpUrl" readonly dir="ltr" aria-label="رابط ربط Claude">
+          <button type="button" class="profile-btn is-primary" id="mcpCopy">نسخ</button>
+        </div>
+        <p class="mcp-note">الرابط سري ويظهر مرة وحدة بس. أي شخص عنده الرابط يقدر يوصل لخططك.</p>
+      </div>
+      <p class="profile-error" id="mcpError" role="alert"></p>
+      <div class="security-actions">
+        <button type="button" class="profile-btn is-primary" id="mcpCreate">إنشاء رابط الربط</button>
+        <button type="button" class="profile-btn" id="mcpRevoke" hidden>إيقاف الربط</button>
+      </div>
+    </div>
     <a class="profile-admin-link" id="profileAdminLink" href="#/admin" hidden>
       <span><strong>لوحة إدارة المدير</strong><small>مستخدمي خُطّة ونشاطهم اليومي وإجمالي الخطط</small></span>
       <span class="profile-admin-go">فتح ←</span>
@@ -4602,7 +4859,7 @@
 
     <div class="field" id="tourScope">
       <label>نطاق العمل / المتطلبات</label>
-      <div class="hint" id="reqSprintAssignHint" hidden>فعّلي «إضافة حقل لكل سبرنت» فوق، ثم اختاري السبرنت لكل بند من القائمة داخل البند.</div>
+      <div class="hint" id="reqSprintAssignHint" hidden>فعّل «إضافة حقل لكل سبرنت» فوق، ثم اختر السبرنت لكل بند من القائمة داخل البند.</div>
       <div id="tourFeatures">
       <div class="req-toolbar" id="reqToolbar" hidden>
         <span class="req-count" id="reqCount"></span>
@@ -4882,6 +5139,67 @@
   </div>
 </div>
 
+<div id="nyeOverlay" class="nye-overlay" role="dialog" aria-modal="true" aria-labelledby="nyeTitle" hidden>
+  <div class="nye-modal">
+    <button type="button" class="nye-close" id="nyeClose" aria-label="إغلاق">×</button>
+    <div id="nyeGreetingStep">
+      <p class="nye-kicker">🎉 خُطّة تبارك لكم · Happy New Year</p>
+      <p class="nye-year" id="nyeYear">2027</p>
+      <h2 id="nyeTitle">كل عام وأنتم بخير يا حلوين</h2>
+      <p class="nye-en-title">Happy New Year</p>
+      <p class="nye-ar">خُطّة تبارك لكم بالسنة الجديدة، وتتمنى لكم بداية حلوة يا فريق نظام التصميم وذكاء الأعمال. واستعملوا كليك أب… بيخلّي التخطيط ألطف وأسرع.</p>
+      <p class="nye-en">Khutta wishes the Design System and BI team a Happy New Year and a happy new starting. And use ClickUp, lovelies — planning gets easier from there.</p>
+      <button type="button" class="nye-cta" id="nyeStartBtn">يلا نبدأ السنة ←</button>
+      <a class="nye-skip" id="nyeClickupLink" href="https://app.clickup.com/1100390000016745/ai/agents/z8tj1h1fb9-16078" target="_blank" rel="noopener noreferrer">يلا لكليك أب يا حلوين</a>
+    </div>
+    <div id="nyePledgeStep" dir="rtl" hidden>
+      <p class="nye-kicker">✍️ تعهد السنة الجديدة · New Year pledge</p>
+      <h2 id="nyePledgeTitle">أنا أتعهد</h2>
+      <p class="nye-pledge-intro">قبل ما نبدأ السنة، وقّع مع خُطّة على هالتعهد:</p>
+      <ul class="nye-pledge-list">
+        <li>
+          <label class="nye-pledge-item">
+            <input type="checkbox" class="nye-pledge-check">
+            <span>أتعهد أني أستخدم خُطّة في كل مشاريعي<small>I pledge to use Khutta in all my projects</small></span>
+          </label>
+        </li>
+        <li>
+          <label class="nye-pledge-item">
+            <input type="checkbox" class="nye-pledge-check">
+            <span>أتعهد أني أرفق الخطة في جيرا وفي كليك أب<small>I pledge to attach the plan in Jira and ClickUp</small></span>
+          </label>
+        </li>
+        <li>
+          <label class="nye-pledge-item">
+            <input type="checkbox" class="nye-pledge-check">
+            <span>أتعهد أني أستخدم مساعد خُطّة الذكي<small>I pledge to use Khutta’s smart assistant</small></span>
+          </label>
+        </li>
+        <li>
+          <label class="nye-pledge-item">
+            <input type="checkbox" class="nye-pledge-check">
+            <span>أتعهد أني أصير إنسان مرن ومخطط، وأوصل إلى جائزة مخططاتي<small>I pledge to stay flexible, plan well, and reach the Mukhattati award</small></span>
+          </label>
+        </li>
+      </ul>
+      <button type="button" class="nye-cta" id="nyePledgeBtn" disabled>أتعهد وأبدأ السنة ←</button>
+      <a class="nye-skip" id="nyePledgeClickup" href="https://app.clickup.com/1100390000016745/ai/agents/z8tj1h1fb9-16078" target="_blank" rel="noopener noreferrer">وبعد التعهد… يلا لكليك أب</a>
+    </div>
+    <div id="nyeCheerStep" dir="rtl" hidden>
+      <p class="nye-kicker">👏 التعهد وصل · Pledge complete</p>
+      <div class="nye-cheer-emoji" aria-hidden="true">🎉</div>
+      <h2 id="nyeCheerTitle">كفو عليك يا بطل</h2>
+      <p class="nye-cheer-note">هذا العشم فيك. خُطّة فخورة فيك، والسنة هذي سنة تخطيط مرتب.</p>
+      <ul class="nye-cheer-list">
+        <li>كفو… وقّعت التعهد كامل</li>
+        <li>هذا العشم فيك، وإن شاء الله قدها</li>
+        <li>يلا نوصل لجائزة مخططاتي 🏆</li>
+      </ul>
+      <button type="button" class="nye-cta" id="nyeCheerBtn">يلا نبدأ السنة ←</button>
+    </div>
+  </div>
+</div>
+
 <canvas id="confettiCanvas" class="confetti-canvas" aria-hidden="true"></canvas>
 <div id="milestoneOverlay" class="milestone-overlay" role="dialog" aria-modal="true" aria-labelledby="milestoneTitle">
   <div class="milestone-modal" id="milestoneModal">
@@ -5027,6 +5345,7 @@
 <script src="store/admin.ui.js"></script>
 <script src="store/inbox.ui.js"></script>
 <script src="store/account.ui.js"></script>
+<script src="store/mcp.ui.js"></script>
 <script src="clickup/clickup.types.js"></script>
 <script src="clickup/clickup.mapper.js"></script>
 <script src="clickup/clickup.client.js"></script>
@@ -5177,12 +5496,12 @@ function syncReqSprintAssignHint(){
   const assignable = getAssignableSprints();
   if(!enabled){
     hint.hidden = false;
-    hint.textContent = 'عشان تربط البنود بالسبرنتات: فعّلي «إضافة حقل لكل سبرنت» فوق، ثم اختاري السبرنت داخل كل بند.';
+    hint.textContent = 'عشان تربط البنود بالسبرنتات: فعّل «إضافة حقل لكل سبرنت» فوق، ثم اختر السبرنت داخل كل بند.';
     return;
   }
   hint.hidden = false;
   hint.textContent = assignable.length
-    ? 'اختاري السبرنت لكل بند من القائمة داخل البند — تظهر مجمّعة في خطة العمل.'
+    ? 'اختر السبرنت لكل بند من القائمة داخل البند — تظهر مجمّعة في خطة العمل.'
     : 'أضيفي سبرنت واحد على الأقل عشان تربط البنود.';
 }
 
@@ -9515,7 +9834,8 @@ function isOtherModalOpen(){
   return [
     'welcomeOverlay', 'tipsOverlay', 'announceDismissOverlay',
     'advocateOverlay', 'milestoneOverlay', 'deletePlanOverlay',
-    'planVersionsOverlay', 'plansLibraryOverlay', 'authOverlay', 'planShareOverlay'
+    'planVersionsOverlay', 'plansLibraryOverlay', 'authOverlay', 'planShareOverlay',
+    'nyeOverlay'
   ].some(id => document.getElementById(id)?.classList.contains('open'));
 }
 function maybeOfferGuide(){
@@ -10178,6 +10498,7 @@ function runPendingAuthAction(){
   if(action === 'generate' || action === 'save') generatePlan();
   else if(action === 'create') startNewPlan();
   else if(action === 'plans') openPlansLibrary();
+  else if(action === 'mcp' && window.KhuttaMcp) KhuttaMcp.open();
   else if(action === 'comment' && window.KhuttaShareUI) KhuttaShareUI.focusComposer();
 }
 async function submitAuthForm(e){
@@ -10433,6 +10754,24 @@ document.getElementById('tipsStartBtn').addEventListener('click', () => {
 document.getElementById('tipsOverlay').addEventListener('click', (e) => {
   if(e.target.id === 'tipsOverlay') hideKhuttaTips();
 });
+document.getElementById('nyeClose').addEventListener('click', hideNewYearGreeting);
+document.getElementById('nyeStartBtn').addEventListener('click', () => {
+  playNyeBim();
+  showNewYearPledge();
+});
+document.getElementById('nyePledgeBtn').addEventListener('click', () => {
+  if(document.getElementById('nyePledgeBtn').disabled) return;
+  celebrateNewYearPledge();
+});
+document.getElementById('nyeCheerBtn').addEventListener('click', hideNewYearGreeting);
+document.querySelectorAll('.nye-pledge-check').forEach(box => {
+  box.addEventListener('change', syncNewYearPledgeBtn);
+});
+document.getElementById('nyeOverlay').addEventListener('click', (e) => {
+  playNyeBim();
+  if(e.target.id === 'nyeOverlay') hideNewYearGreeting();
+});
+document.getElementById('nyeOverlay').addEventListener('pointerdown', playNyeBim);
 document.getElementById('welcomeClose').addEventListener('click', hideKhuttaWelcome);
 document.getElementById('welcomeStartBtn').addEventListener('click', hideKhuttaWelcome);
 document.getElementById('welcomeOverlay').addEventListener('click', (e) => {
@@ -10483,6 +10822,10 @@ document.addEventListener('keydown', (e) => {
   }
   if(isGuideAskOpen()){
     skipGuideAsk();
+    return;
+  }
+  if(document.getElementById('nyeOverlay').classList.contains('open')){
+    hideNewYearGreeting();
     return;
   }
   if(document.getElementById('welcomeOverlay').classList.contains('open')){
@@ -10893,7 +11236,7 @@ function stopConfetti(){
   confettiAnim = null;
   const canvas = document.getElementById('confettiCanvas');
   if(canvas){
-    canvas.classList.remove('is-front');
+    canvas.classList.remove('is-front', 'is-nye');
     const ctx = canvas.getContext('2d');
     ctx.clearRect(0, 0, canvas.width, canvas.height);
   }
@@ -10956,6 +11299,245 @@ function burstPaperConfetti(){
     else stopConfetti();
   };
   confettiAnim = requestAnimationFrame(tick);
+}
+
+const NYE_SEEN_KEY = 'khuttaNyeSeen';
+let nyeAudioCtx = null;
+let nyeSoundPlayed = false;
+
+function nyeTodayStamp(now){
+  const y = now.getFullYear();
+  const m = String(now.getMonth() + 1).padStart(2, '0');
+  const d = String(now.getDate()).padStart(2, '0');
+  return `${y}-${m}-${d}`;
+}
+function isNewYearWeek(now){
+  const month = now.getMonth();
+  const date = now.getDate();
+  if(month === 11 && date === 31) return true;
+  return month === 0 && date >= 1 && date <= 7;
+}
+function shouldPreviewNewYear(){
+  return new URLSearchParams(location.search).get('nye') === '1';
+}
+function playNyeBim(){
+  const AC = window.AudioContext || window.webkitAudioContext;
+  if(!AC || nyeSoundPlayed) return;
+  try{
+    nyeAudioCtx = nyeAudioCtx || new AC();
+    const start = () => {
+      if(nyeSoundPlayed) return;
+      nyeSoundPlayed = true;
+      const now = nyeAudioCtx.currentTime;
+      const tone = (freq, t, dur, type, gain) => {
+        const osc = nyeAudioCtx.createOscillator();
+        const amp = nyeAudioCtx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, t);
+        amp.gain.setValueAtTime(0.0001, t);
+        amp.gain.exponentialRampToValueAtTime(gain, t + 0.018);
+        amp.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+        osc.connect(amp);
+        amp.connect(nyeAudioCtx.destination);
+        osc.start(t);
+        osc.stop(t + dur + 0.03);
+      };
+      tone(523.25, now, 0.16, 'triangle', 0.18);
+      tone(783.99, now + 0.11, 0.2, 'sine', 0.15);
+      tone(1046.5, now + 0.24, 0.38, 'sine', 0.13);
+    };
+    if(nyeAudioCtx.state === 'suspended'){
+      nyeAudioCtx.resume().then(start).catch(() => {});
+    }else{
+      start();
+    }
+  }catch(_err){}
+}
+function burstNyeConfetti(){
+  if(prefersReducedMotion) return;
+  const canvas = document.getElementById('confettiCanvas');
+  if(!canvas) return;
+  const ctx = canvas.getContext('2d');
+  const dpr = window.devicePixelRatio || 1;
+  const w = window.innerWidth;
+  const h = window.innerHeight;
+  canvas.width = w * dpr;
+  canvas.height = h * dpr;
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  canvas.classList.add('is-front', 'is-nye');
+  const colors = ['#f5b82e', '#ff6a00', '#1f6fd1', '#0f1147', '#fff7d6', '#ec4899', '#22c55e', '#ffffff'];
+  const pieces = Array.from({length: 220}, (_, i) => {
+    const left = i % 2 === 0;
+    return {
+      x: left ? -12 : w + 12,
+      y: h * (0.42 + Math.random() * 0.38),
+      vx: (left ? 1 : -1) * (7 + Math.random() * 11),
+      vy: -(8 + Math.random() * 11),
+      pw: 6 + Math.random() * 7,
+      ph: 10 + Math.random() * 10,
+      c: colors[i % colors.length],
+      rot: Math.random() * Math.PI * 2,
+      spin: (Math.random() - 0.5) * 0.28,
+      flip: Math.random() * Math.PI * 2,
+      flipSpeed: 0.1 + Math.random() * 0.14
+    };
+  });
+  stopConfetti();
+  canvas.classList.add('is-front', 'is-nye');
+  const start = performance.now();
+  const life = 5600;
+  let last = start;
+  const tick = (now) => {
+    const dt = Math.min(2.5, (now - last) / 16.67);
+    last = now;
+    const t = now - start;
+    ctx.clearRect(0, 0, w, h);
+    ctx.globalAlpha = Math.max(0, Math.min(1, (life - t) / 1100));
+    pieces.forEach(p => {
+      p.vx *= Math.pow(0.975, dt);
+      p.vy = Math.min(p.vy + 0.26 * dt, 3.4);
+      p.flip += p.flipSpeed * dt;
+      p.rot += p.spin * dt;
+      p.x += (p.vx + Math.sin(p.flip) * 0.9) * dt;
+      p.y += p.vy * dt;
+      ctx.save();
+      ctx.translate(p.x, p.y);
+      ctx.rotate(p.rot);
+      ctx.scale(1, Math.cos(p.flip));
+      ctx.fillStyle = p.c;
+      ctx.fillRect(-p.pw / 2, -p.ph / 2, p.pw, p.ph);
+      ctx.restore();
+    });
+    ctx.globalAlpha = 1;
+    if(t < life) confettiAnim = requestAnimationFrame(tick);
+    else{
+      canvas.classList.remove('is-nye');
+      stopConfetti();
+    }
+  };
+  confettiAnim = requestAnimationFrame(tick);
+}
+function resetNewYearSteps(){
+  const greeting = document.getElementById('nyeGreetingStep');
+  const pledge = document.getElementById('nyePledgeStep');
+  const cheer = document.getElementById('nyeCheerStep');
+  const overlay = document.getElementById('nyeOverlay');
+  if(greeting) greeting.hidden = false;
+  if(pledge) pledge.hidden = true;
+  if(cheer) cheer.hidden = true;
+  if(overlay) overlay.setAttribute('aria-labelledby', 'nyeTitle');
+  document.querySelectorAll('.nye-pledge-check').forEach(box => { box.checked = false; });
+  syncNewYearPledgeBtn();
+}
+function playNyeClap(){
+  const AC = window.AudioContext || window.webkitAudioContext;
+  if(!AC) return;
+  try{
+    nyeAudioCtx = nyeAudioCtx || new AC();
+    const start = () => {
+      const ctx = nyeAudioCtx;
+      const now = ctx.currentTime;
+      const clap = (t, gain) => {
+        const size = Math.floor(ctx.sampleRate * 0.07);
+        const buffer = ctx.createBuffer(1, size, ctx.sampleRate);
+        const data = buffer.getChannelData(0);
+        for(let i = 0; i < size; i++){
+          data[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / size, 2.6);
+        }
+        const src = ctx.createBufferSource();
+        src.buffer = buffer;
+        const filter = ctx.createBiquadFilter();
+        filter.type = 'bandpass';
+        filter.frequency.value = 900 + Math.random() * 1400;
+        filter.Q.value = 0.8;
+        const amp = ctx.createGain();
+        amp.gain.setValueAtTime(gain, t);
+        amp.gain.exponentialRampToValueAtTime(0.0001, t + 0.08);
+        src.connect(filter);
+        filter.connect(amp);
+        amp.connect(ctx.destination);
+        src.start(t);
+      };
+      for(let i = 0; i < 22; i++){
+        clap(now + i * 0.065 + Math.random() * 0.028, 0.11 + Math.random() * 0.12);
+      }
+    };
+    if(nyeAudioCtx.state === 'suspended'){
+      nyeAudioCtx.resume().then(start).catch(() => {});
+    }else{
+      start();
+    }
+  }catch(_err){}
+}
+function celebrateNewYearPledge(){
+  const greeting = document.getElementById('nyeGreetingStep');
+  const pledge = document.getElementById('nyePledgeStep');
+  const cheer = document.getElementById('nyeCheerStep');
+  const overlay = document.getElementById('nyeOverlay');
+  if(!cheer) return;
+  if(greeting) greeting.hidden = true;
+  if(pledge) pledge.hidden = true;
+  cheer.hidden = false;
+  if(overlay) overlay.setAttribute('aria-labelledby', 'nyeCheerTitle');
+  stopConfetti();
+  if(!prefersReducedMotion){
+    burstPaperConfetti();
+    const canvas = document.getElementById('confettiCanvas');
+    if(canvas) canvas.classList.add('is-front', 'is-nye');
+  }
+  playNyeClap();
+  const cheerBtn = document.getElementById('nyeCheerBtn');
+  if(cheerBtn) cheerBtn.focus();
+}
+function syncNewYearPledgeBtn(){
+  const btn = document.getElementById('nyePledgeBtn');
+  if(!btn) return;
+  const boxes = [...document.querySelectorAll('.nye-pledge-check')];
+  btn.disabled = boxes.length === 0 || boxes.some(box => !box.checked);
+}
+function showNewYearPledge(){
+  const greeting = document.getElementById('nyeGreetingStep');
+  const pledge = document.getElementById('nyePledgeStep');
+  const overlay = document.getElementById('nyeOverlay');
+  if(!greeting || !pledge) return;
+  greeting.hidden = true;
+  pledge.hidden = false;
+  if(overlay) overlay.setAttribute('aria-labelledby', 'nyePledgeTitle');
+  const first = document.querySelector('.nye-pledge-check');
+  if(first) first.focus();
+}
+function hideNewYearGreeting(){
+  const overlay = document.getElementById('nyeOverlay');
+  if(!overlay) return;
+  overlay.classList.remove('open');
+  overlay.hidden = true;
+  resetNewYearSteps();
+  localStorage.setItem(NYE_SEEN_KEY, nyeTodayStamp(new Date()));
+  const canvas = document.getElementById('confettiCanvas');
+  if(canvas) canvas.classList.remove('is-nye');
+  if(!document.getElementById('welcomeOverlay').classList.contains('open')) maybeOfferGuide();
+}
+function showNewYearGreeting(){
+  const overlay = document.getElementById('nyeOverlay');
+  if(!overlay) return;
+  const yearEl = document.getElementById('nyeYear');
+  const now = new Date();
+  if(yearEl) yearEl.textContent = String(now.getMonth() === 11 ? now.getFullYear() + 1 : now.getFullYear());
+  resetNewYearSteps();
+  overlay.hidden = false;
+  overlay.classList.add('open');
+  burstNyeConfetti();
+  playNyeBim();
+  const startBtn = document.getElementById('nyeStartBtn');
+  if(startBtn) startBtn.focus();
+}
+function maybeShowNewYearGreeting(){
+  if(isSharedPlanView) return;
+  const now = new Date();
+  const preview = shouldPreviewNewYear();
+  if(!preview && !isNewYearWeek(now)) return;
+  if(!preview && localStorage.getItem(NYE_SEEN_KEY) === nyeTodayStamp(now)) return;
+  showNewYearGreeting();
 }
 
 function burstConfetti(level){
@@ -11429,6 +12011,7 @@ if(!hasWelcomeSeen() && localStorage.getItem(ONBOARDING_KEY)){
 if(!hasWelcomeSeen() && !isSharedPlanView){
   showKhuttaWelcome();
 }
+maybeShowNewYearGreeting();
 
 
 function sanitizeDownloadPart(value){
@@ -11767,6 +12350,20 @@ if(window.KhuttaDashboard && !isSharedPlanView){
     });
     KhuttaInbox.sync(authService.currentUser());
   }
+  if(window.KhuttaMcp){
+    KhuttaMcp.init({
+      getToken: () => sessionRepository.getToken(),
+      copy: copyTextSafe,
+      toast: showAppToast,
+      isLoggedIn: () => authService.isLoggedIn(),
+      login: () => openAuthOverlay('mcp'),
+      closeMenu: closeProfileMenu
+    });
+  }
+  document.addEventListener('visibilitychange', () => {
+    if(document.hidden || !authService.isLoggedIn() || cloudSyncTimer) return;
+    cloudSyncQueue.then(() => hydratePlansFromCloud()).then(() => renderSavedPlansUI());
+  });
   KhuttaDashboard.applyRoute(cloudHydrating);
 }
 if(window.KhuttaAccount && getStoreClient()){

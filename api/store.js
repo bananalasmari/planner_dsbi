@@ -4,6 +4,7 @@ const storeService = require('../store/store.service');
 const collabService = require('../store/collab.service');
 const adminService = require('../store/admin.service');
 const accountService = require('../store/account.service');
+const mcpService = require('../store/mcp.service');
 
 function sendJson(res, status, body) {
   const payload = JSON.stringify(body);
@@ -132,8 +133,15 @@ async function handleStoreEvent({ method, route, body, headers, query }) {
   if (action === 'account/config' && verb === 'GET') {
     return { status: 200, body: { mail: accountService.mailAvailable() } };
   }
+  if (action === 'mcp/connector' && verb === 'GET') {
+    return { status: 200, body: await mcpService.connectorStatus(token) };
+  }
   if (verb === 'POST') {
     switch (action) {
+      case 'mcp/connector':
+        return { status: 201, body: await mcpService.createConnector(token) };
+      case 'mcp/connector/revoke':
+        return { status: 200, body: await mcpService.revokeConnector(token) };
       case 'account/verify/send':
         return { status: 200, body: await accountService.requestVerification(token) };
       case 'account/verify':

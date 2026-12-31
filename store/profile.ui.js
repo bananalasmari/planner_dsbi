@@ -44,6 +44,7 @@
     if (!bridge) return;
     setEditing(false);
     render();
+    if (root.KhuttaMcp) root.KhuttaMcp.refresh();
     bridge.refresh().then(() => {
       if (!editing) render();
     }).catch(() => {});

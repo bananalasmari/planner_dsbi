@@ -21,7 +21,8 @@ function loadApis() {
   return {
     clickup: require('./api/clickup').handleClickUpRequest,
     jira: require('./api/jira').handleJiraRequest,
-    store: require('./api/store').handleStoreRequest
+    store: require('./api/store').handleStoreRequest,
+    mcp: require('./api/mcp').handleMcpRequest
   };
 }
 
@@ -103,6 +104,10 @@ const server = http.createServer((req, res) => {
   }
   if (url.startsWith('/api/jira')) {
     currentApis().jira(req, res);
+    return;
+  }
+  if (url === '/api/mcp' || url.startsWith('/api/mcp/')) {
+    currentApis().mcp(req, res);
     return;
   }
   if (url.startsWith('/api/store')) {
